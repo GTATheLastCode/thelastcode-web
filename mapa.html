@@ -238,6 +238,9 @@ res.addEventListener('click', function (ev) {
     eti = L.tooltip({ permanent: true, direction: 'top', className: 'zona-eti' }).setLatLng(plano(z.x, z.y)).setContent('📍 ' + z.n).addTo(mapa); }
   if (innerWidth < 760) document.getElementById('panel').classList.add('plegado');
 });
+var pq = (location.search.match(/[?&]p=([\w-]+)/) || [])[1];
+if (pq) { var o = marcas.filter(function (o) { return o.p.url === 'guias/' + pq + '.html'; })[0];
+  if (o) { mapa.setView(o.m.getLatLng(), 0.25); setTimeout(function () { o.m.openPopup(); }, 300); } }
 document.getElementById('plegar').addEventListener('click', function () { document.getElementById('panel').classList.toggle('plegado'); });
 // ?editar → pulsa en el mapa y copia las coordenadas para el campo «mapa» de una guía
 if (location.search.indexOf('editar') >= 0) {
