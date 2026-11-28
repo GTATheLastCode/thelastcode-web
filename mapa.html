@@ -12,7 +12,7 @@
 <style>
 body{overflow:hidden}
 #mapa{position:absolute;top:58px;left:0;right:0;bottom:0;background:#1FA6C4}
-.leaflet-container{font:700 17px Burbank,'Arial Narrow',sans-serif}
+#mapa.leaflet-container{font:700 17px Burbank,'Arial Narrow',sans-serif}
 .panel{position:absolute;z-index:1000;top:72px;left:14px;width:340px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;
   background:rgba(18,10,46,.94);border:1px solid rgba(255,212,92,.5);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);overflow:hidden}
 .panel h1{font-size:40px;margin:0;padding:14px 16px 0;text-align:left;text-shadow:0 3px 0 #FF3E8E}
@@ -33,9 +33,9 @@ body{overflow:hidden}
 .pin{width:38px;height:38px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;
   border:3px solid #120A2E;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 .pin span{transform:rotate(45deg);font-size:19px;line-height:1}
-.leaflet-popup-content-wrapper{background:#120A2E;color:#fff;border:2px solid #FFD45C;border-radius:12px}
-.leaflet-popup-tip{background:#FFD45C}
-.leaflet-popup-content{margin:12px;width:250px!important}
+.leaflet-container .leaflet-popup-content-wrapper{background:#120A2E;color:#fff;border:2px solid #FFD45C;border-radius:12px}
+.leaflet-container .leaflet-popup-tip{background:#FFD45C}
+.leaflet-container .leaflet-popup-content{margin:12px;width:250px!important}
 .pop img{width:100%;border-radius:8px;display:block;margin-bottom:8px;aspect-ratio:16/9;object-fit:cover}
 .pop h3{font-size:22px;margin:0 0 4px;line-height:1.05}
 .pop p{margin:0 0 10px;font-size:15px;opacity:.8}
@@ -45,7 +45,26 @@ body{overflow:hidden}
 .creditos{position:absolute;z-index:999;right:8px;bottom:6px;font-size:13px;background:rgba(18,10,46,.75);padding:3px 8px;border-radius:6px;color:#fff}
 .leaflet-control-attribution{display:none}
 .editar{position:absolute;z-index:1001;right:14px;top:72px;background:#FFD45C;color:#1B1446;padding:8px 12px;border-radius:8px;font-size:17px}
+.herr{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px;align-items:center}
+.herr button{font:700 15px Burbank,'Arial Narrow',sans-serif;border-radius:8px;border:0;background:#FFD45C;color:#1B1446;padding:6px 10px 4px;cursor:pointer}
+.herr button.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.herr button.activo{background:#FF3E8E;color:#fff}
+.herr span{font-size:15px;opacity:.8}
+.pin.hecho{position:relative;filter:grayscale(.75) brightness(.8)}
+.pin.hecho::after{content:'✔';position:absolute;transform:rotate(45deg);right:-6px;top:-8px;background:#45F28A;color:#120A2E;border-radius:50%;width:18px;height:18px;
+  font-size:13px;display:flex;align-items:center;justify-content:center}
+.pin.ofi{background:#FFD45C}
+.pin.mia{background:#fff;width:30px;height:30px}
+.pin.mia span{font-size:15px}
+.pop button{font:700 16px Burbank,'Arial Narrow',sans-serif;border:0;border-radius:6px;padding:6px 10px 4px;cursor:pointer;margin:0 6px 4px 0;background:#45F28A;color:#120A2E}
+.pop button.quitar{background:rgba(255,255,255,.12);color:#fff}
+.pop .fuente{font-size:13px;opacity:.6}
+.donde{position:absolute;z-index:999;left:50%;transform:translateX(-50%);bottom:6px;font-size:16px;background:rgba(18,10,46,.85);padding:4px 12px 2px;
+  border-radius:8px;color:#FFD45C;pointer-events:none;white-space:nowrap}
+.resultados h4{margin:0;padding:10px 14px 4px;font-size:15px;color:#FFD45C;letter-spacing:.5px}
+.modo-marca .leaflet-container{cursor:crosshair}
 @media (max-width:760px){
+  .donde{bottom:auto;top:66px}
   .panel{top:auto;bottom:0;left:0;right:0;width:auto;max-height:55vh;border-radius:14px 14px 0 0}
   .panel.plegado .resultados,.panel.plegado .chips,.panel.plegado input,.panel.plegado .sub{display:none}
   .plegar{display:block;position:absolute;right:12px;top:12px;background:#FFD45C;color:#1B1446;border:0;border-radius:6px;font:700 16px Burbank,sans-serif;padding:6px 10px 4px}
@@ -190,15 +209,17 @@ footer a{margin-right:18px}
 <div id="mapa" role="application" aria-label="Mapa interactivo de Leonida"></div>
 <div class="panel" id="panel"><button class="plegar" id="plegar" type="button">▾</button>
 <h1><span>Mapa de Leonida</span></h1>
-<p class="sub">2 puntos de nuestras guías y 91 zonas. Pulsa un punto para ver el vídeo y la guía.</p>
+<p class="sub">2 puntos de nuestras guías, 6 lugares oficiales y 91 zonas. Pulsa un punto para ver el vídeo y la guía; marca los que ya tienes.</p>
 <input id="buscar" type="search" placeholder="Busca una zona, un coche, un arma…" aria-label="Buscar en el mapa">
-<div class="chips"><button type="button" data-cat="vehiculos">🏎️ Vehículos (1)</button><button type="button" data-cat="easter_eggs">🥚 Easter eggs (1)</button></div>
+<div class="herr"><button type="button" id="anadir">➕ Añadir mi marca</button><button type="button" class="sec" id="ocultar">Ocultar los que tengo</button><span id="cuenta"></span></div>
+<div class="chips"><button type="button" data-capa="ofi">⭐ Lugares oficiales (6)</button><button type="button" data-cat="vehiculos">🏎️ Vehículos (1)</button><button type="button" data-cat="easter_eggs">🥚 Easter eggs (1)</button></div>
 <div class="resultados" id="resultados"></div></div>
-<div class="creditos">Mapa oficial: Rockstar Games · Web de fans</div>
+<div class="donde" id="donde"></div>
+<div class="creditos">Mapa oficial: Rockstar Games · Web de fans · Clic derecho o mantén pulsado para compartir un sitio</div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-var D = {"pts": [{"x": 2050, "y": 1688, "et": "Rialto Islands (casa con la SF90)", "tit": "Dónde está la Ferrari SF90 gratis en GTA 6 (casa de Rialto)", "cat": "vehiculos", "em": "🏎️", "cn": "Vehículos", "col": "#3DE4FF", "url": "guias/ferrari-sf90-gratis-rialto-gta-6.html", "res": "La Ferrari SF90 amarilla de GTA 6 está aparcada en una casa de Rialto Islands, encima de Vice-Dale. Para llevártela necesitas el clonador de llaves.", "yt": "https://www.youtube.com/shorts/2PrurnWtiTQ", "img": "https://i.ytimg.com/vi/2PrurnWtiTQ/mqdefault.jpg"}, {"x": 1498, "y": 3098, "et": "Key Lento: aquí empieza (torre de radio, posición aproximada)", "tit": "El portal secreto a la Vice City de 2002 en GTA 6: guía completa", "cat": "easter_eggs", "em": "🥚", "cn": "Easter eggs", "col": "#FFD45C", "url": "guias/portal-secreto-vice-city-2002-gta-6.html", "res": "Cómo abrir el portal de GTA 6 a la Vice City de 2002: la torre de Key Lento, las 12 subestaciones en orden, el reactor 2 de noche y el premio de Tommy Vercetti.", "yt": "https://www.youtube.com/watch?v=gpRJkrcWUZ4", "img": "https://i.ytimg.com/vi/gpRJkrcWUZ4/mqdefault.jpg"}], "zonas": [{"n": "Lummox County", "t": "condado", "x": 1294, "y": 675}, {"n": "Kelly County", "t": "condado", "x": 1091, "y": 1418}, {"n": "Leonard County", "t": "condado", "x": 1860, "y": 1281}, {"n": "Vice-Dale County", "t": "condado", "x": 1923, "y": 2104}, {"n": "Mariana County", "t": "condado", "x": 1057, "y": 2704}, {"n": "Vice City", "t": "ciudad", "x": 1778, "y": 1897}, {"n": "Port Gellhorn", "t": "ciudad", "x": 748, "y": 1274}, {"n": "Vice Beach", "t": "ciudad", "x": 2288, "y": 1778}, {"n": "Hamlet", "t": "ciudad", "x": 1473, "y": 2534}, {"n": "Key Lento", "t": "ciudad", "x": 1498, "y": 3098}, {"n": "Ambrosia", "t": "ciudad", "x": 1457, "y": 1271}, {"n": "Grassrivers", "t": "zona", "x": 1165, "y": 2449}, {"n": "Belville", "t": "zona", "x": 1736, "y": 1422}, {"n": "Millport", "t": "zona", "x": 1749, "y": 783}, {"n": "Grayson", "t": "zona", "x": 967, "y": 737}, {"n": "Bonanza", "t": "zona", "x": 1252, "y": 445}, {"n": "Capri", "t": "zona", "x": 707, "y": 1926}, {"n": "Draper Island", "t": "isla", "x": 591, "y": 1052}, {"n": "Waning Sands", "t": "zona", "x": 1974, "y": 1142}, {"n": "Watson Bay", "t": "zona", "x": 1113, "y": 2605}, {"n": "Aeropuerto de Vice City (VCIA)", "t": "lugar", "x": 1486, "y": 2087}, {"n": "Southwind", "t": "zona", "x": 819, "y": 3556}, {"n": "Mile Zero Air Station", "t": "lugar", "x": 675, "y": 3614}, {"n": "Mount Kalaga National Park", "t": "lugar", "x": 1294, "y": 770}, {"n": "Lake Leonida", "t": "lugar", "x": 1597, "y": 1108}, {"n": "Buckskin Swamp", "t": "lugar", "x": 1204, "y": 1705}, {"n": "Little Cuba", "t": "barrio", "x": 1756, "y": 1948}, {"n": "Downtown", "t": "barrio", "x": 1868, "y": 1953}, {"n": "Washington Beach", "t": "barrio", "x": 2334, "y": 1608}, {"n": "Ocean Beach", "t": "barrio", "x": 2317, "y": 1906}, {"n": "Stockyard", "t": "barrio", "x": 1885, "y": 1627}, {"n": "Bayside", "t": "barrio", "x": 1916, "y": 1714}, {"n": "Rockridge", "t": "barrio", "x": 1736, "y": 1811}, {"n": "Crosstown", "t": "barrio", "x": 1858, "y": 1807}, {"n": "Balsero", "t": "barrio", "x": 1546, "y": 1821}, {"n": "Salton", "t": "barrio", "x": 1646, "y": 1977}, {"n": "La Perle", "t": "barrio", "x": 1807, "y": 1685}, {"n": "Decor District", "t": "barrio", "x": 1936, "y": 1561}, {"n": "Tequesta", "t": "barrio", "x": 1792, "y": 2186}, {"n": "Southside", "t": "barrio", "x": 1651, "y": 2395}, {"n": "Peacock Bay", "t": "barrio", "x": 1770, "y": 2342}, {"n": "South Vice-Dale", "t": "barrio", "x": 1634, "y": 2503}, {"n": "Rialto Islands", "t": "isla", "x": 2050, "y": 1688}, {"n": "Vespucci Island", "t": "isla", "x": 2075, "y": 1770}, {"n": "Catalan Island", "t": "isla", "x": 1999, "y": 1753}, {"n": "Casanova Island", "t": "isla", "x": 2135, "y": 1722}, {"n": "Penmarch Isle", "t": "isla", "x": 2143, "y": 1600}, {"n": "Gloriana Key", "t": "isla", "x": 2177, "y": 2303}, {"n": "Dalton Island", "t": "isla", "x": 2330, "y": 2186}, {"n": "Corsair Key", "t": "isla", "x": 1795, "y": 2738}, {"n": "Shoeless Keys", "t": "isla", "x": 1600, "y": 2814}, {"n": "Gellhorn", "t": "zona", "x": 890, "y": 1617}, {"n": "Emerald Springs", "t": "zona", "x": 1187, "y": 1515}, {"n": "Frogswater", "t": "zona", "x": 1145, "y": 1221}, {"n": "Manifest Canyon", "t": "lugar", "x": 989, "y": 1031}, {"n": "Moreau", "t": "zona", "x": 1349, "y": 539}, {"n": "Breakwater Quarry", "t": "lugar", "x": 1116, "y": 2140}, {"n": "Big Pine", "t": "zona", "x": 1006, "y": 2293}, {"n": "Bluegrass", "t": "zona", "x": 1473, "y": 2330}, {"n": "Pelican Valley", "t": "zona", "x": 1362, "y": 2721}, {"n": "Bobcat Key", "t": "isla", "x": 812, "y": 2364}, {"n": "Sandbars", "t": "isla", "x": 301, "y": 1454}, {"n": "Crude Islands", "t": "isla", "x": 430, "y": 1580}, {"n": "Belpoint", "t": "zona", "x": 391, "y": 2009}, {"n": "Wild Hog Point", "t": "lugar", "x": 585, "y": 1396}, {"n": "Zephyr Islands", "t": "isla", "x": 602, "y": 878}, {"n": "Featherstone Islands", "t": "isla", "x": 967, "y": 501}, {"n": "Hyde Island", "t": "isla", "x": 1512, "y": 343}, {"n": "Frampton Islands", "t": "isla", "x": 1705, "y": 462}, {"n": "Little Hardin Island", "t": "isla", "x": 2074, "y": 853}, {"n": "Leaf Links", "t": "lugar", "x": 2058, "y": 1490}, {"n": "Riquezas Keys", "t": "isla", "x": 510, "y": 3498}, {"n": "Abismo Key", "t": "isla", "x": 1162, "y": 3692}, {"n": "Maroon Key", "t": "isla", "x": 1164, "y": 3604}, {"n": "Permit Keys", "t": "isla", "x": 921, "y": 3539}, {"n": "Goose Key", "t": "isla", "x": 693, "y": 3527}, {"n": "Starfish Island", "t": "isla", "x": 2106, "y": 1872}, {"n": "Waxman Island", "t": "isla", "x": 2062, "y": 1948}, {"n": "Port Vice City", "t": "lugar", "x": 2160, "y": 2036}, {"n": "Tequesta Retreat", "t": "lugar", "x": 1943, "y": 2174}, {"n": "Leonida State Prison", "t": "lugar", "x": 1036, "y": 1673}, {"n": "Hamlet Correctional Institution", "t": "lugar", "x": 1447, "y": 2474}, {"n": "Saint Attaway Islands", "t": "isla", "x": 1384, "y": 405}, {"n": "East Lummox County", "t": "zona", "x": 1688, "y": 581}, {"n": "North Leonard County", "t": "zona", "x": 1580, "y": 870}, {"n": "South Leonard County", "t": "zona", "x": 1583, "y": 1566}, {"n": "South Kelly County", "t": "zona", "x": 1006, "y": 1841}, {"n": "West Vice-Dale County", "t": "zona", "x": 1179, "y": 1970}, {"n": "Vinewood Beach", "t": "barrio", "x": 2109, "y": 1187}, {"n": "Draper Bay", "t": "lugar", "x": 612, "y": 1220}, {"n": "Capri Sound", "t": "lugar", "x": 510, "y": 1846}], "w": 2609, "h": 3645};
+var D = {"pts": [{"x": 2050, "y": 1688, "et": "Rialto Islands (casa con la SF90)", "tit": "Dónde está la Ferrari SF90 gratis en GTA 6 (casa de Rialto)", "cat": "vehiculos", "em": "🏎️", "cn": "Vehículos", "col": "#3DE4FF", "url": "guias/ferrari-sf90-gratis-rialto-gta-6.html", "res": "La Ferrari SF90 amarilla de GTA 6 está aparcada en una casa de Rialto Islands, encima de Vice-Dale. Para llevártela necesitas el clonador de llaves.", "yt": "https://www.youtube.com/shorts/2PrurnWtiTQ", "img": "https://i.ytimg.com/vi/2PrurnWtiTQ/mqdefault.jpg"}, {"x": 1498, "y": 3098, "et": "Key Lento: aquí empieza (torre de radio, posición aproximada)", "tit": "El portal secreto a la Vice City de 2002 en GTA 6: guía completa", "cat": "easter_eggs", "em": "🥚", "cn": "Easter eggs", "col": "#FFD45C", "url": "guias/portal-secreto-vice-city-2002-gta-6.html", "res": "Cómo abrir el portal de GTA 6 a la Vice City de 2002: la torre de Key Lento, las 12 subestaciones en orden, el reactor 2 de noche y el premio de Tommy Vercetti.", "yt": "https://www.youtube.com/watch?v=gpRJkrcWUZ4", "img": "https://i.ytimg.com/vi/gpRJkrcWUZ4/mqdefault.jpg"}], "zonas": [{"n": "Lummox County", "t": "condado", "x": 1294, "y": 675}, {"n": "Kelly County", "t": "condado", "x": 1091, "y": 1418}, {"n": "Leonard County", "t": "condado", "x": 1860, "y": 1281}, {"n": "Vice-Dale County", "t": "condado", "x": 1923, "y": 2104}, {"n": "Mariana County", "t": "condado", "x": 1057, "y": 2704}, {"n": "Vice City", "t": "ciudad", "x": 1778, "y": 1897}, {"n": "Port Gellhorn", "t": "ciudad", "x": 748, "y": 1274}, {"n": "Vice Beach", "t": "ciudad", "x": 2288, "y": 1778}, {"n": "Hamlet", "t": "ciudad", "x": 1473, "y": 2534}, {"n": "Key Lento", "t": "ciudad", "x": 1498, "y": 3098}, {"n": "Ambrosia", "t": "ciudad", "x": 1457, "y": 1271}, {"n": "Grassrivers", "t": "zona", "x": 1165, "y": 2449}, {"n": "Belville", "t": "zona", "x": 1736, "y": 1422}, {"n": "Millport", "t": "zona", "x": 1749, "y": 783}, {"n": "Grayson", "t": "zona", "x": 967, "y": 737}, {"n": "Bonanza", "t": "zona", "x": 1252, "y": 445}, {"n": "Capri", "t": "zona", "x": 707, "y": 1926}, {"n": "Draper Island", "t": "isla", "x": 591, "y": 1052}, {"n": "Waning Sands", "t": "zona", "x": 1974, "y": 1142}, {"n": "Watson Bay", "t": "zona", "x": 1113, "y": 2605}, {"n": "Aeropuerto de Vice City (VCIA)", "t": "lugar", "x": 1486, "y": 2087}, {"n": "Southwind", "t": "zona", "x": 819, "y": 3556}, {"n": "Mile Zero Air Station", "t": "lugar", "x": 675, "y": 3614}, {"n": "Mount Kalaga National Park", "t": "lugar", "x": 1294, "y": 770}, {"n": "Lake Leonida", "t": "lugar", "x": 1597, "y": 1108}, {"n": "Buckskin Swamp", "t": "lugar", "x": 1204, "y": 1705}, {"n": "Little Cuba", "t": "barrio", "x": 1756, "y": 1948}, {"n": "Downtown", "t": "barrio", "x": 1868, "y": 1953}, {"n": "Washington Beach", "t": "barrio", "x": 2334, "y": 1608}, {"n": "Ocean Beach", "t": "barrio", "x": 2317, "y": 1906}, {"n": "Stockyard", "t": "barrio", "x": 1885, "y": 1627}, {"n": "Bayside", "t": "barrio", "x": 1916, "y": 1714}, {"n": "Rockridge", "t": "barrio", "x": 1736, "y": 1811}, {"n": "Crosstown", "t": "barrio", "x": 1858, "y": 1807}, {"n": "Balsero", "t": "barrio", "x": 1546, "y": 1821}, {"n": "Salton", "t": "barrio", "x": 1646, "y": 1977}, {"n": "La Perle", "t": "barrio", "x": 1807, "y": 1685}, {"n": "Decor District", "t": "barrio", "x": 1936, "y": 1561}, {"n": "Tequesta", "t": "barrio", "x": 1792, "y": 2186}, {"n": "Southside", "t": "barrio", "x": 1651, "y": 2395}, {"n": "Peacock Bay", "t": "barrio", "x": 1770, "y": 2342}, {"n": "South Vice-Dale", "t": "barrio", "x": 1634, "y": 2503}, {"n": "Rialto Islands", "t": "isla", "x": 2050, "y": 1688}, {"n": "Vespucci Island", "t": "isla", "x": 2075, "y": 1770}, {"n": "Catalan Island", "t": "isla", "x": 1999, "y": 1753}, {"n": "Casanova Island", "t": "isla", "x": 2135, "y": 1722}, {"n": "Penmarch Isle", "t": "isla", "x": 2143, "y": 1600}, {"n": "Gloriana Key", "t": "isla", "x": 2177, "y": 2303}, {"n": "Dalton Island", "t": "isla", "x": 2330, "y": 2186}, {"n": "Corsair Key", "t": "isla", "x": 1795, "y": 2738}, {"n": "Shoeless Keys", "t": "isla", "x": 1600, "y": 2814}, {"n": "Gellhorn", "t": "zona", "x": 890, "y": 1617}, {"n": "Emerald Springs", "t": "zona", "x": 1187, "y": 1515}, {"n": "Frogswater", "t": "zona", "x": 1145, "y": 1221}, {"n": "Manifest Canyon", "t": "lugar", "x": 989, "y": 1031}, {"n": "Moreau", "t": "zona", "x": 1349, "y": 539}, {"n": "Breakwater Quarry", "t": "lugar", "x": 1116, "y": 2140}, {"n": "Big Pine", "t": "zona", "x": 1006, "y": 2293}, {"n": "Bluegrass", "t": "zona", "x": 1473, "y": 2330}, {"n": "Pelican Valley", "t": "zona", "x": 1362, "y": 2721}, {"n": "Bobcat Key", "t": "isla", "x": 812, "y": 2364}, {"n": "Sandbars", "t": "isla", "x": 301, "y": 1454}, {"n": "Crude Islands", "t": "isla", "x": 430, "y": 1580}, {"n": "Belpoint", "t": "zona", "x": 391, "y": 2009}, {"n": "Wild Hog Point", "t": "lugar", "x": 585, "y": 1396}, {"n": "Zephyr Islands", "t": "isla", "x": 602, "y": 878}, {"n": "Featherstone Islands", "t": "isla", "x": 967, "y": 501}, {"n": "Hyde Island", "t": "isla", "x": 1512, "y": 343}, {"n": "Frampton Islands", "t": "isla", "x": 1705, "y": 462}, {"n": "Little Hardin Island", "t": "isla", "x": 2074, "y": 853}, {"n": "Leaf Links", "t": "lugar", "x": 2058, "y": 1490}, {"n": "Riquezas Keys", "t": "isla", "x": 510, "y": 3498}, {"n": "Abismo Key", "t": "isla", "x": 1162, "y": 3692}, {"n": "Maroon Key", "t": "isla", "x": 1164, "y": 3604}, {"n": "Permit Keys", "t": "isla", "x": 921, "y": 3539}, {"n": "Goose Key", "t": "isla", "x": 693, "y": 3527}, {"n": "Starfish Island", "t": "isla", "x": 2106, "y": 1872}, {"n": "Waxman Island", "t": "isla", "x": 2062, "y": 1948}, {"n": "Port Vice City", "t": "lugar", "x": 2160, "y": 2036}, {"n": "Tequesta Retreat", "t": "lugar", "x": 1943, "y": 2174}, {"n": "Leonida State Prison", "t": "lugar", "x": 1036, "y": 1673}, {"n": "Hamlet Correctional Institution", "t": "lugar", "x": 1447, "y": 2474}, {"n": "Saint Attaway Islands", "t": "isla", "x": 1384, "y": 405}, {"n": "East Lummox County", "t": "zona", "x": 1688, "y": 581}, {"n": "North Leonard County", "t": "zona", "x": 1580, "y": 870}, {"n": "South Leonard County", "t": "zona", "x": 1583, "y": 1566}, {"n": "South Kelly County", "t": "zona", "x": 1006, "y": 1841}, {"n": "West Vice-Dale County", "t": "zona", "x": 1179, "y": 1970}, {"n": "Vinewood Beach", "t": "barrio", "x": 2109, "y": 1187}, {"n": "Draper Bay", "t": "lugar", "x": 612, "y": 1220}, {"n": "Capri Sound", "t": "lugar", "x": 510, "y": 1846}], "ofi": [{"n": "Vice City", "x": 1778, "y": 1897, "d": "La gran ciudad de Leonida, la «Vice City, USA» de Rockstar: aquí arranca la conspiración en la que se meten Jason y Lucía."}, {"n": "Leonida Keys", "x": 1460, "y": 3140, "d": "Los cayos del sur. Según Rockstar, Jason trabajaba aquí para traficantes de la zona y Boobie Ike levantó su imperio de negocios."}, {"n": "Grassrivers", "x": 1165, "y": 2449, "d": "Pantanos y carreteras perdidas. Rockstar la une a Dre'Quan Priest y a su sello Only Raw Records."}, {"n": "Port Gellhorn", "x": 748, "y": 1274, "d": "Ciudad portuaria del oeste. Rockstar la une a los Real Dimez, los dos raperos del sello de Dre'Quan."}, {"n": "Ambrosia", "x": 1457, "y": 1271, "d": "Pueblo del interior. Rockstar lo une a Raul Bautista, un atracador de bancos."}, {"n": "Mount Kalaga", "x": 1294, "y": 770, "d": "Montes y bosque del norte. Rockstar lo une a Brian Heder, traficante con un astillero en los cayos."}], "fr": "https://www.rockstargames.com/VI", "w": 2609, "h": 3645};
 var plano = function (x, y) { return [D.h - y, x]; };
 var mapa = L.map('mapa', { crs: L.CRS.Simple, minZoom: -2.5, maxZoom: 2, zoomSnap: 0.25, attributionControl: false });
 var limites = [[0, 0], [D.h, D.w]];
@@ -209,10 +230,76 @@ D.pts.forEach(function (p) {
   var ic = L.divIcon({ className: '', html: '<div class="pin" style="background:' + p.col + '"><span>' + p.em + '</span></div>', iconSize: [38, 38], iconAnchor: [4, 38], popupAnchor: [15, -36] });
   var m = L.marker(plano(p.x, p.y), { icon: ic, title: p.tit });
   m.bindPopup('<div class="pop"><img src="' + p.img + '" alt=""><h3>' + p.tit + '</h3>' + (p.et ? '<p><b>' + p.et + '</b></p>' : '') +
-    '<p>' + p.res + '</p><a href="' + p.url + '">Leer la guía</a><a class="yt" href="' + p.yt + '" target="_blank" rel="noopener">Ver vídeo</a></div>');
+    '<p>' + p.res + '</p><a href="' + p.url + '">Leer la guía</a><a class="yt" href="' + p.yt + '" target="_blank" rel="noopener">Ver vídeo</a>' +
+    '<br><button type="button" data-tengo="' + marcas.length + '"></button></div>');
   (capas[p.cat] = capas[p.cat] || L.layerGroup().addTo(mapa)).addLayer(m);
-  marcas.push({ p: p, m: m });
+  marcas.push({ p: p, m: m, id: p.url + '#' + p.x + ',' + p.y });
 });
+// ── lo que ya tengo (se guarda solo en este navegador) ──
+function leer(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+var tengo = leer('leonida-tengo'), ocultar = false;
+function pintarTengo() {
+  marcas.forEach(function (o) { var h = tengo.indexOf(o.id) >= 0, el = o.m.getElement();
+    if (el) el.firstChild.classList.toggle('hecho', h);
+    if (ocultar && h) o.m.setOpacity(0); else o.m.setOpacity(1); });
+  document.getElementById('cuenta').textContent = marcas.length ? 'Tienes ' + marcas.filter(function (o) { return tengo.indexOf(o.id) >= 0; }).length + ' de ' + marcas.length : '';
+  document.querySelectorAll('[data-tengo]').forEach(function (b) { var h = tengo.indexOf(marcas[+b.dataset.tengo].id) >= 0;
+    b.textContent = h ? 'Quitar de «lo tengo»' : '✅ Ya lo tengo'; b.classList.toggle('quitar', h); });
+}
+mapa.on('popupopen zoomend moveend layeradd', pintarTengo);
+document.getElementById('ocultar').addEventListener('click', function () { ocultar = !ocultar; this.classList.toggle('activo', ocultar);
+  this.textContent = ocultar ? 'Enseñar todos' : 'Ocultar los que tengo'; pintarTengo(); });
+// ── lugares oficiales de Rockstar ──
+var capaOfi = L.layerGroup().addTo(mapa);
+D.ofi.forEach(function (o) {
+  var ic = L.divIcon({ className: '', html: '<div class="pin ofi"><span>⭐</span></div>', iconSize: [38, 38], iconAnchor: [4, 38], popupAnchor: [15, -36] });
+  L.marker(plano(o.x, o.y), { icon: ic, title: o.n }).bindPopup('<div class="pop"><h3>⭐ ' + o.n + '</h3><p>' + o.d + '</p><p class="fuente">Lugar oficial · <a href="' +
+    D.fr + '" target="_blank" rel="noopener" style="background:none;color:#FFD45C;padding:0;margin:0">web de Rockstar</a></p></div>').addTo(capaOfi);
+});
+// ── mis marcas (solo en este navegador) ──
+var mias = leer('leonida-mias'), capaMias = L.layerGroup().addTo(mapa), modoMarca = false;
+function pintarMias() {
+  capaMias.clearLayers();
+  mias.forEach(function (o, i) {
+    var ic = L.divIcon({ className: '', html: '<div class="pin mia"><span>📌</span></div>', iconSize: [30, 30], iconAnchor: [3, 30], popupAnchor: [12, -28] });
+    L.marker(plano(o.x, o.y), { icon: ic, title: o.n }).bindPopup('<div class="pop"><h3>📌 ' + o.n.replace(/</g, '') + '</h3><p>' + cerca(o.x, o.y) +
+      '</p><button type="button" data-compartir="' + o.x + ',' + o.y + '">🔗 Copiar enlace</button><button type="button" class="quitar" data-borrar="' + i + '">Borrar</button></div>').addTo(capaMias);
+  });
+  if (typeof lista === 'function') lista();
+}
+document.getElementById('anadir').addEventListener('click', function () { modoMarca = !modoMarca; this.classList.toggle('activo', modoMarca);
+  this.textContent = modoMarca ? 'Pulsa en el mapa… (cancelar)' : '➕ Añadir mi marca'; document.body.classList.toggle('modo-marca', modoMarca);
+  if (modoMarca && innerWidth < 760) document.getElementById('panel').classList.add('plegado'); });
+mapa.on('click', function (ev) {
+  if (!modoMarca) return;
+  var x = Math.round(ev.latlng.lng), y = Math.round(D.h - ev.latlng.lat), n = prompt('¿Qué hay aquí?', '');
+  if (n) { mias.push({ n: n.slice(0, 60), x: x, y: y }); guardar('leonida-mias', mias); pintarMias(); }
+  document.getElementById('anadir').click();
+});
+// ── zona más cercana y compartir un sitio ──
+function cerca(x, y) { var mejor = null, dm = 1e12;
+  D.zonas.forEach(function (z) { var d = (z.x - x) * (z.x - x) + (z.y - y) * (z.y - y); if (d < dm) { dm = d; mejor = z; } });
+  return mejor ? '📍 Cerca de ' + mejor.n : ''; }
+var donde = document.getElementById('donde');
+mapa.on('mousemove', function (ev) { donde.textContent = cerca(ev.latlng.lng, D.h - ev.latlng.lat); });
+mapa.on('mouseout', function () { donde.textContent = ''; });
+function enlace(x, y) { return location.origin + location.pathname + '?x=' + x + '&y=' + y; }
+mapa.on('contextmenu', function (ev) {
+  var x = Math.round(ev.latlng.lng), y = Math.round(D.h - ev.latlng.lat);
+  L.popup().setLatLng(ev.latlng).setContent('<div class="pop"><h3>' + cerca(x, y) + '</h3><button type="button" data-compartir="' + x + ',' + y +
+    '">🔗 Copiar enlace a este sitio</button></div>').openOn(mapa);
+});
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-tengo],[data-borrar],[data-compartir]'); if (!b) return;
+  if (b.dataset.tengo) { var id = marcas[+b.dataset.tengo].id, k = tengo.indexOf(id);
+    if (k >= 0) tengo.splice(k, 1); else tengo.push(id); guardar('leonida-tengo', tengo); pintarTengo(); }
+  if (b.dataset.borrar) { mias.splice(+b.dataset.borrar, 1); guardar('leonida-mias', mias); mapa.closePopup(); pintarMias(); }
+  if (b.dataset.compartir) { var c = b.dataset.compartir.split(','), u = enlace(c[0], c[1]);
+    if (navigator.clipboard) navigator.clipboard.writeText(u); b.textContent = '✔ Enlace copiado'; }
+});
+document.querySelector('[data-capa="ofi"]').addEventListener('click', function () { this.classList.toggle('off');
+  if (this.classList.contains('off')) mapa.removeLayer(capaOfi); else mapa.addLayer(capaOfi); });
 document.querySelectorAll('[data-cat]').forEach(function (b) {
   b.addEventListener('click', function () { var c = capas[b.dataset.cat]; b.classList.toggle('off');
     if (b.classList.contains('off')) mapa.removeLayer(c); else mapa.addLayer(c); });
@@ -223,9 +310,14 @@ function lista() {
   var v = plano_(q.value), h = '';
   marcas.forEach(function (o, i) { var p = o.p; if (!v || plano_(p.tit + ' ' + p.et + ' ' + p.cn).indexOf(v) >= 0)
     h += '<button data-p="' + i + '"><span class="ico">' + p.em + '</span><span>' + p.tit + (p.et ? '<small>' + p.et + '</small>' : '<small>' + p.cn + '</small>') + '</span></button>'; });
+  var hm = ''; mias.forEach(function (o, i) { if (!v || plano_(o.n).indexOf(v) >= 0)
+    hm += '<button data-m="' + i + '"><span class="ico">📌</span><span>' + o.n.replace(/</g, '') + '<small>Tu marca</small></span></button>'; });
+  if (hm) h += '<h4>TUS MARCAS</h4>' + hm;
+  var ho = ''; D.ofi.forEach(function (o, i) { if (!v || plano_(o.n + ' ' + o.d).indexOf(v) >= 0)
+    ho += '<button data-o="' + i + '"><span class="ico">⭐</span><span>' + o.n + '<small>Lugar oficial de Rockstar</small></span></button>'; });
+  if (ho) h += '<h4>LUGARES OFICIALES</h4>' + ho;
   D.zonas.forEach(function (z, i) { if (v && plano_(z.n).indexOf(v) >= 0)
     h += '<button data-z="' + i + '"><span class="ico">📍</span><span>' + z.n + '<small>' + z.t + '</small></span></button>'; });
-  if (!v && !marcas.length) h = '<p style="padding:12px 14px;opacity:.7">Pronto habrá puntos aquí.</p>';
   if (v && !h) h = '<p style="padding:12px 14px;opacity:.7">Nada con «' + q.value.replace(/</g, '') + '».</p>';
   res.innerHTML = h;
 }
@@ -236,8 +328,17 @@ res.addEventListener('click', function (ev) {
   if (b.dataset.z) { var z = D.zonas[+b.dataset.z]; mapa.flyTo(plano(z.x, z.y), 0);
     if (eti) mapa.removeLayer(eti);
     eti = L.tooltip({ permanent: true, direction: 'top', className: 'zona-eti' }).setLatLng(plano(z.x, z.y)).setContent('📍 ' + z.n).addTo(mapa); }
+  if (b.dataset.m) { var o2 = mias[+b.dataset.m]; mapa.flyTo(plano(o2.x, o2.y), 0.5); }
+  if (b.dataset.o) { var o3 = D.ofi[+b.dataset.o]; mapa.flyTo(plano(o3.x, o3.y), -0.5);
+    setTimeout(function () { capaOfi.eachLayer(function (l) { if (l.options.title === o3.n) l.openPopup(); }); }, 700); }
   if (innerWidth < 760) document.getElementById('panel').classList.add('plegado');
 });
+pintarMias(); pintarTengo();
+// ?x=..&y=.. → enseña ese sitio (enlace compartido)
+var qs = new URLSearchParams(location.search), qx = parseInt(qs.get('x'), 10), qy = parseInt(qs.get('y'), 10);
+if (qx >= 0 && qy >= 0 && qx <= D.w && qy <= D.h) { mapa.setView(plano(qx, qy), 0.25);
+  L.popup().setLatLng(plano(qx, qy)).setContent('<div class="pop"><h3>📍 Te han compartido este sitio</h3><p>' + cerca(qx, qy) + '</p></div>').openOn(mapa);
+  L.circleMarker(plano(qx, qy), { radius: 10, color: '#FF3E8E', weight: 4, fillColor: '#FFD45C', fillOpacity: 1 }).addTo(mapa); }
 var pq = (location.search.match(/[?&]p=([\w-]+)/) || [])[1];
 if (pq) { var o = marcas.filter(function (o) { return o.p.url === 'guias/' + pq + '.html'; })[0];
   if (o) { mapa.setView(o.m.getLatLng(), 0.25); setTimeout(function () { o.m.openPopup(); }, 300); } }
