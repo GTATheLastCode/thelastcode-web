@@ -28,7 +28,7 @@ body{overflow:hidden}
   color:#fff;font:700 18px/1.15 Burbank,'Arial Narrow',sans-serif;padding:9px 14px;cursor:pointer}
 .resultados button:hover{background:rgba(255,212,92,.1)}
 .resultados small{display:block;font-size:14px;opacity:.6}
-.resultados .ico{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:#1B1446;border:2px solid #FFD45C}
+.resultados .ico{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:#120A2E;border:2px solid #FFD45C}
 .plegar{display:none}
 .pin{width:38px;height:38px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;
   border:3px solid #120A2E;box-shadow:0 4px 10px rgba(0,0,0,.5)}
@@ -62,6 +62,14 @@ body{overflow:hidden}
 .pin.hecho::after{content:'✔';position:absolute;transform:rotate(45deg);right:-6px;top:-8px;background:#45F28A;color:#120A2E;border-radius:50%;width:18px;height:18px;
   font-size:13px;display:flex;align-items:center;justify-content:center}
 .pin.ofi{background:#FFD45C}
+.pin2{position:relative;width:34px;height:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6));transition:transform .15s ease;transform-origin:50% 100%}
+.pin2 svg{display:block;width:100%;height:100%}
+.pin2.mia{width:28px;height:36px}
+.leaflet-marker-icon:hover .pin2{transform:scale(1.18)}
+.pin2.hecho svg{filter:grayscale(.85) brightness(.7)}
+.pin2.hecho::after{content:'';position:absolute;right:-4px;top:-3px;width:17px;height:17px;border-radius:50%;border:2px solid #120A2E;
+  background:#45F28A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23120A2E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.resultados .ico svg{display:block}
 .pin.mia{background:#fff;width:30px;height:30px}
 .pin.mia span{font-size:15px}
 .pop button{font:700 16px Burbank,'Arial Narrow',sans-serif;border:0;border-radius:6px;padding:6px 10px 4px;cursor:pointer;margin:0 6px 4px 0;background:#45F28A;color:#120A2E}
@@ -262,9 +270,39 @@ function pintarRotulos() { var zz = mapa.getZoom();
   Object.keys(rotulos).forEach(function (t) { var r = DESDE[t] || [0, 9], ver = zz >= r[0] && zz <= r[1];
     if (ver && !mapa.hasLayer(rotulos[t])) mapa.addLayer(rotulos[t]); if (!ver && mapa.hasLayer(rotulos[t])) mapa.removeLayer(rotulos[t]); }); }
 mapa.on('zoomend', pintarRotulos); pintarRotulos();
+// ── iconos propios en SVG (nada de emojis: se ven igual en todos los móviles) ──
+var GLIFO = {
+  armas: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 2.5v4.5M12 17v4.5M2.5 12H7M17 12h4.5"/>',
+  dinero: '<path d="M15.6 7.6C14.8 6.6 13.5 6 12 6c-2 0-3.5 1.1-3.5 2.8 0 3.9 7.3 2.2 7.3 6.2 0 1.8-1.6 3-3.8 3-1.6 0-3-.7-3.9-1.8"/><path d="M12 3.5V6M12 18v2.5"/>',
+  vehiculos: '<path d="M4 16.5v-3.8l2.3-5h11.4l2.3 5v3.8z"/><path d="M4 12.7h16"/><circle cx="8" cy="16.6" r="1.9" fill="#120A2E"/><circle cx="16" cy="16.6" r="1.9" fill="#120A2E"/>',
+  easter_eggs: '<path d="M12 3c3.6 0 6.3 6 6.3 10.2a6.3 6.3 0 0 1-12.6 0C5.7 9 8.4 3 12 3z"/><path d="M6.4 12.5l2.4-1.6 2.4 1.6 2.4-1.6 2.4 1.6 1.9-1.3"/>',
+  secretos: '<circle cx="12" cy="9.5" r="3.6"/><path d="M10.6 12.8L9.3 20h5.4l-1.3-7.2"/>',
+  policia: '<path d="M12 3l7 3v5.2c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6z"/><path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 14.2l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z" fill="currentColor" stroke-width="1"/>',
+  misiones: '<path d="M6.5 21V3.5"/><path d="M6.5 4.5h11l-2.4 4 2.4 4h-11"/>',
+  coleccionables: '<path d="M6 9.2L9 5h6l3 4.2L12 19.5z"/><path d="M6 9.2h12M10.3 9.2L12 19.5l1.7-10.3"/>',
+  lugares: '<path d="M12 20.5s6.2-5.6 6.2-10.4a6.2 6.2 0 0 0-12.4 0c0 4.8 6.2 10.4 6.2 10.4z"/><circle cx="12" cy="10.1" r="2.2"/>',
+  propiedades: '<path d="M3.8 11.4L12 4.2l8.2 7.2"/><path d="M6.2 9.6V20h11.6V9.6"/><path d="M10 20v-5h4v5"/>',
+  oficial: '<path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z" fill="currentColor"/>',
+  mia: '<path d="M7 3.8h10v16.4l-5-3.9-5 3.9z"/><path d="M12 7.6v5.2M9.4 10.2h5.2"/>',
+  ruta: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M7.8 17h6.7a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6h6.7"/>',
+  zona: '<path d="M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>'
+};
+function glifo(k) { return GLIFO[k] || GLIFO.lugares; }
+function pinSvg(cuerpo, g, color) {
+  return '<svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 42.4S3.2 27.2 3.2 16.6a13.8 13.8 0 0 1 27.6 0C30.8 27.2 17 42.4 17 42.4z" fill="' + cuerpo +
+    '" stroke="#120A2E" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.3 9.6a11.2 11.2 0 0 1 8.4-5.1" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<circle cx="17" cy="16.6" r="10.2" fill="#120A2E"/><g transform="translate(9.8 9.4) scale(.6)" fill="none" stroke="' + color + '" color="' + color +
+    '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' + g + '</g></svg>';
+}
+function icono(cuerpo, g, color, cls) {
+  var p = cls === 'mia' ? [28, 36] : [34, 44];
+  return L.divIcon({ className: '', html: '<div class="pin2 ' + (cls || '') + '">' + pinSvg(cuerpo, g, color || cuerpo) + '</div>', iconSize: p, iconAnchor: [p[0] / 2, p[1] - 1], popupAnchor: [0, -p[1] + 4] });
+}
+function icoLista(k, col) { return '<span class="ico" style="border-color:' + col + '"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="' + col + '" color="' + col +
+  '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' + glifo(k) + '</svg></span>'; }
 var capas = {}, marcas = [];
 D.pts.forEach(function (p) {
-  var ic = L.divIcon({ className: '', html: '<div class="pin" style="background:' + p.col + '"><span>' + p.em + '</span></div>', iconSize: [38, 38], iconAnchor: [4, 38], popupAnchor: [15, -36] });
+  var ic = icono(p.col, glifo(p.cat));
   var m = L.marker(plano(p.x, p.y), { icon: ic, title: p.tit });
   m.bindPopup('<div class="pop"><img src="' + p.img + '" alt=""><h3>' + p.tit + '</h3>' + (p.et ? '<p><b>' + p.et + '</b></p>' : '') +
     '<p>' + p.res + '</p><a href="' + p.url + '">Leer la guía</a><a class="yt" href="' + p.yt + '" target="_blank" rel="noopener">Ver vídeo</a>' +
@@ -290,7 +328,7 @@ document.getElementById('ocultar').addEventListener('click', function () { ocult
 // ── lugares oficiales de Rockstar ──
 var capaOfi = L.layerGroup().addTo(mapa);
 D.ofi.forEach(function (o) {
-  var ic = L.divIcon({ className: '', html: '<div class="pin ofi"><span>⭐</span></div>', iconSize: [38, 38], iconAnchor: [4, 38], popupAnchor: [15, -36] });
+  var ic = icono('#FFD45C', GLIFO.oficial);
   L.marker(plano(o.x, o.y), { icon: ic, title: o.n }).bindPopup('<div class="pop"><h3>⭐ ' + o.n + '</h3><p>' + o.d + '</p><p class="fuente">Lugar oficial · <a href="' +
     D.fr + '" target="_blank" rel="noopener" style="background:none;color:#FFD45C;padding:0;margin:0">web de Rockstar</a></p></div>').addTo(capaOfi);
 });
@@ -299,7 +337,7 @@ var mias = leer('leonida-mias'), capaMias = L.layerGroup().addTo(mapa), modoMarc
 function pintarMias() {
   capaMias.clearLayers();
   mias.forEach(function (o, i) {
-    var ic = L.divIcon({ className: '', html: '<div class="pin mia"><span>📌</span></div>', iconSize: [30, 30], iconAnchor: [3, 30], popupAnchor: [12, -28] });
+    var ic = icono('#FFFFFF', GLIFO.mia, '#FF3E8E', 'mia');
     L.marker(plano(o.x, o.y), { icon: ic, title: o.n }).bindPopup('<div class="pop"><h3>📌 ' + o.n.replace(/</g, '') + '</h3><p>' + cerca(o.x, o.y) +
       '</p><button type="button" data-compartir="' + o.x + ',' + o.y + '">🔗 Copiar enlace</button><button type="button" class="quitar" data-borrar="' + i + '">Borrar</button></div>').addTo(capaMias);
   });
@@ -346,18 +384,18 @@ var res = document.getElementById('resultados'), q = document.getElementById('bu
 function lista() {
   var v = plano_(q.value), h = '';
   marcas.forEach(function (o, i) { var p = o.p; if (!v || plano_(p.tit + ' ' + p.et + ' ' + p.cn).indexOf(v) >= 0)
-    h += '<button data-p="' + i + '"><span class="ico">' + p.em + '</span><span>' + p.tit + (p.et ? '<small>' + p.et + '</small>' : '<small>' + p.cn + '</small>') + '</span></button>'; });
+    h += '<button data-p="' + i + '">' + icoLista(p.cat, p.col) + '<span>' + p.tit + (p.et ? '<small>' + p.et + '</small>' : '<small>' + p.cn + '</small>') + '</span></button>'; });
   var hm = ''; mias.forEach(function (o, i) { if (!v || plano_(o.n).indexOf(v) >= 0)
-    hm += '<button data-m="' + i + '"><span class="ico">📌</span><span>' + o.n.replace(/</g, '') + '<small>Tu marca</small></span></button>'; });
+    hm += '<button data-m="' + i + '">' + icoLista('mia', '#FF3E8E') + '<span>' + o.n.replace(/</g, '') + '<small>Tu marca</small></span></button>'; });
   if (hm) h += '<h4>TUS MARCAS</h4>' + hm;
   var hr = ''; Object.keys(D.rutas).forEach(function (k) { var r = D.rutas[k]; if (!v || plano_(r.tit).indexOf(v) >= 0)
-    hr += '<button data-r="' + k + '"><span class="ico">🧭</span><span>' + r.tit + '<small>Recorrido de ' + r.pasos.length + ' pasos</small></span></button>'; });
+    hr += '<button data-r="' + k + '">' + icoLista('ruta', '#FFD45C') + '<span>' + r.tit + '<small>Recorrido de ' + r.pasos.length + ' pasos</small></span></button>'; });
   if (hr) h = '<h4>RECORRIDOS PASO A PASO</h4>' + hr + h;
   var ho = ''; D.ofi.forEach(function (o, i) { if (!v || plano_(o.n + ' ' + o.d).indexOf(v) >= 0)
-    ho += '<button data-o="' + i + '"><span class="ico">⭐</span><span>' + o.n + '<small>Lugar oficial de Rockstar</small></span></button>'; });
+    ho += '<button data-o="' + i + '">' + icoLista('oficial', '#FFD45C') + '<span>' + o.n + '<small>Lugar oficial de Rockstar</small></span></button>'; });
   if (ho) h += '<h4>LUGARES OFICIALES</h4>' + ho;
   D.zonas.forEach(function (z, i) { if (v && plano_(z.n).indexOf(v) >= 0)
-    h += '<button data-z="' + i + '"><span class="ico">📍</span><span>' + z.n + '<small>' + z.t + '</small></span></button>'; });
+    h += '<button data-z="' + i + '">' + icoLista('zona', '#3DE4FF') + '<span>' + z.n + '<small>' + z.t + '</small></span></button>'; });
   if (v && !h) h = '<p style="padding:12px 14px;opacity:.7">Nada con «' + q.value.replace(/</g, '') + '».</p>';
   res.innerHTML = h;
 }
