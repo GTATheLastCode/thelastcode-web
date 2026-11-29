@@ -71,7 +71,7 @@ body{overflow:hidden}
 .herr button.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .herr button.activo{background:#FF3E8E;color:#fff}
 .herr span{font-size:18px;opacity:.85}
-.sesion{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 14px 10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:18px}
+.sesion{position:absolute;z-index:1001;top:72px;right:14px;display:flex;gap:8px;align-items:center;max-width:calc(100vw - 90px);padding:6px 8px;border-radius:10px;background:rgba(18,10,46,.92);border:1px solid rgba(255,212,92,.5);box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:18px}
 .sesion[hidden]{display:none}
 .sesion img{width:26px;height:26px;border-radius:50%}
 .sesion b{color:#FFD45C}
@@ -281,12 +281,12 @@ footer a{margin-right:18px}
 <p class="sub">7 puntos de nuestras guías, 6 lugares oficiales y 91 zonas. Pulsa un punto para ver el vídeo y la guía; marca los que ya tienes.</p>
 <input id="buscar" type="search" placeholder="Busca una zona, un coche, un arma…" aria-label="Buscar en el mapa">
 <div class="herr"><button type="button" id="anadir">➕ Añadir mi marca</button><button type="button" class="sec" id="ocultar">Ocultar los que tengo</button><span id="cuenta"></span></div>
-<div class="sesion" id="sesion" hidden></div>
 <div class="chips"><button type="button" data-capa="ofi">⭐ Lugares oficiales (6)</button><button type="button" data-cat="vehiculos">🏎️ Vehículos (6)</button><button type="button" data-cat="easter_eggs">🥚 Easter eggs (1)</button></div>
 <div class="chips tiendas"><span>TIENDAS</span><button type="button" data-tipo="peluqueria"><i style="background:#FF7AC8"></i>Peluquerías (9)</button><button type="button" data-tipo="tatuajes"><i style="background:#B98CFF"></i>Tatuajes (5)</button><button type="button" data-tipo="ropa"><i style="background:#3DE4FF"></i>Ropa (23)</button><button type="button" data-tipo="armeria"><i style="background:#FF5A4E"></i>Armerías (6)</button><button type="button" data-tipo="taller"><i style="background:#FFB86B"></i>Talleres (6)</button><button type="button" data-tipo="gasolinera"><i style="background:#45F28A"></i>Gasolineras (14)</button><button type="button" data-tipo="comida"><i style="background:#FFD45C"></i>Comida (20)</button><button type="button" data-tipo="tienda"><i style="background:#7CF2C8"></i>Tiendas 24 h (17)</button></div>
 <div class="resultados" id="resultados"></div>
 <div class="ruta" id="ruta" hidden></div></div>
 <button class="mostrar" id="mostrar" type="button">☰ Leyenda</button>
+<div class="sesion" id="sesion" hidden></div>
 <div class="donde" id="donde"></div>
 <div class="velo-cuenta" id="velo-cuenta" hidden><div class="cuenta" role="dialog" aria-modal="true" aria-labelledby="cuenta-tit">
 <button class="cerrar" type="button" id="cuenta-x" aria-label="Cerrar">×</button>
@@ -506,7 +506,7 @@ window.nube = (function () {
   }
   function pintar() {
     caja.hidden = false;
-    if (!token) { caja.innerHTML = '<button type="button" class="abrir-cuenta" id="abrir-cuenta">👤 Iniciar sesión o registrarte</button><small>Opcional: guarda tus marcas en todos tus dispositivos.</small>';
+    if (!token) { caja.innerHTML = '<button type="button" class="abrir-cuenta" id="abrir-cuenta">👤 Entrar</button>';
       document.getElementById('abrir-cuenta').onclick = abrir;
       return; }
     caja.innerHTML = (quien.foto ? '<img src="' + quien.foto + '" alt="" referrerpolicy="no-referrer">' : '') + '<span>Hola, <b>' + quien.nombre + '</b></span>' +
@@ -519,14 +519,13 @@ window.nube = (function () {
   }
   var velo = document.getElementById('velo-cuenta'), botones = false;
   function abrir() {
-    try { localStorage.setItem('leonida-cuenta-vista', '1'); } catch (e) {}
     velo.hidden = false;
     if (!botones && window.google && google.accounts) { botones = true;
       var o = { theme: 'filled_blue', size: 'large', shape: 'pill', locale: 'es', width: 320 };
       google.accounts.id.renderButton(document.getElementById('btn-registro'), Object.assign({ text: 'signup_with' }, o));
       google.accounts.id.renderButton(document.getElementById('btn-entrar'), Object.assign({}, o, { text: 'signin_with', theme: 'outline' })); }
   }
-  function cerrar() { velo.hidden = true; }
+  function cerrar() { velo.hidden = true; try { sessionStorage.setItem('leonida-cuenta-no', '1'); } catch (e) {} }
   document.getElementById('cuenta-x').onclick = cerrar;
   document.getElementById('cuenta-no').onclick = cerrar;
   velo.addEventListener('click', function (ev) { if (ev.target === velo) cerrar(); });
@@ -554,10 +553,10 @@ window.nube = (function () {
   s.onload = function () {
     google.accounts.id.initialize({ client_id: GCID, callback: entrar, auto_select: true, cancel_on_tap_outside: true, use_fedcm_for_prompt: true });
     pintar(); if (!velo.hidden) abrir(); var antes = false; try { antes = localStorage.getItem('leonida-sesion') === '1'; } catch (e) {}
-    if (antes) { google.accounts.id.prompt(); return; }
-    var vista = false; try { vista = localStorage.getItem('leonida-cuenta-vista') === '1'; } catch (e) {}
+    if (antes) google.accounts.id.prompt();
+    var vista = false; try { vista = sessionStorage.getItem('leonida-cuenta-no') === '1'; } catch (e) {}
     var q = new URLSearchParams(location.search);
-    if (!vista && !q.has('editar') && !q.has('ruta')) setTimeout(function () { if (!token) abrir(); }, 4000);
+    if (!vista && !q.has('editar') && !q.has('ruta')) setTimeout(function () { if (!token) abrir(); }, antes ? 3500 : 1200);
   };
   document.head.appendChild(s); pintar();
   return { programar: function () { if (!token) return; clearTimeout(t); t = setTimeout(subir, 1200); } };
