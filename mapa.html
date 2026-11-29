@@ -71,6 +71,23 @@ body{overflow:hidden}
 .sesion small{flex-basis:100%;opacity:.7;font-size:13px;line-height:1.2}
 .sesion button{font:700 14px Burbank,'Arial Narrow',sans-serif;border-radius:7px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:4px 8px 2px;cursor:pointer}
 .sesion .ok{color:#45F28A}.sesion .mal{color:#FF8A7A}
+.sesion .abrir-cuenta{background:#FFD45C;color:#1B1446;border:0;font-size:16px;padding:6px 10px 4px}
+.velo-cuenta{position:fixed;inset:0;z-index:3000;background:rgba(8,4,24,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.velo-cuenta[hidden]{display:none}
+.cuenta{position:relative;width:100%;max-width:420px;background:linear-gradient(180deg,#2A1A5E,#1B1446);border:2px solid #FFD45C;border-radius:16px;
+  padding:22px 22px 16px;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.6);font-size:17px;line-height:1.3}
+.cuenta h2{margin:0 0 6px;font:700 30px/1 Burbank,'Arial Narrow',sans-serif;color:#FFD45C;letter-spacing:.5px;text-transform:uppercase}
+.cuenta p{margin:0 0 10px}
+.cuenta ul{margin:0 0 12px;padding:0;list-style:none}
+.cuenta li{padding:3px 0 3px 26px;position:relative}
+.cuenta li::before{content:'✔';position:absolute;left:2px;color:#45F28A}
+.cuenta .btns{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 10px}
+.cuenta .btns small{opacity:.75;font-size:14px}
+.cuenta .nota{font-size:13px;opacity:.7;margin:8px 0 0}
+.cuenta .nota a{color:#FFD45C}
+.cuenta .cerrar{position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;opacity:.7;line-height:1}
+.cuenta .ahora-no{display:block;margin:6px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;
+  font:700 16px Burbank,'Arial Narrow',sans-serif;padding:7px 14px 5px;cursor:pointer}
 .pin.hecho{position:relative;filter:grayscale(.75) brightness(.8)}
 .pin.hecho::after{content:'✔';position:absolute;transform:rotate(45deg);right:-6px;top:-8px;background:#45F28A;color:#120A2E;border-radius:50%;width:18px;height:18px;
   font-size:13px;display:flex;align-items:center;justify-content:center}
@@ -263,6 +280,17 @@ footer a{margin-right:18px}
 <div class="ruta" id="ruta" hidden></div></div>
 <button class="mostrar" id="mostrar" type="button">☰ Leyenda</button>
 <div class="donde" id="donde"></div>
+<div class="velo-cuenta" id="velo-cuenta" hidden><div class="cuenta" role="dialog" aria-modal="true" aria-labelledby="cuenta-tit">
+<button class="cerrar" type="button" id="cuenta-x" aria-label="Cerrar">×</button>
+<h2 id="cuenta-tit">Tu mapa, en tu cuenta</h2>
+<p>Registrarte es <b>gratis y opcional</b>: el mapa funciona igual sin cuenta. Sirve para:</p>
+<ul><li>Guardar tus propias marcas y lo que ya has conseguido.</li>
+<li>Verlo en el móvil, el ordenador o la tablet, siempre igual.</li>
+<li>No perderlo si borras el navegador o cambias de equipo.</li></ul>
+<div class="btns"><div id="btn-registro"></div><small>¿Ya tienes cuenta?</small><div id="btn-entrar"></div></div>
+<button class="ahora-no" type="button" id="cuenta-no">Ahora no, seguir sin cuenta</button>
+<p class="nota">Se usa tu cuenta de Google. Solo guardamos un código anónimo y tus marcas, nunca tu correo. Puedes borrarlo todo cuando quieras. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>
+</div></div>
 <div class="creditos">Mapa: GTA The Last Code · Nombres y lugares: Rockstar Games · Web de fans · Clic derecho o mantén pulsado para compartir un sitio</div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -441,8 +469,8 @@ window.nube = (function () {
   }
   function pintar() {
     caja.hidden = false;
-    if (!token) { caja.innerHTML = '<div id="btn-google"></div><small>Inicia sesión para guardar tus marcas y lo que ya tienes en todos tus dispositivos. Es opcional: sin sesión se guardan en este navegador.</small>';
-      if (window.google && google.accounts) google.accounts.id.renderButton(document.getElementById('btn-google'), { theme: 'filled_black', size: 'medium', text: 'signin_with', shape: 'pill', locale: 'es' });
+    if (!token) { caja.innerHTML = '<button type="button" class="abrir-cuenta" id="abrir-cuenta">👤 Iniciar sesión o registrarte</button><small>Opcional: guarda tus marcas en todos tus dispositivos.</small>';
+      document.getElementById('abrir-cuenta').onclick = abrir;
       return; }
     caja.innerHTML = (quien.foto ? '<img src="' + quien.foto + '" alt="" referrerpolicy="no-referrer">' : '') + '<span>Hola, <b>' + quien.nombre + '</b></span>' +
       '<span class="' + (estado.indexOf('✗') === 0 ? 'mal' : 'ok') + '">' + estado + '</span>' +
@@ -452,12 +480,26 @@ window.nube = (function () {
       if (!confirm('¿Borrar de nuestra web todas tus marcas guardadas en la nube? En este navegador se quedan.')) return;
       api('borrar').then(function () { estado = 'Datos borrados'; salir(); }).catch(fallo); };
   }
+  var velo = document.getElementById('velo-cuenta'), botones = false;
+  function abrir() {
+    try { localStorage.setItem('leonida-cuenta-vista', '1'); } catch (e) {}
+    velo.hidden = false;
+    if (!botones && window.google && google.accounts) { botones = true;
+      var o = { theme: 'filled_blue', size: 'large', shape: 'pill', locale: 'es', width: 280 };
+      google.accounts.id.renderButton(document.getElementById('btn-registro'), Object.assign({ text: 'signup_with' }, o));
+      google.accounts.id.renderButton(document.getElementById('btn-entrar'), Object.assign({}, o, { text: 'signin_with', theme: 'outline' })); }
+  }
+  function cerrar() { velo.hidden = true; }
+  document.getElementById('cuenta-x').onclick = cerrar;
+  document.getElementById('cuenta-no').onclick = cerrar;
+  velo.addEventListener('click', function (ev) { if (ev.target === velo) cerrar(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !velo.hidden) cerrar(); });
   function fallo(e) { if (e.cod === 401) { token = null; estado = ''; pintar(); return; } estado = '✗ ' + e.message; pintar(); }
   function subir() { if (!token) return; estado = 'Guardando…'; pintar();
     api('guardar', { mias: mias, tengo: tengo }).then(function () { estado = '✔ Guardado en tu cuenta'; pintar(); }).catch(fallo); }
   function unir(a, b, clave) { var vistos = {}, out = []; a.concat(b).forEach(function (x) { var k = clave(x); if (!vistos[k]) { vistos[k] = 1; out.push(x); } }); return out; }
   function entrar(resp) {
-    token = resp.credential;
+    token = resp.credential; cerrar();
     try { var p = JSON.parse(decodeURIComponent(escape(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))));
       quien = { nombre: String(p.given_name || p.name || 'jugador').replace(/</g, ''), foto: /^https:/.test(p.picture || '') ? p.picture : '' }; } catch (e) { quien = { nombre: 'jugador', foto: '' }; }
     try { localStorage.setItem('leonida-sesion', '1'); } catch (e) {}
@@ -474,8 +516,11 @@ window.nube = (function () {
   var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
   s.onload = function () {
     google.accounts.id.initialize({ client_id: GCID, callback: entrar, auto_select: true, cancel_on_tap_outside: true, use_fedcm_for_prompt: true });
-    pintar(); var antes = false; try { antes = localStorage.getItem('leonida-sesion') === '1'; } catch (e) {}
-    if (antes) google.accounts.id.prompt();
+    pintar(); if (!velo.hidden) abrir(); var antes = false; try { antes = localStorage.getItem('leonida-sesion') === '1'; } catch (e) {}
+    if (antes) { google.accounts.id.prompt(); return; }
+    var vista = false; try { vista = localStorage.getItem('leonida-cuenta-vista') === '1'; } catch (e) {}
+    var q = new URLSearchParams(location.search);
+    if (!vista && !q.has('editar') && !q.has('ruta')) setTimeout(function () { if (!token) abrir(); }, 4000);
   };
   document.head.appendChild(s); pintar();
   return { programar: function () { if (!token) return; clearTimeout(t); t = setTimeout(subir, 1200); } };
