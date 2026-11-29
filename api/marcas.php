@@ -4,7 +4,7 @@
 // Se guardan en un JSON por persona FUERA de la carpeta pública de la web. La persona puede borrarlo todo («borrar»).
 // Lo copia web.py a web/api/marcas.php; el CLIENT_ID es público (va también en mapa.html).
 
-const CLIENT_ID = '__CLIENT_ID__';
+const CLIENT_ID = '675736386046-okqrhapr1vqq719k1iri7dgntblfjt7j.apps.googleusercontent.com';
 const ORIGENES = ['https://thelastcode.mesatec.es'];
 const MAX_MIAS = 500, MAX_TENGO = 3000, MAX_BYTES = 200000;
 
