@@ -13,23 +13,29 @@
 body{overflow:hidden}
 #mapa{position:absolute;top:58px;left:0;right:0;bottom:0;background:#11A0CE}
 #mapa.leaflet-container{font:700 17px Burbank,'Arial Narrow',sans-serif}
-.panel{position:absolute;z-index:1000;top:72px;left:14px;width:340px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;
+.panel{position:absolute;z-index:1000;top:72px;left:14px;width:400px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;
   background:rgba(18,10,46,.94);border:1px solid rgba(255,212,92,.5);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);overflow:hidden}
 .panel h1{font-size:40px;margin:0;padding:14px 16px 0;text-align:left;text-shadow:0 3px 0 #FF3E8E}
 .panel h1 span{display:inline;font-size:1em;letter-spacing:.5px;color:#fff}
-.panel .sub{font-size:16px;opacity:.75;padding:2px 16px 10px;margin:0}
-.panel input{margin:0 14px 10px;padding:10px 12px;border-radius:8px;border:2px solid #FFD45C;background:#120A2E;color:#fff;font:700 19px Burbank,'Arial Narrow',sans-serif}
+.panel .sub{font-size:19px;line-height:1.2;opacity:.75;padding:2px 16px 10px;margin:0}
+.panel input{margin:0 14px 10px;padding:10px 12px;border-radius:8px;border:2px solid #FFD45C;background:#120A2E;color:#fff;font:700 21px Burbank,'Arial Narrow',sans-serif}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
-.chips button{font:700 15px Burbank,'Arial Narrow',sans-serif;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;
+.chips button{font:700 18px Burbank,'Arial Narrow',sans-serif;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;
   padding:5px 10px 3px;cursor:pointer}
 .chips button.off{opacity:.35}
 .resultados{overflow:auto;border-top:1px solid rgba(255,255,255,.1);flex:1}
 .resultados button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);
-  color:#fff;font:700 18px/1.15 Burbank,'Arial Narrow',sans-serif;padding:9px 14px;cursor:pointer}
+  color:#fff;font:700 21px/1.15 Burbank,'Arial Narrow',sans-serif;padding:10px 14px;cursor:pointer}
 .resultados button:hover{background:rgba(255,212,92,.1)}
-.resultados small{display:block;font-size:14px;opacity:.6}
-.resultados .ico{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:#120A2E;border:2px solid #FFD45C}
-.plegar{display:none}
+.resultados small{display:block;font-size:16px;opacity:.7}
+.resultados .ico{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:#120A2E;border:2px solid #FFD45C}
+.plegar{position:absolute;right:12px;top:14px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;
+  font:700 17px Burbank,'Arial Narrow',sans-serif;padding:6px 10px 4px;cursor:pointer}
+.plegar:hover{background:#FFD45C;color:#1B1446}
+.panel.oculto{display:none}
+.mostrar{position:absolute;z-index:1000;top:72px;left:60px;display:none;background:#FFD45C;color:#1B1446;border:2px solid #120A2E;border-radius:10px;
+  font:700 20px Burbank,'Arial Narrow',sans-serif;padding:9px 14px 6px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.panel.oculto ~ .mostrar{display:block}
 .pin{width:38px;height:38px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;
   border:3px solid #120A2E;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 .pin span{transform:rotate(45deg);font-size:19px;line-height:1}
@@ -50,14 +56,21 @@ body{overflow:hidden}
 .eti-isla span{font-size:15px;color:#FFF3C4}
 .eti-barrio span{font-size:14px;opacity:.95}
 .zona-eti{background:rgba(18,10,46,.85);border:1px solid #FFD45C;color:#FFD45C;font:700 16px Burbank,'Arial Narrow',sans-serif;border-radius:6px;padding:3px 8px 1px}
-.creditos{position:absolute;z-index:999;right:8px;bottom:6px;font-size:13px;background:rgba(18,10,46,.75);padding:3px 8px;border-radius:6px;color:#fff}
+.creditos{position:absolute;z-index:999;right:8px;bottom:6px;font-size:15px;background:rgba(18,10,46,.75);padding:3px 8px;border-radius:6px;color:#fff}
 .leaflet-control-attribution{display:none}
 .editar{position:absolute;z-index:1001;right:14px;top:72px;background:#FFD45C;color:#1B1446;padding:8px 12px;border-radius:8px;font-size:17px}
 .herr{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px;align-items:center}
-.herr button{font:700 15px Burbank,'Arial Narrow',sans-serif;border-radius:8px;border:0;background:#FFD45C;color:#1B1446;padding:6px 10px 4px;cursor:pointer}
+.herr button{font:700 18px Burbank,'Arial Narrow',sans-serif;border-radius:8px;border:0;background:#FFD45C;color:#1B1446;padding:6px 10px 4px;cursor:pointer}
 .herr button.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .herr button.activo{background:#FF3E8E;color:#fff}
-.herr span{font-size:15px;opacity:.8}
+.herr span{font-size:18px;opacity:.85}
+.sesion{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 14px 10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:15px}
+.sesion[hidden]{display:none}
+.sesion img{width:26px;height:26px;border-radius:50%}
+.sesion b{color:#FFD45C}
+.sesion small{flex-basis:100%;opacity:.7;font-size:13px;line-height:1.2}
+.sesion button{font:700 14px Burbank,'Arial Narrow',sans-serif;border-radius:7px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:4px 8px 2px;cursor:pointer}
+.sesion .ok{color:#45F28A}.sesion .mal{color:#FF8A7A}
 .pin.hecho{position:relative;filter:grayscale(.75) brightness(.8)}
 .pin.hecho::after{content:'✔';position:absolute;transform:rotate(45deg);right:-6px;top:-8px;background:#45F28A;color:#120A2E;border-radius:50%;width:18px;height:18px;
   font-size:13px;display:flex;align-items:center;justify-content:center}
@@ -92,13 +105,14 @@ body{overflow:hidden}
 .num{width:32px;height:32px;border-radius:50%;background:#FFD45C;color:#1B1446;border:3px solid #120A2E;display:flex;align-items:center;justify-content:center;
   font:700 18px/1 Burbank,'Arial Narrow',sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.5);transition:transform .2s}
 .num.activo{background:#FF3E8E;color:#fff;transform:scale(1.3)}
-.resultados h4{margin:0;padding:10px 14px 4px;font-size:15px;color:#FFD45C;letter-spacing:.5px}
+.resultados h4{margin:0;padding:12px 14px 4px;font-size:18px;color:#FFD45C;letter-spacing:.5px}
 .modo-marca .leaflet-container{cursor:crosshair}
 @media (max-width:760px){
   .donde{bottom:auto;top:66px}
   .panel{top:auto;bottom:0;left:0;right:0;width:auto;max-height:55vh;border-radius:14px 14px 0 0}
   .panel.plegado .resultados,.panel.plegado .chips,.panel.plegado input,.panel.plegado .sub{display:none}
-  .plegar{display:block;position:absolute;right:12px;top:12px;background:#FFD45C;color:#1B1446;border:0;border-radius:6px;font:700 16px Burbank,sans-serif;padding:6px 10px 4px}
+  .plegar{background:#FFD45C;color:#1B1446;border:0;border-radius:6px;font:700 16px Burbank,sans-serif;padding:6px 10px 4px}
+  .panel.oculto{display:flex}.panel.oculto ~ .mostrar{display:none}
 }
 </style>
 <style>
@@ -238,20 +252,23 @@ footer a{margin-right:18px}
 <body>
 <nav><div class="envoltura"><a class="marca" href="index.html"><img src="logo.png" alt="GTA The Last Code" width="76" height="42"></a><a href="guias/index.html">Wiki</a><a href="mapa.html">Mapa</a><a href="index.html#videos">Vídeos</a><a href="index.html#shorts">Shorts</a><a href="https://www.youtube.com/@gtalastcode" target="_blank" rel="noopener">YouTube</a></div></nav>
 <div id="mapa" role="application" aria-label="Mapa interactivo de Leonida"></div>
-<div class="panel" id="panel"><button class="plegar" id="plegar" type="button">▾</button>
+<div class="panel" id="panel"><button class="plegar" id="plegar" type="button" title="Ocultar la leyenda">◂ Ocultar</button>
 <h1><span>Mapa de Leonida</span></h1>
 <p class="sub">7 puntos de nuestras guías, 6 lugares oficiales y 91 zonas. Pulsa un punto para ver el vídeo y la guía; marca los que ya tienes.</p>
 <input id="buscar" type="search" placeholder="Busca una zona, un coche, un arma…" aria-label="Buscar en el mapa">
 <div class="herr"><button type="button" id="anadir">➕ Añadir mi marca</button><button type="button" class="sec" id="ocultar">Ocultar los que tengo</button><span id="cuenta"></span></div>
+<div class="sesion" id="sesion" hidden></div>
 <div class="chips"><button type="button" data-capa="ofi">⭐ Lugares oficiales (6)</button><button type="button" data-cat="vehiculos">🏎️ Vehículos (6)</button><button type="button" data-cat="easter_eggs">🥚 Easter eggs (1)</button></div>
 <div class="resultados" id="resultados"></div>
 <div class="ruta" id="ruta" hidden></div></div>
+<button class="mostrar" id="mostrar" type="button">☰ Leyenda</button>
 <div class="donde" id="donde"></div>
 <div class="creditos">Mapa: GTA The Last Code · Nombres y lugares: Rockstar Games · Web de fans · Clic derecho o mantén pulsado para compartir un sitio</div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 var D = {"pts": [{"x": 1778, "y": 1897, "et": "Emerus, detrás de una valla en Vice City (posición aproximada)", "tit": "10 coches gratis en GTA 6 que te puedes quedar (sin clonador)", "cat": "vehiculos", "em": "🏎️", "cn": "Vehículos", "col": "#3DE4FF", "url": "guias/coches-gratis-quedartelos-gta-6.html", "res": "Por qué pierdes los coches robados en GTA 6, cómo registrarlos con Moses y Randy, y 10 coches gratis sin clonador ni localizador.", "yt": "https://www.youtube.com/watch?v=ycFiUOjLC3g", "img": "https://i.ytimg.com/vi/ycFiUOjLC3g/mqdefault.jpg"}, {"x": 707, "y": 1926, "et": "McLaren Senna, Capri (posición aproximada)", "tit": "McLaren Senna gratis en GTA 6: dónde está (calle de Toretto)", "cat": "vehiculos", "em": "🏎️", "cn": "Vehículos", "col": "#3DE4FF", "url": "guias/mclaren-senna-gratis-capri-gta-6.html", "res": "En GTA 6 hay un McLaren Senna gratis en Capri, en la misma calle que el Chevelle de Toretto. Llegas, te subes y te lo llevas.", "yt": "https://www.youtube.com/shorts/i8dQHf694NI", "img": "https://i.ytimg.com/vi/i8dQHf694NI/mqdefault.jpg"}, {"x": 1457, "y": 1271, "et": "Almacén del Challenger, Ambrosia (posición aproximada)", "tit": "Dodge Challenger de Toretto en GTA 6: dónde está y con nitro", "cat": "vehiculos", "em": "🏎️", "cn": "Vehículos", "col": "#3DE4FF", "url": "guias/dodge-challenger-toretto-nitro-gta-6.html", "res": "El Dodge Challenger de Toretto con nitro está en un almacén vigilado de Ambrosia, en GTA 6, junto a un taller de pintura y una escopeta legendaria.", "yt": "https://www.youtube.com/shorts/icPpsR23szI", "img": "https://i.ytimg.com/vi/icPpsR23szI/mqdefault.jpg"}, {"x": 707, "y": 1926, "et": "Casa del Chevelle, Capri (posición aproximada)", "tit": "Dónde está el Chevelle de Toretto en GTA 6 (y un Porsche)", "cat": "vehiculos", "em": "🏎️", "cn": "Vehículos", "col": "#3DE4FF", "url": "guias/chevelle-toretto-donde-esta-gta-6.html", "res": "El Chevrolet Chevelle de Toretto está en el garaje de una casa de Capri, en GTA 6. En la misma casa tienes también un Porsche.", "yt": "https://www.youtube.com/shorts/__8jvTA_X0Y", "img": "https://i.ytimg.com/vi/__8jvTA_X0Y/mqdefault.jpg"}, {"x": 1091, "y": 1418, "et": "Ferrari en la grúa, Kelly County (posición aproximada)", "tit": "Ferrari Grotti en una grúa en GTA 6: dónde está en Kelly", "cat": "vehiculos", "em": "🏎️", "cn": "Vehículos", "col": "#3DE4FF", "url": "guias/ferrari-grotti-grua-kelly-gta-6.html", "res": "La Ferrari Grotti de GTA 6 está subida a una grúa en Kelly County, al norte de Leonida. Bájala y, desde el capítulo 3, quítale el localizador.", "yt": "https://www.youtube.com/shorts/yPCtxcA9MaY", "img": "https://i.ytimg.com/vi/yPCtxcA9MaY/mqdefault.jpg"}, {"x": 2050, "y": 1722, "et": "Rialto Islands (casa con la SF90)", "tit": "Dónde está la Ferrari SF90 gratis en GTA 6 (casa de Rialto)", "cat": "vehiculos", "em": "🏎️", "cn": "Vehículos", "col": "#3DE4FF", "url": "guias/ferrari-sf90-gratis-rialto-gta-6.html", "res": "La Ferrari SF90 amarilla de GTA 6 está aparcada en una casa de Rialto Islands, encima de Vice-Dale. Para llevártela necesitas el clonador de llaves.", "yt": "https://www.youtube.com/shorts/2PrurnWtiTQ", "img": "https://i.ytimg.com/vi/2PrurnWtiTQ/mqdefault.jpg"}, {"x": 1498, "y": 3098, "et": "Key Lento: aquí empieza (torre de radio, posición aproximada)", "tit": "El portal secreto a la Vice City de 2002 en GTA 6: guía completa", "cat": "easter_eggs", "em": "🥚", "cn": "Easter eggs", "col": "#FFD45C", "url": "guias/portal-secreto-vice-city-2002-gta-6.html", "res": "Cómo abrir el portal de GTA 6 a la Vice City de 2002: la torre de Key Lento, las 12 subestaciones en orden, el reactor 2 de noche y el premio de Tommy Vercetti.", "yt": "https://www.youtube.com/watch?v=gpRJkrcWUZ4", "img": "https://i.ytimg.com/vi/gpRJkrcWUZ4/mqdefault.jpg"}], "rutas": {"portal-secreto-vice-city-2002-gta-6": {"tit": "El portal secreto a la Vice City de 2002 en GTA 6: guía completa", "url": "guias/portal-secreto-vice-city-2002-gta-6.html", "cat": "easter_eggs", "yt": "https://www.youtube.com/watch?v=gpRJkrcWUZ4&", "pasos": [{"t": "Torre de radio de Key Lento", "d": "Baja la palanca y pulsa el botón. Ha empezado cuando la tele muestra el <b>Malibu<\/b>.", "x": 1498, "y": 3098, "seg": null, "aprox": true}, {"t": "Subestación de Vice-Dale", "d": "Abajo, junto al agua.", "x": 1634, "y": 2503, "seg": null, "aprox": true}, {"t": "Subestación de Balsero", "d": "", "x": 1546, "y": 1821, "seg": null, "aprox": true}, {"t": "Subestación de Key Lento", "d": "", "x": 1530, "y": 3040, "seg": null, "aprox": true}, {"t": "Subestación de Penmarch Island", "d": "", "x": 2143, "y": 1600, "seg": null, "aprox": true}, {"t": "Subestación de Vice City norte (Bayside)", "d": "Junto a Bayside.", "x": 1916, "y": 1714, "seg": null, "aprox": true}, {"t": "Subestación de Port Gellhorn norte", "d": "Al norte de Moses.", "x": 748, "y": 1194, "seg": null, "aprox": true}, {"t": "Subestación de Hamlet", "d": "", "x": 1473, "y": 2534, "seg": null, "aprox": true}, {"t": "Subestación de Gloriana Key", "d": "Los 8 silos.", "x": 2177, "y": 2303, "seg": null, "aprox": true}, {"t": "Subestación de Hamlet (a la izquierda de la H)", "d": "", "x": 1433, "y": 2560, "seg": null, "aprox": true}, {"t": "Subestación de Port Gellhorn sur", "d": "El edificio en forma de L.", "x": 760, "y": 1354, "seg": null, "aprox": true}, {"t": "Subestación de Hamlet (bajo la A)", "d": "La de debajo de la A del rótulo.", "x": 1500, "y": 2580, "seg": null, "aprox": true}, {"t": "Subestación de norte de Mariana County", "d": "Al norte de Grassrivers.", "x": 1165, "y": 2370, "seg": null, "aprox": true}, {"t": "Central T.H. (Tortoise Head), reactor 2", "d": "De noche, entre las 19:00 y las 06:00. Baja la palanca de la izquierda del portal y entra.", "x": null, "y": null, "seg": null, "aprox": false}]}}, "zonas": [{"n": "Lummox County", "t": "condado", "x": 1294, "y": 675}, {"n": "Kelly County", "t": "condado", "x": 1091, "y": 1418}, {"n": "Leonard County", "t": "condado", "x": 1860, "y": 1281}, {"n": "Vice-Dale County", "t": "condado", "x": 1923, "y": 2104}, {"n": "Mariana County", "t": "condado", "x": 1057, "y": 2704}, {"n": "Vice City", "t": "ciudad", "x": 1778, "y": 1897}, {"n": "Port Gellhorn", "t": "ciudad", "x": 748, "y": 1274}, {"n": "Vice Beach", "t": "ciudad", "x": 2288, "y": 1778}, {"n": "Hamlet", "t": "ciudad", "x": 1473, "y": 2534}, {"n": "Key Lento", "t": "ciudad", "x": 1498, "y": 3098}, {"n": "Ambrosia", "t": "ciudad", "x": 1457, "y": 1271}, {"n": "Grassrivers", "t": "zona", "x": 1165, "y": 2449}, {"n": "Belville", "t": "zona", "x": 1736, "y": 1422}, {"n": "Millport", "t": "zona", "x": 1749, "y": 783}, {"n": "Grayson", "t": "zona", "x": 967, "y": 737}, {"n": "Bonanza", "t": "zona", "x": 1252, "y": 445}, {"n": "Capri", "t": "zona", "x": 707, "y": 1926}, {"n": "Draper Island", "t": "isla", "x": 591, "y": 1052}, {"n": "Waning Sands", "t": "zona", "x": 1974, "y": 1142}, {"n": "Watson Bay", "t": "zona", "x": 1113, "y": 2605}, {"n": "Aeropuerto de Vice City (VCIA)", "t": "lugar", "x": 1486, "y": 2087}, {"n": "Southwind", "t": "zona", "x": 819, "y": 3556}, {"n": "Mile Zero Air Station", "t": "lugar", "x": 675, "y": 3614}, {"n": "Mount Kalaga National Park", "t": "lugar", "x": 1294, "y": 770}, {"n": "Lake Leonida", "t": "lugar", "x": 1597, "y": 1108}, {"n": "Buckskin Swamp", "t": "lugar", "x": 1204, "y": 1705}, {"n": "Little Cuba", "t": "barrio", "x": 1756, "y": 1948}, {"n": "Downtown", "t": "barrio", "x": 1868, "y": 1953}, {"n": "Washington Beach", "t": "barrio", "x": 2334, "y": 1608}, {"n": "Ocean Beach", "t": "barrio", "x": 2317, "y": 1906}, {"n": "Stockyard", "t": "barrio", "x": 1885, "y": 1627}, {"n": "Bayside", "t": "barrio", "x": 1916, "y": 1714}, {"n": "Rockridge", "t": "barrio", "x": 1736, "y": 1811}, {"n": "Crosstown", "t": "barrio", "x": 1858, "y": 1807}, {"n": "Balsero", "t": "barrio", "x": 1546, "y": 1821}, {"n": "Salton", "t": "barrio", "x": 1646, "y": 1977}, {"n": "La Perle", "t": "barrio", "x": 1807, "y": 1685}, {"n": "Decor District", "t": "barrio", "x": 1936, "y": 1561}, {"n": "Tequesta", "t": "barrio", "x": 1792, "y": 2186}, {"n": "Southside", "t": "barrio", "x": 1651, "y": 2395}, {"n": "Peacock Bay", "t": "barrio", "x": 1770, "y": 2342}, {"n": "South Vice-Dale", "t": "barrio", "x": 1634, "y": 2503}, {"n": "Rialto Islands", "t": "isla", "x": 2050, "y": 1688}, {"n": "Vespucci Island", "t": "isla", "x": 2075, "y": 1770}, {"n": "Catalan Island", "t": "isla", "x": 1999, "y": 1753}, {"n": "Casanova Island", "t": "isla", "x": 2135, "y": 1722}, {"n": "Penmarch Isle", "t": "isla", "x": 2143, "y": 1600}, {"n": "Gloriana Key", "t": "isla", "x": 2177, "y": 2303}, {"n": "Dalton Island", "t": "isla", "x": 2330, "y": 2186}, {"n": "Corsair Key", "t": "isla", "x": 1795, "y": 2738}, {"n": "Shoeless Keys", "t": "isla", "x": 1600, "y": 2814}, {"n": "Gellhorn", "t": "zona", "x": 890, "y": 1617}, {"n": "Emerald Springs", "t": "zona", "x": 1187, "y": 1515}, {"n": "Frogswater", "t": "zona", "x": 1145, "y": 1221}, {"n": "Manifest Canyon", "t": "lugar", "x": 989, "y": 1031}, {"n": "Moreau", "t": "zona", "x": 1349, "y": 539}, {"n": "Breakwater Quarry", "t": "lugar", "x": 1116, "y": 2140}, {"n": "Big Pine", "t": "zona", "x": 1006, "y": 2293}, {"n": "Bluegrass", "t": "zona", "x": 1473, "y": 2330}, {"n": "Pelican Valley", "t": "zona", "x": 1362, "y": 2721}, {"n": "Bobcat Key", "t": "isla", "x": 812, "y": 2364}, {"n": "Sandbars", "t": "isla", "x": 301, "y": 1454}, {"n": "Crude Islands", "t": "isla", "x": 430, "y": 1580}, {"n": "Belpoint", "t": "zona", "x": 391, "y": 2009}, {"n": "Wild Hog Point", "t": "lugar", "x": 585, "y": 1396}, {"n": "Zephyr Islands", "t": "isla", "x": 602, "y": 878}, {"n": "Featherstone Islands", "t": "isla", "x": 967, "y": 501}, {"n": "Hyde Island", "t": "isla", "x": 1512, "y": 343}, {"n": "Frampton Islands", "t": "isla", "x": 1705, "y": 462}, {"n": "Little Hardin Island", "t": "isla", "x": 2074, "y": 853}, {"n": "Leaf Links", "t": "lugar", "x": 2058, "y": 1490}, {"n": "Riquezas Keys", "t": "isla", "x": 510, "y": 3498}, {"n": "Abismo Key", "t": "isla", "x": 1162, "y": 3692}, {"n": "Maroon Key", "t": "isla", "x": 1164, "y": 3604}, {"n": "Permit Keys", "t": "isla", "x": 921, "y": 3539}, {"n": "Goose Key", "t": "isla", "x": 693, "y": 3527}, {"n": "Starfish Island", "t": "isla", "x": 2106, "y": 1872}, {"n": "Waxman Island", "t": "isla", "x": 2062, "y": 1948}, {"n": "Port Vice City", "t": "lugar", "x": 2160, "y": 2036}, {"n": "Tequesta Retreat", "t": "lugar", "x": 1943, "y": 2174}, {"n": "Leonida State Prison", "t": "lugar", "x": 1036, "y": 1673}, {"n": "Hamlet Correctional Institution", "t": "lugar", "x": 1447, "y": 2474}, {"n": "Saint Attaway Islands", "t": "isla", "x": 1384, "y": 405}, {"n": "East Lummox County", "t": "zona", "x": 1688, "y": 581}, {"n": "North Leonard County", "t": "zona", "x": 1580, "y": 870}, {"n": "South Leonard County", "t": "zona", "x": 1583, "y": 1566}, {"n": "South Kelly County", "t": "zona", "x": 1006, "y": 1841}, {"n": "West Vice-Dale County", "t": "zona", "x": 1179, "y": 1970}, {"n": "Vinewood Beach", "t": "barrio", "x": 2109, "y": 1187}, {"n": "Draper Bay", "t": "lugar", "x": 612, "y": 1220}, {"n": "Capri Sound", "t": "lugar", "x": 510, "y": 1846}], "ofi": [{"n": "Vice City", "x": 1778, "y": 1897, "d": "La gran ciudad de Leonida, la «Vice City, USA» de Rockstar: aquí arranca la conspiración en la que se meten Jason y Lucía."}, {"n": "Leonida Keys", "x": 1460, "y": 3140, "d": "Los cayos del sur. Según Rockstar, Jason trabajaba aquí para traficantes de la zona y Boobie Ike levantó su imperio de negocios."}, {"n": "Grassrivers", "x": 1165, "y": 2449, "d": "Pantanos y carreteras perdidas. Rockstar la une a Dre'Quan Priest y a su sello Only Raw Records."}, {"n": "Port Gellhorn", "x": 748, "y": 1274, "d": "Ciudad portuaria del oeste. Rockstar la une a los Real Dimez, los dos raperos del sello de Dre'Quan."}, {"n": "Ambrosia", "x": 1457, "y": 1271, "d": "Pueblo del interior. Rockstar lo une a Raul Bautista, un atracador de bancos."}, {"n": "Mount Kalaga", "x": 1294, "y": 770, "d": "Montes y bosque del norte. Rockstar lo une a Brian Heder, traficante con un astillero en los cayos."}], "fr": "https://www.rockstargames.com/VI", "w": 2609, "h": 3645};
+var GCID = "";
 var plano = function (x, y) { return [-y, x]; };
 var mapa = L.map('mapa', { crs: L.CRS.Simple, minZoom: -2.5, maxZoom: 4, zoomSnap: 0.25, attributionControl: false });
 var limites = [[-D.h, 0], [0, D.w]];
@@ -312,7 +329,7 @@ D.pts.forEach(function (p) {
 });
 // ── lo que ya tengo (se guarda solo en este navegador) ──
 function leer(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
-function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (window.nube) nube.programar(); }
 var tengo = leer('leonida-tengo'), ocultar = false;
 function pintarTengo() {
   marcas.forEach(function (o) { var h = tengo.indexOf(o.id) >= 0, el = o.m.getElement();
@@ -413,6 +430,56 @@ res.addEventListener('click', function (ev) {
   if (innerWidth < 760) document.getElementById('panel').classList.add('plegado');
 });
 pintarMias(); pintarTengo();
+// ── sesión opcional con Google: tus marcas y «lo tengo» en la nube, en todos tus dispositivos (api/marcas.php) ──
+window.nube = (function () {
+  var caja = document.getElementById('sesion'); if (!GCID || !caja) return null;
+  var token = null, quien = null, t = null, estado = '';
+  function api(accion, extra) {
+    return fetch('api/marcas.php', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ token: token, accion: accion }, extra || {})) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || 'Error'); e.cod = r.status; throw e; } return j; }); });
+  }
+  function pintar() {
+    caja.hidden = false;
+    if (!token) { caja.innerHTML = '<div id="btn-google"></div><small>Inicia sesión para guardar tus marcas y lo que ya tienes en todos tus dispositivos. Es opcional: sin sesión se guardan en este navegador.</small>';
+      if (window.google && google.accounts) google.accounts.id.renderButton(document.getElementById('btn-google'), { theme: 'filled_black', size: 'medium', text: 'signin_with', shape: 'pill', locale: 'es' });
+      return; }
+    caja.innerHTML = (quien.foto ? '<img src="' + quien.foto + '" alt="" referrerpolicy="no-referrer">' : '') + '<span>Hola, <b>' + quien.nombre + '</b></span>' +
+      '<span class="' + (estado.indexOf('✗') === 0 ? 'mal' : 'ok') + '">' + estado + '</span>' +
+      '<button type="button" id="salir">Cerrar sesión</button><button type="button" id="borrar-nube">Borrar mis datos</button>';
+    document.getElementById('salir').onclick = salir;
+    document.getElementById('borrar-nube').onclick = function () {
+      if (!confirm('¿Borrar de nuestra web todas tus marcas guardadas en la nube? En este navegador se quedan.')) return;
+      api('borrar').then(function () { estado = 'Datos borrados'; salir(); }).catch(fallo); };
+  }
+  function fallo(e) { if (e.cod === 401) { token = null; estado = ''; pintar(); return; } estado = '✗ ' + e.message; pintar(); }
+  function subir() { if (!token) return; estado = 'Guardando…'; pintar();
+    api('guardar', { mias: mias, tengo: tengo }).then(function () { estado = '✔ Guardado en tu cuenta'; pintar(); }).catch(fallo); }
+  function unir(a, b, clave) { var vistos = {}, out = []; a.concat(b).forEach(function (x) { var k = clave(x); if (!vistos[k]) { vistos[k] = 1; out.push(x); } }); return out; }
+  function entrar(resp) {
+    token = resp.credential;
+    try { var p = JSON.parse(decodeURIComponent(escape(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))));
+      quien = { nombre: String(p.given_name || p.name || 'jugador').replace(/</g, ''), foto: /^https:/.test(p.picture || '') ? p.picture : '' }; } catch (e) { quien = { nombre: 'jugador', foto: '' }; }
+    try { localStorage.setItem('leonida-sesion', '1'); } catch (e) {}
+    estado = 'Cargando tus marcas…'; pintar();
+    api('leer').then(function (j) {
+      var m = unir(j.mias || [], mias, function (o) { return o.n + '|' + o.x + '|' + o.y; }), tg = unir(j.tengo || [], tengo, String);
+      mias.length = 0; Array.prototype.push.apply(mias, m); tengo.length = 0; Array.prototype.push.apply(tengo, tg);
+      try { localStorage.setItem('leonida-mias', JSON.stringify(mias)); localStorage.setItem('leonida-tengo', JSON.stringify(tengo)); } catch (e) {}
+      pintarMias(); pintarTengo(); subir();
+    }).catch(fallo);
+  }
+  function salir() { token = null; quien = null; try { localStorage.removeItem('leonida-sesion'); } catch (e) {}
+    if (window.google && google.accounts) google.accounts.id.disableAutoSelect(); pintar(); }
+  var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+  s.onload = function () {
+    google.accounts.id.initialize({ client_id: GCID, callback: entrar, auto_select: true, cancel_on_tap_outside: true, use_fedcm_for_prompt: true });
+    pintar(); var antes = false; try { antes = localStorage.getItem('leonida-sesion') === '1'; } catch (e) {}
+    if (antes) google.accounts.id.prompt();
+  };
+  document.head.appendChild(s); pintar();
+  return { programar: function () { if (!token) return; clearTimeout(t); t = setTimeout(subir, 1200); } };
+})();
 // ?ruta=<slug>&paso=N → recorrido paso a paso de una guía
 (function () {
   var qr = new URLSearchParams(location.search), k = qr.get('ruta'), R = k && D.rutas[k];
@@ -469,7 +536,18 @@ if (qx >= 0 && qy >= 0 && qx <= D.w && qy <= D.h) { mapa.setView(plano(qx, qy), 
 var pq = (location.search.match(/[?&]p=([\w-]+)/) || [])[1];
 if (pq) { var o = marcas.filter(function (o) { return o.p.url === 'guias/' + pq + '.html'; })[0];
   if (o) { mapa.setView(o.m.getLatLng(), 0.25); setTimeout(function () { o.m.openPopup(); }, 300); } }
-document.getElementById('plegar').addEventListener('click', function () { document.getElementById('panel').classList.toggle('plegado'); });
+(function () {   // ordenador: ocultar / mostrar la leyenda (se recuerda) · móvil: plegar hacia abajo como antes
+  var panel = document.getElementById('panel'), pl = document.getElementById('plegar'), mo = document.getElementById('mostrar');
+  function movil() { return innerWidth < 760; }
+  function rotulo() { pl.textContent = movil() ? (panel.classList.contains('plegado') ? '▴' : '▾') : '◂ Ocultar'; }
+  try { if (!movil() && localStorage.getItem('leonida-leyenda') === 'oculta') panel.classList.add('oculto'); } catch (e) {}
+  pl.addEventListener('click', function () {
+    if (movil()) panel.classList.toggle('plegado');
+    else { panel.classList.add('oculto'); try { localStorage.setItem('leonida-leyenda', 'oculta'); } catch (e) {} }
+    rotulo(); });
+  mo.addEventListener('click', function () { panel.classList.remove('oculto'); try { localStorage.removeItem('leonida-leyenda'); } catch (e) {} rotulo(); });
+  addEventListener('resize', rotulo); rotulo();
+})();
 // ?editar → pulsa en el mapa y copia las coordenadas para el campo «mapa» de una guía
 if (location.search.indexOf('editar') >= 0) {
   var aviso = document.createElement('div'); aviso.className = 'editar'; aviso.textContent = 'Modo editar: pulsa en el mapa'; document.body.appendChild(aviso);
