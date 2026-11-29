@@ -64,30 +64,30 @@ body{overflow:hidden}
 .herr button.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .herr button.activo{background:#FF3E8E;color:#fff}
 .herr span{font-size:18px;opacity:.85}
-.sesion{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 14px 10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:15px}
+.sesion{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 14px 10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:18px}
 .sesion[hidden]{display:none}
 .sesion img{width:26px;height:26px;border-radius:50%}
 .sesion b{color:#FFD45C}
-.sesion small{flex-basis:100%;opacity:.7;font-size:13px;line-height:1.2}
-.sesion button{font:700 14px Burbank,'Arial Narrow',sans-serif;border-radius:7px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:4px 8px 2px;cursor:pointer}
+.sesion small{flex-basis:100%;opacity:.75;font-size:16px;line-height:1.2}
+.sesion button{font:700 17px Burbank,'Arial Narrow',sans-serif;border-radius:7px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:4px 8px 2px;cursor:pointer}
 .sesion .ok{color:#45F28A}.sesion .mal{color:#FF8A7A}
-.sesion .abrir-cuenta{background:#FFD45C;color:#1B1446;border:0;font-size:16px;padding:6px 10px 4px}
+.sesion .abrir-cuenta{background:#FFD45C;color:#1B1446;border:0;font-size:19px;padding:7px 12px 5px}
 .velo-cuenta{position:fixed;inset:0;z-index:3000;background:rgba(8,4,24,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .velo-cuenta[hidden]{display:none}
-.cuenta{position:relative;width:100%;max-width:420px;background:linear-gradient(180deg,#2A1A5E,#1B1446);border:2px solid #FFD45C;border-radius:16px;
-  padding:22px 22px 16px;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.6);font-size:17px;line-height:1.3}
-.cuenta h2{margin:0 0 6px;font:700 30px/1 Burbank,'Arial Narrow',sans-serif;color:#FFD45C;letter-spacing:.5px;text-transform:uppercase}
+.cuenta{position:relative;width:100%;max-width:500px;background:linear-gradient(180deg,#2A1A5E,#1B1446);border:2px solid #FFD45C;border-radius:16px;
+  padding:22px 22px 16px;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.6);font-size:21px;line-height:1.3}
+.cuenta h2{margin:0 0 8px;font:700 38px/1 Burbank,'Arial Narrow',sans-serif;color:#FFD45C;letter-spacing:.5px;text-transform:uppercase}
 .cuenta p{margin:0 0 10px}
 .cuenta ul{margin:0 0 12px;padding:0;list-style:none}
-.cuenta li{padding:3px 0 3px 26px;position:relative}
+.cuenta li{padding:4px 0 4px 30px;position:relative}
 .cuenta li::before{content:'✔';position:absolute;left:2px;color:#45F28A}
 .cuenta .btns{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 10px}
-.cuenta .btns small{opacity:.75;font-size:14px}
-.cuenta .nota{font-size:13px;opacity:.7;margin:8px 0 0}
+.cuenta .btns small{opacity:.8;font-size:18px}
+.cuenta .nota{font-size:16px;opacity:.75;margin:8px 0 0}
 .cuenta .nota a{color:#FFD45C}
 .cuenta .cerrar{position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;opacity:.7;line-height:1}
 .cuenta .ahora-no{display:block;margin:6px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;
-  font:700 16px Burbank,'Arial Narrow',sans-serif;padding:7px 14px 5px;cursor:pointer}
+  font:700 20px Burbank,'Arial Narrow',sans-serif;padding:9px 16px 6px;cursor:pointer}
 .pin.hecho{position:relative;filter:grayscale(.75) brightness(.8)}
 .pin.hecho::after{content:'✔';position:absolute;transform:rotate(45deg);right:-6px;top:-8px;background:#45F28A;color:#120A2E;border-radius:50%;width:18px;height:18px;
   font-size:13px;display:flex;align-items:center;justify-content:center}
@@ -485,7 +485,7 @@ window.nube = (function () {
     try { localStorage.setItem('leonida-cuenta-vista', '1'); } catch (e) {}
     velo.hidden = false;
     if (!botones && window.google && google.accounts) { botones = true;
-      var o = { theme: 'filled_blue', size: 'large', shape: 'pill', locale: 'es', width: 280 };
+      var o = { theme: 'filled_blue', size: 'large', shape: 'pill', locale: 'es', width: 320 };
       google.accounts.id.renderButton(document.getElementById('btn-registro'), Object.assign({ text: 'signup_with' }, o));
       google.accounts.id.renderButton(document.getElementById('btn-entrar'), Object.assign({}, o, { text: 'signin_with', theme: 'outline' })); }
   }
