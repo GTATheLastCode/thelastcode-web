@@ -6,7 +6,7 @@
 
 const CLIENT_ID = '675736386046-okqrhapr1vqq719k1iri7dgntblfjt7j.apps.googleusercontent.com';
 const ORIGENES = ['https://thelastcode.mesatec.es'];
-const MAX_MIAS = 500, MAX_TENGO = 3000, MAX_BYTES = 200000;
+const MAX_MIAS = 500, MAX_TENGO = 6000, MAX_BYTES = 600000;
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
