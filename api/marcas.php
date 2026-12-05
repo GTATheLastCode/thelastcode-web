@@ -68,7 +68,7 @@ $archivo = carpeta() . '/' . hash('sha256', $sal . $sub) . '.json';
 $accion = $d['accion'] ?? 'leer';
 
 function leerArchivo($f) {
-    if (!is_file($f)) return ['mias' => [], 'tengo' => []];
+    if (!is_file($f)) return ['mias' => [], 'tengo' => [], 'favs' => []];
     $j = json_decode((string)@file_get_contents($f), true);
     return is_array($j) ? $j : ['mias' => [], 'tengo' => []];
 }
@@ -78,13 +78,18 @@ function limpiar($d) {
         if (!is_array($m) || !is_numeric($m['x'] ?? null) || !is_numeric($m['y'] ?? null)) continue;
         $n = trim(strip_tags((string)($m['n'] ?? '')));
         if ($n === '') continue;
-        $mias[] = ['n' => mb_substr($n, 0, 60), 'x' => max(-50000, min(50000, (int)$m['x'])), 'y' => max(-50000, min(50000, (int)$m['y']))];
+        $nota = trim(strip_tags((string)($m['d'] ?? '')));
+        $mias[] = ['n' => mb_substr($n, 0, 60), 'x' => max(-50000, min(50000, (int)$m['x'])), 'y' => max(-50000, min(50000, (int)$m['y']))] + ($nota !== '' ? ['d' => mb_substr($nota, 0, 500)] : []);
     }
     $tengo = [];
     foreach (array_slice(is_array($d['tengo'] ?? null) ? $d['tengo'] : [], 0, MAX_TENGO) as $t) {
         if (is_string($t) && strlen($t) <= 200) $tengo[] = $t;
     }
-    return ['mias' => $mias, 'tengo' => array_values(array_unique($tengo))];
+    $favs = [];   // favoritos del mapa (mismos identificadores que «tengo»)
+    foreach (array_slice(is_array($d['favs'] ?? null) ? $d['favs'] : [], 0, MAX_TENGO) as $t) {
+        if (is_string($t) && strlen($t) <= 200) $favs[] = $t;
+    }
+    return ['mias' => $mias, 'tengo' => array_values(array_unique($tengo)), 'favs' => array_values(array_unique($favs))];
 }
 
 if ($accion === 'leer') fin(200, ['ok' => true] + leerArchivo($archivo));
