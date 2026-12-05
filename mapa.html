@@ -494,9 +494,9 @@ if (AJ.agrupar === undefined) AJ.agrupar = true;   // con miles de puntos, agrup
 // minZoom entero: con uno fraccionario (−2,5) Leaflet.markercluster no dibuja los puntos sueltos
 var mapa = L.map('mapa', { crs: L.CRS.Simple, minZoom: -3, maxZoom: 4, zoomSnap: 0.25, attributionControl: false, zoomControl: false });
 var limites = [[-D.h, 0], [0, D.w]];
-// mapa propio en teselas (mapa/p1/{z}/{x}/{y}.webp, zoom −3 a 3; si se rehacen, cambia la carpeta a p2, p3… para saltarse la caché de 7 días); su extensión en unidades del póster:
+// mapa propio en teselas (mapa/p2/{z}/{x}/{y}.webp, zoom −3 a 3; si se rehacen, cambia la carpeta a p2, p3… para saltarse la caché de 7 días); su extensión en unidades del póster:
 var extension = [[-3797, -230], [226, 2879]];
-L.tileLayer('mapa/p1/{z}/{x}/{y}.webp', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 3, minZoom: -3, maxZoom: 4, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
+L.tileLayer('mapa/p2/{z}/{x}/{y}.webp', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 3, minZoom: -3, maxZoom: 4, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
 mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 300, 2879 + 300]]);
 // nombres de zonas encima del mapa (el mapa propio no lleva rótulos), según el zoom; se pueden quitar en Ajustes
 var DESDE = { condado: [-3, 0.25], ciudad: [-1.25, 9], zona: [0, 9], lugar: [0, 9], isla: [0, 9], barrio: [0.75, 9] };
