@@ -491,7 +491,8 @@ function guardar(k, v) { guardarLocal(k, v); if (window.nube) nube.programar(); 
 var AJ = leerObj('leonida-ajustes');   // { neon, nombres, agrupar }
 if (AJ.nombres === undefined) AJ.nombres = true;
 if (AJ.agrupar === undefined) AJ.agrupar = true;   // con miles de puntos, agrupados de entrada
-var mapa = L.map('mapa', { crs: L.CRS.Simple, minZoom: -2.5, maxZoom: 4, zoomSnap: 0.25, attributionControl: false, zoomControl: false });
+// minZoom entero: con uno fraccionario (−2,5) Leaflet.markercluster no dibuja los puntos sueltos
+var mapa = L.map('mapa', { crs: L.CRS.Simple, minZoom: -3, maxZoom: 4, zoomSnap: 0.25, attributionControl: false, zoomControl: false });
 var limites = [[-D.h, 0], [0, D.w]];
 // mapa propio en teselas (mapa/p1/{z}/{x}/{y}.webp, zoom −3 a 3; si se rehacen, cambia la carpeta a p2, p3… para saltarse la caché de 7 días); su extensión en unidades del póster:
 var extension = [[-3797, -230], [226, 2879]];
@@ -834,7 +835,7 @@ res.addEventListener('click', function (ev) {
     var antes = F.solo ? F.solo.antes : JSON.parse(JSON.stringify(F.off));
     F.off = {}; GRUPOS.forEach(function (x) { x.keys.forEach(function (c) { if (quedan.indexOf(c.key) < 0) F.off[c.key] = 1; }); });
     F.solo = { k: k, n: g2 ? g2.n.charAt(0) + g2.n.slice(1).toLowerCase() : NOMBRE_CAT[k], antes: antes }; F.todo = false;
-    if (g2) gabiertos[k] = true;
+    if (g2) gabiertos[k] = true; else { abiertos[k] = true; GRUPOS.forEach(function (x) { if (x.keys.some(function (c) { return c.key === k; })) gabiertos[x.k] = true; }); }   // su lista de puntos, abierta
     if (qv) { qv = ''; q.value = ''; }
     guardarFiltros(); cargarVehiculos(); aplicar(); render(); encuadrar();
     var sel = res.querySelector('.cat.solo'); if (sel) sel.scrollIntoView({ block: 'nearest' });
