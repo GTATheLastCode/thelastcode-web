@@ -1,3 +1,7 @@
 Thumbs.db
 .DS_Store
 *.bak*
+
+# pruebas locales con mapas ajenos: NUNCA se publican
+prueba-tif/
+mapa-prueba.html
