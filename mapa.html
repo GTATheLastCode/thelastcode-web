@@ -800,7 +800,7 @@ function render() {
       if (!g.keys.length) return;
       var todosOff = g.keys.every(function (c) { return F.off[c.key]; }), ga = !!gabiertos[g.k];
       var total = g.keys.reduce(function (s, c) { var a = POR_KEY[c.key] || []; return s + (a.length || c.cu || 0); }, 0);
-      h += '<div class="cat grupo2' + (todosOff ? ' off' : '') + (ga ? ' abierta' : '') + (F.solo && F.solo.k === g.k ? ' solo' : '') + '"><button type="button" class="nom" data-gsolo="' + g.k + '" title="Ver solo ' + esc(g.n) + '"><span class="gcol" style="background:' + (g.c || '#FFD45C') + '"></span>' +
+      h += '<div class="cat grupo2' + (todosOff ? ' off' : '') + (ga ? ' abierta' : '') + (F.solo && F.solo.k === g.k ? ' solo' : '') + '"><button type="button" class="nom" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" title="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '"><span class="gcol" style="background:' + (g.c || '#FFD45C') + '"></span>' +
         '<span>' + esc(g.n) + '</span><b>' + total.toLocaleString('es-ES') + '</b></button><button type="button" class="flecha" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" aria-label="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '">▸</button><button type="button" class="ojo" data-grupo="' + g.k + '" aria-pressed="' + !todosOff + '" title="' +
         (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '" aria-label="' + (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '">' + (todosOff ? OJO_NO : OJO) + '</button></div>';
       if (!ga) return;
