@@ -218,6 +218,13 @@ body{overflow:hidden}
 .blip.hecho{filter:grayscale(.8) brightness(.75);position:relative}
 .blip.hecho::after{content:'';position:absolute;right:-6px;top:-6px;width:13px;height:13px;border-radius:50%;border:2px solid #120A2E;
   background:#45F28A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23120A2E' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.resultados button.flecha{flex:none;width:36px;height:44px;padding:0;justify-content:center;border:0;opacity:.7;font-size:16px;transition:transform .15s}
+.resultados .cat.abierta > button.flecha{transform:rotate(90deg)}
+.resultados .cat.solo{background:rgba(255,212,92,.16);box-shadow:inset 4px 0 0 #FFD45C}
+.resultados .pista{margin:0;padding:8px 14px 2px;font-size:15px;opacity:.65;line-height:1.2}
+.aviso-solo{display:flex;align-items:center;gap:8px;margin:8px 14px 4px;padding:8px 10px 6px;border-radius:9px;background:#FFD45C;color:#1B1446;font-size:17px}
+.aviso-solo span{flex:1;line-height:1.15}
+.resultados .aviso-solo button{width:auto;flex:none;background:#1B1446;color:#fff;border:0;border-radius:7px;font-size:16px;padding:6px 10px 4px}
 .resultados .cat.grupo2 button.nom{font-size:19px;letter-spacing:.5px;color:#FFD45C;padding-left:14px}
 .resultados .gcol{flex:none;width:12px;height:30px;border-radius:4px}
 .pop2 .codigo{font-size:18px!important;opacity:1!important}.pop2 .codigo b{font-size:26px;color:#45F28A;letter-spacing:2px}
@@ -786,19 +793,21 @@ function render() {
     h = '<button type="button" class="anadir-nota" data-c="nota">＋ Añadir una nota en el mapa</button>' +
       (mias.length ? mias.map(filaNota).join('') : '<p class="vacio">Pon tus propias notas en el mapa: dónde dejaste un coche, un sitio para fotos… Solo las ves tú.</p>');
   } else {
+    if (F.solo) h += '<div class="aviso-solo"><span>Mostrando solo: <b>' + esc(F.solo.n) + '</b></span><button type="button" data-versolo>Ver todas</button></div>';
+    else h += '<p class="pista">Pulsa una categoría para ver solo esa en el mapa. El ojo la enciende o la apaga.</p>';
     GRUPOS.forEach(function (g) {
       if (!g.keys.length) return;
       var todosOff = g.keys.every(function (c) { return F.off[c.key]; }), ga = !!gabiertos[g.k];
       var total = g.keys.reduce(function (s, c) { var a = POR_KEY[c.key] || []; return s + (a.length || c.cu || 0); }, 0);
-      h += '<div class="cat grupo2' + (todosOff ? ' off' : '') + (ga ? ' abierta' : '') + '"><button type="button" class="nom" data-gabrir="' + g.k + '" aria-expanded="' + ga + '"><span class="gcol" style="background:' + (g.c || '#FFD45C') + '"></span>' +
-        '<span>' + esc(g.n) + '</span><b>' + total.toLocaleString('es-ES') + '</b><i>▸</i></button><button type="button" class="ojo" data-grupo="' + g.k + '" aria-pressed="' + !todosOff + '" title="' +
+      h += '<div class="cat grupo2' + (todosOff ? ' off' : '') + (ga ? ' abierta' : '') + (F.solo && F.solo.k === g.k ? ' solo' : '') + '"><button type="button" class="nom" data-gsolo="' + g.k + '" title="Ver solo ' + esc(g.n) + '"><span class="gcol" style="background:' + (g.c || '#FFD45C') + '"></span>' +
+        '<span>' + esc(g.n) + '</span><b>' + total.toLocaleString('es-ES') + '</b></button><button type="button" class="flecha" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" aria-label="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '">▸</button><button type="button" class="ojo" data-grupo="' + g.k + '" aria-pressed="' + !todosOff + '" title="' +
         (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '" aria-label="' + (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '">' + (todosOff ? OJO_NO : OJO) + '</button></div>';
       if (!ga) return;
       g.keys.forEach(function (c) {
         var its = POR_KEY[c.key] || [], off = !!F.off[c.key], ab = !!abiertos[c.key], cu = its.length || c.cu || 0;
         var hechos = its.length && esCol(its[0]) ? its.filter(function (o) { return tiene(o.id); }).length + '/' : '';
-        h += '<div class="cat' + (off ? ' off' : '') + (ab ? ' abierta' : '') + '"><button type="button" class="nom" data-abrir="' + c.key + '" aria-expanded="' + ab + '">' + icoLista(c.gl, c.col) +
-          '<span>' + esc(c.n) + '</span><b>' + hechos + cu.toLocaleString('es-ES') + '</b><i>▸</i></button><button type="button" class="ojo" data-ojo="' + c.key + '" aria-pressed="' + !off + '" title="' +
+        h += '<div class="cat' + (off ? ' off' : '') + (ab ? ' abierta' : '') + (F.solo && F.solo.k === c.key ? ' solo' : '') + '"><button type="button" class="nom" data-solo="' + c.key + '" title="Ver solo ' + esc(c.n) + '">' + icoLista(c.gl, c.col) +
+          '<span>' + esc(c.n) + '</span><b>' + hechos + cu.toLocaleString('es-ES') + '</b></button><button type="button" class="flecha" data-abrir="' + c.key + '" aria-expanded="' + ab + '" aria-label="Lista de ' + esc(c.n) + '">▸</button><button type="button" class="ojo" data-ojo="' + c.key + '" aria-pressed="' + !off + '" title="' +
           (off ? 'Mostrar ' : 'Ocultar ') + esc(c.n) + '" aria-label="' + (off ? 'Mostrar ' : 'Ocultar ') + esc(c.n) + '">' + (off ? OJO_NO : OJO) + '</button></div>';
         if (ab) h += '<div class="sub-lista">' + (its.length ? its.slice(0, 300).map(filaItem).join('') + (its.length > 300 ? '<p class="vacio">Y ' + (its.length - 300) + ' más en el mapa.</p>' : '')
           : '<p class="vacio">Enciende el ojo para cargarlos.</p>') + '</div>';
@@ -815,11 +824,25 @@ q.addEventListener('input', function () { qv = plano_(q.value.trim()); aplicar()
 document.querySelectorAll('[data-pes]').forEach(function (b) { b.addEventListener('click', function () { pestana = b.dataset.pes; if (qv) { q.value = ''; qv = ''; aplicar(); } render(); }); });
 res.addEventListener('click', function (ev) {
   var b = ev.target.closest('button'); if (!b) return;
-  if (b.dataset.ojo) { if (F.off[b.dataset.ojo]) delete F.off[b.dataset.ojo]; else F.off[b.dataset.ojo] = 1; F.todo = false; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
+  if (b.dataset.ojo) { if (F.off[b.dataset.ojo]) delete F.off[b.dataset.ojo]; else F.off[b.dataset.ojo] = 1; F.todo = false; F.solo = null; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
   if (b.dataset.gabrir) { gabiertos[b.dataset.gabrir] = !gabiertos[b.dataset.gabrir]; render(); return; }
   if (b.dataset.abrir) { abiertos[b.dataset.abrir] = !abiertos[b.dataset.abrir]; render(); return; }
+  if (b.dataset.solo || b.dataset.gsolo) {
+    var k = b.dataset.solo || b.dataset.gsolo;
+    if (F.solo && F.solo.k === k) { quitarSolo(); return; }
+    var g2 = b.dataset.gsolo ? GRUPOS.filter(function (x) { return x.k === k; })[0] : null, quedan = g2 ? g2.keys.map(function (c) { return c.key; }) : [k];
+    var antes = F.solo ? F.solo.antes : JSON.parse(JSON.stringify(F.off));
+    F.off = {}; GRUPOS.forEach(function (x) { x.keys.forEach(function (c) { if (quedan.indexOf(c.key) < 0) F.off[c.key] = 1; }); });
+    F.solo = { k: k, n: g2 ? g2.n.charAt(0) + g2.n.slice(1).toLowerCase() : NOMBRE_CAT[k], antes: antes }; F.todo = false;
+    if (g2) gabiertos[k] = true;
+    if (qv) { qv = ''; q.value = ''; }
+    guardarFiltros(); cargarVehiculos(); aplicar(); render(); encuadrar();
+    var sel = res.querySelector('.cat.solo'); if (sel) sel.scrollIntoView({ block: 'nearest' });
+    if (innerWidth < 760) document.getElementById('panel').classList.add('plegado');
+    return; }
+  if (b.dataset.versolo !== undefined) { quitarSolo(); return; }
   if (b.dataset.grupo) { var g = GRUPOS.filter(function (x) { return x.k === b.dataset.grupo; })[0], apagar = g.keys.some(function (c) { return !F.off[c.key]; });
-    g.keys.forEach(function (c) { if (apagar) F.off[c.key] = 1; else delete F.off[c.key]; }); F.todo = false; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
+    g.keys.forEach(function (c) { if (apagar) F.off[c.key] = 1; else delete F.off[c.key]; }); F.todo = false; F.solo = null; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
   if (b.dataset.it) { abrirItem(ITEMS[+b.dataset.it]); return; }
   if (b.dataset.z) { var z = D.zonas[+b.dataset.z]; mapa.flyTo(plano(z.x, z.y), 0);
     if (eti) mapa.removeLayer(eti);
@@ -831,7 +854,16 @@ res.addEventListener('click', function (ev) {
 });
 document.getElementById('todo').addEventListener('click', function () { F.todo = !F.todo; guardarFiltros(); aplicar(); });
 document.getElementById('ocultar').addEventListener('click', function () { F.enc = !F.enc; guardarFiltros(); aplicar(); });
-document.getElementById('reset').addEventListener('click', function () { F = { off: {} }; q.value = ''; qv = ''; guardarFiltros(); aplicar(); render(); avisar('Filtros restablecidos'); });
+document.getElementById('reset').addEventListener('click', function () { F = { off: porDefecto() }; F.v = 2; F.vv = 1; q.value = ''; qv = ''; guardarFiltros(); aplicar(); render(); avisar('Filtros restablecidos'); });
+function porDefecto() {   // lo que va apagado de entrada: tiendas de GTADB (repetidas) y vehículos (son miles)
+  var o = {}; D.orden_tipos.forEach(function (k) { o['tipo:' + k] = 1; });
+  if (GM.veh) GM.veh.cats.forEach(function (c) { o['gv:' + c.k] = 1; }); return o; }
+function quitarSolo() { F.off = F.solo && F.solo.antes ? F.solo.antes : porDefecto(); F.solo = null; guardarFiltros(); aplicar(); render(); mapa.flyToBounds(limites, { duration: .6 }); }
+function encuadrar() {   // acerca el mapa a lo que se ve
+  var v = ITEMS.filter(visible); if (!v.length) { avisar('Esta categoría aún no tiene puntos'); return; }
+  if (v.length === 1) { mapa.flyTo(plano(v[0].x, v[0].y), 1, { duration: .6 }); return; }
+  mapa.flyToBounds(L.latLngBounds(v.map(function (it) { return plano(it.x, it.y); })), { padding: [40, 40], maxZoom: 1.5, duration: .6,
+    paddingTopLeft: L.point(innerWidth >= 760 && !document.getElementById('panel').classList.contains('oculto') ? 430 : 30, 40) }); }
 // ── clics dentro de las ventanas (y en botones con data-c en cualquier sitio) ──
 document.addEventListener('change', function (ev) {
   var c = ev.target.closest('[data-enc]'); if (!c) return;
