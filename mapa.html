@@ -244,7 +244,7 @@ body{overflow:hidden}
 .aviso-solo span{flex:1;line-height:1.15}
 .resultados .aviso-solo button{width:auto;flex:none;background:#1B1446;color:#fff;border:0;border-radius:7px;font-size:16px;padding:6px 10px 4px}
 .resultados .cat.grupo2 button.nom{font-size:19px;letter-spacing:.5px;color:#FFFFFF;padding-left:14px}
-.resultados .cat.seccion{background:rgba(255,255,255,.05)}.resultados .cat.seccion button.nom{font-size:17px;color:#E9F7D5;text-transform:uppercase;letter-spacing:.4px}.resultados .cat.seccion small{display:inline;opacity:.6;font-size:13px}
+.resultados .cat.seccion{background:rgba(255,255,255,.05)}.resultados .ojo-vacio{flex:none;width:44px}.resultados .cat.seccion button.nom{font-size:17px;color:#E9F7D5;text-transform:uppercase;letter-spacing:.4px}.resultados .cat.seccion small{display:inline;opacity:.6;font-size:13px}
 .resultados .gcol{flex:none;width:12px;height:30px;border-radius:4px}
 .pop2 .codigo{font-size:18px!important;opacity:1!important}.pop2 .codigo b{font-size:26px;color:#45F28A;letter-spacing:2px}
 .pop2 .codigo button{margin:0 0 0 8px;padding:3px 8px 1px;font-size:14px}
@@ -709,7 +709,8 @@ var F = leerObj('leonida-filtros'); F.off = F.off || {};   // { off: {clave: 1},
 if (!F.v) { D.orden_tipos.forEach(function (k) { F.off['tipo:' + k] = 1; }); F.v = 2; }   // las tiendas de GTADB se repiten con las de GTAVIMap: apagadas de entrada
 // el mapa arranca SIEMPRE con todos los iconos ocultos (06-12-2026): solo se ve lo que se enciende en el panel
 F.off = {}; F.todo = false; F.solo = null; GRUPOS.forEach(function (g) { g.keys.forEach(function (c) { F.off[c.key] = 1; }); });
-var gabiertos = {}, sabiertos = {};   // todos los grupos salen plegados (07-12-2026)
+var gabiertos = {}, sabiertos = {};
+function esFau(k) { return k.indexOf('gf:') === 0; }   // la fauna se enciende solo especie a especie   // todos los grupos salen plegados (07-12-2026)
 var qv = '', pestana = 'explorar', abiertos = {}, modoRuta = false;
 function tiene(id) { return tengo.indexOf(id) >= 0; }
 function esFav(id) { return favs.indexOf(id) >= 0; }
@@ -894,8 +895,8 @@ function render() {
             soff = sks.every(function (x) { return F.off[x.key]; }), sa = !!sabiertos[sk], stot = sks.reduce(function (s2, x) { return s2 + ((POR_KEY[x.key] || []).length || x.cu || 0); }, 0);
           h += '<div class="cat seccion' + (soff ? ' off' : '') + (sa ? ' abierta' : '') + '"><button type="button" class="nom" data-sabrir="' + esc(sk) + '" aria-expanded="' + sa + '" title="' + (sa ? 'Plegar ' : 'Desplegar ') + esc(c.sec) + '">' +
             icoLista(ik(c.ig + '/_grupo', c.gl), c.col) + '<span>' + esc(c.sec) + ' <small>(' + sks.length + ')</small></span><b>' + stot.toLocaleString('es-ES') + '</b></button>' +
-            '<button type="button" class="flecha" data-sabrir="' + esc(sk) + '" aria-expanded="' + sa + '" aria-label="' + (sa ? 'Plegar ' : 'Desplegar ') + esc(c.sec) + '">▸</button><button type="button" class="ojo" data-sec="' + esc(sk) + '" aria-pressed="' + !soff + '" title="' +
-            (soff ? 'Mostrar ' : 'Ocultar ') + esc(c.sec) + '" aria-label="' + (soff ? 'Mostrar ' : 'Ocultar ') + esc(c.sec) + '">' + (soff ? OJO_NO : OJO) + '</button></div>'; }
+            '<button type="button" class="flecha" data-sabrir="' + esc(sk) + '" aria-expanded="' + sa + '" aria-label="' + (sa ? 'Plegar ' : 'Desplegar ') + esc(c.sec) + '">▸</button>' + (soff ? '<span class="ojo-vacio" title="Enciende cada especie con su ojo"></span>' : '<button type="button" class="ojo" data-sec="' + esc(sk) + '" aria-pressed="true" title="Ocultar todas las especies de ' + esc(c.sec) +
+            '" aria-label="Ocultar todas las especies de ' + esc(c.sec) + '">' + OJO + '</button>') + '</div>'; }
         if (c.sec && !sabiertos[g.k + '|' + c.sec]) return;
         var its = POR_KEY[c.key] || [], off = !!F.off[c.key], ab = !!abiertos[c.key], cu = its.length || c.cu || 0;
         var hechos = its.length && esCol(its[0]) ? its.filter(function (o) { return tiene(o.id); }).length + '/' : '';
@@ -921,12 +922,12 @@ res.addEventListener('click', function (ev) {
   if (b.dataset.gabrir) { gabiertos[b.dataset.gabrir] = !gabiertos[b.dataset.gabrir]; render(); return; }
   if (b.dataset.sabrir) { sabiertos[b.dataset.sabrir] = !sabiertos[b.dataset.sabrir]; render(); return; }
   if (b.dataset.sec) { var sp = b.dataset.sec.split('|'), sg = GRUPOS.filter(function (x) { return x.k === sp[0]; })[0], sks2 = sg.keys.filter(function (c) { return c.sec === sp[1]; }), sapagar = sks2.some(function (c) { return !F.off[c.key]; });
-    sks2.forEach(function (c) { if (sapagar) F.off[c.key] = 1; else delete F.off[c.key]; }); F.todo = false; F.solo = null; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
+    if (!sapagar) return; sks2.forEach(function (c) { F.off[c.key] = 1; }); F.todo = false; F.solo = null; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
   if (b.dataset.abrir) { abiertos[b.dataset.abrir] = !abiertos[b.dataset.abrir]; render(); return; }
   if (b.dataset.solo || b.dataset.gsolo) {
     var k = b.dataset.solo || b.dataset.gsolo;
     if (F.solo && F.solo.k === k) { quitarSolo(); return; }
-    var g2 = b.dataset.gsolo ? GRUPOS.filter(function (x) { return x.k === k; })[0] : null, quedan = g2 ? g2.keys.map(function (c) { return c.key; }) : [k];
+    var g2 = b.dataset.gsolo ? GRUPOS.filter(function (x) { return x.k === k; })[0] : null, quedan = g2 ? g2.keys.filter(function (c) { return !esFau(c.key); }).map(function (c) { return c.key; }) : [k];
     var antes = F.solo ? F.solo.antes : JSON.parse(JSON.stringify(F.off));
     F.off = {}; GRUPOS.forEach(function (x) { x.keys.forEach(function (c) { if (quedan.indexOf(c.key) < 0) F.off[c.key] = 1; }); });
     F.solo = { k: k, n: g2 ? g2.n.charAt(0) + g2.n.slice(1).toLowerCase() : NOMBRE_CAT[k], antes: antes }; F.todo = false;
@@ -938,7 +939,7 @@ res.addEventListener('click', function (ev) {
     return; }
   if (b.dataset.versolo !== undefined) { quitarSolo(); return; }
   if (b.dataset.grupo) { var g = GRUPOS.filter(function (x) { return x.k === b.dataset.grupo; })[0], apagar = g.keys.some(function (c) { return !F.off[c.key]; });
-    g.keys.forEach(function (c) { if (apagar) F.off[c.key] = 1; else delete F.off[c.key]; }); F.todo = false; F.solo = null; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
+    g.keys.forEach(function (c) { if (apagar) F.off[c.key] = 1; else if (!esFau(c.key)) delete F.off[c.key]; }); F.todo = false; F.solo = null; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
   if (b.dataset.it) { abrirItem(ITEMS[+b.dataset.it]); return; }
   if (b.dataset.z) { var z = D.zonas[+b.dataset.z]; mapa.flyTo(plano(z.x, z.y), 0);
     if (eti) mapa.removeLayer(eti);
@@ -953,7 +954,8 @@ document.getElementById('ocultar').addEventListener('click', function () { F.enc
 document.getElementById('reset').addEventListener('click', function () { F = { off: porDefecto() }; F.v = 2; F.vv = 1; q.value = ''; qv = ''; guardarFiltros(); aplicar(); render(); avisar('Filtros restablecidos'); });
 function porDefecto() {   // lo que va apagado de entrada: tiendas de GTADB (repetidas) y vehículos (son miles)
   var o = {}; D.orden_tipos.forEach(function (k) { o['tipo:' + k] = 1; });
-  if (GM.veh) GM.veh.cats.forEach(function (c) { o['gv:' + c.k] = 1; }); return o; }
+  if (GM.veh) GM.veh.cats.forEach(function (c) { o['gv:' + c.k] = 1; });
+  if (GM.fauna) GM.fauna.forEach(function (g) { g.cats.forEach(function (c) { o['gf:' + c.k] = 1; }); }); return o; }
 function quitarSolo() { F.off = F.solo && F.solo.antes ? F.solo.antes : porDefecto(); F.solo = null; guardarFiltros(); aplicar(); render(); mapa.flyToBounds(limites, { duration: .6 }); }
 function encuadrar() {   // acerca el mapa a lo que se ve
   var v = ITEMS.filter(visible); if (!v.length) { avisar('Esta categoría aún no tiene puntos'); return; }
