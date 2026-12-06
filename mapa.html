@@ -497,9 +497,18 @@ var ICONOS = {};   // iconos propios de canal/mapa/iconos (los que no están aqu
 // iconos en Hostinger (06-12-2026): si existe la carpeta public_html/iconos-mapa/ (se sube a mano y NO está en git), el mapa
 // coge de ahí cada icono por su nombre (armas.svg; si no hay .svg prueba .png y .webp) y, si falta, lo dibuja como siempre
 var SERV_ICO = null;
-function falloIco(el) { var attr = el.tagName.toLowerCase() === 'image' ? 'href' : 'src', u = el.getAttribute(attr) || '', k = u.split('/').pop().split('.')[0], sig = { svg: 'png', png: 'webp' }[u.split('.').pop()];
-  if (sig && u.indexOf('iconos-mapa/') === 0) { el.setAttribute(attr, 'iconos-mapa/' + k + '.' + sig); return; }
-  el.onerror = null; el.setAttribute(attr, 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0B0B12" color="#0B0B12" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + glifo(k) + '</svg>')); }
+function falloIco(el) { var attr = el.tagName.toLowerCase() === 'image' ? 'href' : 'src', u = el.getAttribute(attr) || '', gl = el.getAttribute('data-gl'),
+    m = u.match(/^(.*)\.(svg|png|webp)$/), base = m ? m[1] : u, sig = m ? { svg: 'png', png: 'webp' }[m[2]] : null;
+  if (u.indexOf('iconos-mapa/') === 0) { if (sig) { el.setAttribute(attr, base + '.' + sig); return; }
+    if (u.indexOf('/categorias/') > 0) { el.setAttribute(attr, 'iconos-mapa/' + (GLIFO[gl] ? gl : 'lugares') + '.svg'); return; } }
+  el.onerror = null; el.setAttribute(attr, 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0B0B12" color="#0B0B12" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + glifo(gl || base.split('/').pop()) + '</svg>')); }
+// un icono por categoría y por grupo (06-12-2026): iconos-mapa/categorias/<grupo>/<categoría>.svg y .../<grupo>/_grupo.svg
+var CAT_ICO = {}, GRUPO_ICO = {};
+function slugIco(t) { return plano_(t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'x'; }
+function rutasIconos() { CAT_ICO = {}; GRUPO_ICO = {}; GRUPOS.forEach(function (g) { var gs = slugIco(g.n), u = {}; GRUPO_ICO[g.k] = gs + '/_grupo';
+  g.keys.forEach(function (c) { var b = slugIco(c.n), r = b, n = 2; while (u[r]) r = b + '-' + (n++); u[r] = 1; CAT_ICO[c.key] = gs + '/' + r; }); }); }
+function ik(ruta, gl) { return ruta ? 'C|' + ruta + '|' + gl : gl; }
+function partes(k) { if (k && k.indexOf('C|') === 0) { var q = k.split('|'); return { r: q[1], g: q[2] }; } return { r: null, g: k }; }
 fetch('iconos-mapa/LEEME.txt', { method: 'HEAD', cache: 'no-store' }).then(function (r) { if (!r.ok) return; SERV_ICO = 'iconos-mapa/';
   try { render(); ITEMS.forEach(refrescar); } catch (e) {} }).catch(function () {});
 var plano = function (x, y) { return [-y, x]; };
@@ -631,16 +640,17 @@ var GLIFO = {
 };
 var OJO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
 var OJO_NO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.6A10 10 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.2 3.9M6.4 6.9C3.6 8.7 2 12 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.2-1"/></svg>';
-function glifo(k) { return GLIFO[k] || GLIFO.lugares; }
-function propio(k) { if (SERV_ICO) return SERV_ICO + (GLIFO[k] ? k : 'lugares') + '.svg'; return ICONOS[k] || (!GLIFO[k] && ICONOS.lugares) || null; }
+function glifo(k) { k = partes(k).g; return GLIFO[k] || GLIFO.lugares; }
+function propio(k) { var q = partes(k); if (SERV_ICO) return SERV_ICO + (q.r ? 'categorias/' + q.r : (GLIFO[q.g] ? q.g : 'lugares')) + '.svg';
+  return ICONOS[q.g] || (!GLIFO[q.g] && ICONOS.lugares) || null; }
 function figura(k, tam) { var u = propio(k);
-  return u ? '<img src="' + u + '" width="' + tam + '" height="' + tam + '" alt="" draggable="false" onerror="falloIco(this)">'
+  return u ? '<img src="' + u + '" width="' + tam + '" height="' + tam + '" alt="" draggable="false" data-gl="' + partes(k).g + '" onerror="falloIco(this)">'
     : '<svg viewBox="0 0 24 24" width="' + tam + '" height="' + tam + '" fill="none" stroke="#0B0B12" color="#0B0B12" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + glifo(k) + '</svg>'; }
-function glifoPin(k) { var u = propio(k); return u ? '@' + u : glifo(k); }
+function glifoPin(k) { var u = propio(k); return u ? '@' + u + '|' + partes(k).g : glifo(k); }
 function pinSvg(cuerpo, g, color) {
   return '<svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 42.4S3.2 27.2 3.2 16.6a13.8 13.8 0 0 1 27.6 0C30.8 27.2 17 42.4 17 42.4z" fill="' + cuerpo +
     '" stroke="#120A2E" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.3 9.6a11.2 11.2 0 0 1 8.4-5.1" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/>' +
-    (g.charAt(0) === '@' ? '<circle cx="17" cy="16.6" r="10.2" fill="#FFFFFF"/><image href="' + g.slice(1) + '" x="9.8" y="9.4" width="14.4" height="14.4" onerror="falloIco(this)"/></svg>'
+    (g.charAt(0) === '@' ? '<circle cx="17" cy="16.6" r="10.2" fill="#FFFFFF"/><image href="' + g.slice(1).split('|')[0] + '" data-gl="' + (g.slice(1).split('|')[1] || '') + '" x="9.8" y="9.4" width="14.4" height="14.4" onerror="falloIco(this)"/></svg>'
     : '<circle cx="17" cy="16.6" r="10.2" fill="#120A2E"/><g transform="translate(9.8 9.4) scale(.6)" fill="none" stroke="' + color + '" color="' + color +
     '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' + g + '</g></svg>');
 }
@@ -679,6 +689,7 @@ function porNombre(a, b) { return a.n.localeCompare(b.n, 'es', { sensitivity: 'b
 function ordenarGrupos() {
   GRUPOS.forEach(function (g) { g.keys.sort(porNombre); });
   GRUPOS.sort(function (a, b) { return (a.k === 'guias' ? -1 : b.k === 'guias' ? 1 : porNombre(a, b)); });
+  rutasIconos();
 }
 ordenarGrupos();
 // punto elegido: al abrir su ficha se rodea con el anillo de selección; al cerrarla, se quita
@@ -705,9 +716,9 @@ function iconoDe(it) {
   var cls = (esCol(it) && tiene(it.id) ? 'hecho ' : '') + (esFav(it.id) ? 'fav' : '');
   if (it.tipo === 'srv' || it.tipo === 'gm') { var t = it.tipo === 'gm' ? 24 : 26;
     return L.divIcon({ className: '', html: '<div class="blip' + (it.tipo === 'gm' ? ' gm' : '') + (it.ap ? ' aprox' : '') + (esFav(it.id) ? ' fav' : '') + (esCol(it) && tiene(it.id) ? ' hecho' : '') + '" style="background:' + it.col +
-      '">' + figura(it.gl, it.tipo === 'gm' ? 16 : 17) + '</div>',
+      '">' + figura(ik(CAT_ICO[it.key], it.gl), it.tipo === 'gm' ? 16 : 17) + '</div>',
       iconSize: [t, t], iconAnchor: [t / 2, t / 2], popupAnchor: [0, -t / 2 + 1] }); }
-  return icono(it.col, glifoPin(it.gl), null, cls);
+  return icono(it.col, glifoPin(ik(CAT_ICO[it.key], it.gl)), null, cls);
 }
 function coincide(it, v) { return plano_(it.n + ' ' + it.sub + ' ' + (NOMBRE_CAT[it.key] || '')).indexOf(v) >= 0; }
 function visible(it) {
@@ -722,7 +733,7 @@ function enlaceDe(it) {
 }
 function popHtml(it) {
   var grupo = POR_KEY[it.key].filter(function (o) { return o === it || visible(o); }), pos = grupo.indexOf(it);
-  var h = '<div class="pop pop2"><div class="cab">' + icoLista(it.gl, it.col) + '<b>' + esc(NOMBRE_CAT[it.key] || '') + '</b>' +
+  var h = '<div class="pop pop2"><div class="cab">' + icoLista(ik(CAT_ICO[it.key], it.gl), it.col) + '<b>' + esc(NOMBRE_CAT[it.key] || '') + '</b>' +
     (grupo.length > 1 ? '<span class="nav"><button type="button" data-nav="-1" data-i="' + it.i + '" aria-label="Anterior">‹</button>' + (pos + 1) + '/' + grupo.length +
       '<button type="button" data-nav="1" data-i="' + it.i + '" aria-label="Siguiente">›</button></span>' : '') + '</div>';
   h += '<h3>' + it.n + '</h3><div class="etis">' + (it.ap ? '<span class="apx">Ubicación aproximada</span>' : '') +
@@ -844,7 +855,7 @@ document.addEventListener('submit', function (ev) {
 });
 // ── panel: pestañas, grupos de categorías y resultados de búsqueda ──
 var res = document.getElementById('lista'), q = document.getElementById('buscar'), eti = null;
-function filaItem(it) { return '<button type="button" data-it="' + it.i + '" class="' + (esCol(it) && tiene(it.id) ? 'hecho' : '') + '">' + icoLista(it.gl, it.col) +
+function filaItem(it) { return '<button type="button" data-it="' + it.i + '" class="' + (esCol(it) && tiene(it.id) ? 'hecho' : '') + '">' + icoLista(ik(CAT_ICO[it.key], it.gl), it.col) +
   '<span>' + it.n + '<small>' + esc(it.sub) + (it.ap ? ' · aprox.' : '') + '</small></span></button>'; }
 function filaNota(o, i) { return '<button type="button" data-m="' + i + '">' + icoLista('mia', '#FF3E8E') + '<span>' + esc(o.n) + '<small>' + (o.d ? esc(o.d.slice(0, 70)) : cerca(o.x, o.y)) + '</small></span></button>'; }
 function render() {
@@ -872,14 +883,14 @@ function render() {
       if (!g.keys.length) return;
       var todosOff = g.keys.every(function (c) { return F.off[c.key]; }), ga = !!gabiertos[g.k];
       var total = g.keys.reduce(function (s, c) { var a = POR_KEY[c.key] || []; return s + (a.length || c.cu || 0); }, 0);
-      h += '<div class="cat grupo2' + (todosOff ? ' off' : '') + (ga ? ' abierta' : '') + (F.solo && F.solo.k === g.k ? ' solo' : '') + '"><button type="button" class="nom" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" title="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '">' + icoLista(GLIFO_GRUPO[g.k] || (g.keys[0] && g.keys[0].gl) || 'lugares', g.c || '#FFD45C') + '' +
+      h += '<div class="cat grupo2' + (todosOff ? ' off' : '') + (ga ? ' abierta' : '') + (F.solo && F.solo.k === g.k ? ' solo' : '') + '"><button type="button" class="nom" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" title="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '">' + icoLista(ik(GRUPO_ICO[g.k], GLIFO_GRUPO[g.k] || (g.keys[0] && g.keys[0].gl) || 'lugares'), g.c || '#FFD45C') + '' +
         '<span>' + esc(g.n) + '</span><b>' + total.toLocaleString('es-ES') + '</b></button><button type="button" class="flecha" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" aria-label="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '">▸</button><button type="button" class="ojo" data-grupo="' + g.k + '" aria-pressed="' + !todosOff + '" title="' +
         (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '" aria-label="' + (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '">' + (todosOff ? OJO_NO : OJO) + '</button></div>';
       if (!ga) return;
       g.keys.forEach(function (c) {
         var its = POR_KEY[c.key] || [], off = !!F.off[c.key], ab = !!abiertos[c.key], cu = its.length || c.cu || 0;
         var hechos = its.length && esCol(its[0]) ? its.filter(function (o) { return tiene(o.id); }).length + '/' : '';
-        h += '<div class="cat' + (off ? ' off' : '') + (ab ? ' abierta' : '') + (F.solo && F.solo.k === c.key ? ' solo' : '') + '"><button type="button" class="nom" data-solo="' + c.key + '" title="Ver solo ' + esc(c.n) + '">' + icoLista(c.gl, c.col) +
+        h += '<div class="cat' + (off ? ' off' : '') + (ab ? ' abierta' : '') + (F.solo && F.solo.k === c.key ? ' solo' : '') + '"><button type="button" class="nom" data-solo="' + c.key + '" title="Ver solo ' + esc(c.n) + '">' + icoLista(ik(CAT_ICO[c.key], c.gl), c.col) +
           '<span>' + esc(c.n) + '</span><b>' + hechos + cu.toLocaleString('es-ES') + '</b></button><button type="button" class="flecha" data-abrir="' + c.key + '" aria-expanded="' + ab + '" aria-label="Lista de ' + esc(c.n) + '">▸</button><button type="button" class="ojo" data-ojo="' + c.key + '" aria-pressed="' + !off + '" title="' +
           (off ? 'Mostrar ' : 'Ocultar ') + esc(c.n) + '" aria-label="' + (off ? 'Mostrar ' : 'Ocultar ') + esc(c.n) + '">' + (off ? OJO_NO : OJO) + '</button></div>';
         if (ab) h += '<div class="sub-lista">' + (its.length ? its.slice(0, 300).map(filaItem).join('') + (its.length > 300 ? '<p class="vacio">Y ' + (its.length - 300) + ' más en el mapa.</p>' : '')
