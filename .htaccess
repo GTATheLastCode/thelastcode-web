@@ -1,0 +1,7 @@
+# Páginas y datos: el navegador pregunta siempre si hay versión nueva (si no ha cambiado, el servidor responde 304 y no se descarga otra vez).
+# Sin esto, el navegador se quedaba con mapa.html viejo tras publicar (07-12-2026). Imágenes y teselas siguen con la caché de 7 días de Hostinger (se cambia el ?v=).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|json|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
