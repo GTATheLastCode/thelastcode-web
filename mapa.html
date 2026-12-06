@@ -441,6 +441,69 @@ footer a{margin-right:18px}
 </style></head>
 <body>
 <nav><div class="envoltura"><a class="marca" href="index.html"><img src="logo.png" alt="GTA The Last Code" width="76" height="42"></a><a href="guias/index.html">Wiki</a><a href="mapa.html">Mapa</a><a href="guias/codigos-gta-6.html">Códigos</a><a href="index.html#videos">Vídeos</a><a href="index.html#shorts">Shorts</a><a href="https://www.youtube.com/@gtalastcode" target="_blank" rel="noopener">YouTube</a></div></nav>
+<style>
+/* ── aspecto profesional, paquete 1 (07-12-2026): cabecera propia, panel fijo con columna de grupos, una tipografía y un acento ── */
+:root{--pro-fondo:#0E0A22;--pro-fondo2:#161033;--pro-linea:rgba(255,255,255,.09);--pro-acento:#FFD45C;--pro-txt:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--pro-riel:56px;--pro-ancho:340px}
+body>nav{display:none}
+.mh{position:fixed;z-index:1100;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--pro-fondo);border-bottom:1px solid var(--pro-linea)}
+.mh-logo img{display:block;height:34px;width:auto}
+.mh-tit{display:flex;flex-direction:column;line-height:1.05;padding-left:14px;border-left:1px solid var(--pro-linea)}
+.mh-tit b{font:700 22px Burbank,'Arial Narrow',sans-serif;letter-spacing:.6px;color:#fff;text-transform:uppercase}
+.mh-tit span{font:600 11px var(--pro-txt);letter-spacing:1.6px;text-transform:uppercase;color:var(--pro-acento)}
+.mh-nav{display:flex;gap:4px;margin-left:10px}
+.mh-nav a{font:600 13.5px var(--pro-txt);color:rgba(255,255,255,.72);text-decoration:none;padding:7px 11px;border-radius:8px}
+.mh-nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+#mapa{top:56px}
+.sesion{position:fixed;top:9px;right:14px;z-index:1101;background:none;border:0;box-shadow:none;padding:0}
+.sesion .abrir-cuenta{background:var(--pro-acento);color:#14102E;border:0;border-radius:999px;font:700 13.5px var(--pro-txt);padding:9px 16px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.sesion .abrir-cuenta:hover{filter:brightness(1.08)}
+.sesion span,.sesion button{font-family:var(--pro-txt)}
+.riel{display:none}
+@media(min-width:760px){
+  #mapa{left:calc(var(--pro-riel) + var(--pro-ancho))}
+  body.sin-panel #mapa{left:var(--pro-riel)}
+  .riel{position:fixed;z-index:1001;top:56px;bottom:0;left:0;width:var(--pro-riel);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;background:var(--pro-fondo);border-right:1px solid var(--pro-linea);overflow-y:auto;scrollbar-width:none}
+  .riel button{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:none;cursor:pointer;padding:0}
+  .riel button:hover,.riel button.activo{background:rgba(255,255,255,.08)}
+  .riel .ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .riel .sep{width:24px;height:1px;background:var(--pro-linea);margin:4px 0;flex:none}
+  .panel{top:56px;left:var(--pro-riel);bottom:0;width:var(--pro-ancho);max-height:none;border-radius:0;border:0;border-right:1px solid var(--pro-linea);background:var(--pro-fondo2);box-shadow:none}
+  .panel .plegar{display:none}
+  .mostrar,.panel.oculto ~ .mostrar{display:flex;align-items:center;justify-content:center;position:fixed;z-index:1002;top:50%;left:calc(var(--pro-riel) + var(--pro-ancho));transform:translateY(-50%);
+    width:22px;height:64px;padding:0;border:1px solid var(--pro-linea);border-left:0;border-radius:0 10px 10px 0;background:var(--pro-fondo2);color:#fff;font:700 14px var(--pro-txt);box-shadow:4px 0 14px rgba(0,0,0,.3)}
+  .panel.oculto ~ .mostrar{left:var(--pro-riel)}
+  .mostrar:hover{background:var(--pro-acento);color:#14102E}
+}
+.panel h1{font-size:28px;padding:16px 18px 2px;text-shadow:none;letter-spacing:.4px}
+.panel h1 span{text-shadow:none!important;background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+.panel{background:var(--pro-fondo2)}
+.panel .progreso b{font:700 11px var(--pro-txt);letter-spacing:1.4px;opacity:.7}
+#pct{color:var(--pro-acento)!important}
+.barra i{background:var(--pro-acento)!important}
+#cuenta,.panel small{font:500 12.5px var(--pro-txt)!important;opacity:.65}
+.panel input{font:500 14.5px var(--pro-txt);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:10px;padding:11px 12px}
+.panel input:focus{outline:none;border-color:var(--pro-acento);background:rgba(255,255,255,.08)}
+.panel kbd{font:600 11px var(--pro-txt)}
+.pestanas button,.interr,.herr .sec,.pie-panel button,.pista,.aviso-solo,.anadir-nota,.vacio{font-family:var(--pro-txt)!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important}
+.pista{opacity:.6}
+.cat .nom span{font-family:var(--pro-txt);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+.cat.grupo2 .nom span{font:700 17px Burbank,'Arial Narrow',sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.cat .nom b{font:600 12.5px var(--pro-txt);opacity:.6}
+.sub-panel{background:transparent!important;border:1px solid var(--pro-linea)!important;font:600 13px var(--pro-txt)!important;color:rgba(255,255,255,.85)!important}
+.sub-panel:hover{background:rgba(255,0,51,.15)!important;border-color:rgba(255,0,51,.5)!important}
+.sub-panel .yt-ico{background:#FF0033!important;color:#fff!important}
+.ctrl{top:70px}
+@media(max-width:759px){
+  .mh{height:52px;gap:10px}.mh-nav,.mh-tit span{display:none}.mh-tit b{font-size:18px}.mh-logo img{height:28px}
+  #mapa{top:52px}.sesion{top:8px;right:10px}.sesion .abrir-cuenta{font-size:12.5px;padding:8px 12px}
+  .ctrl{top:62px}
+  .panel{max-height:58vh!important;height:auto!important}
+  .panel.plegado{max-height:none!important}
+  .panel.plegado h1{cursor:pointer;padding:12px 16px 12px}
+}
+</style>
+<header class="mh"><a class="mh-logo" href="index.html" title="Volver a la web"><img src="logo.png" alt="GTA The Last Code" width="62" height="34"></a><div class="mh-tit"><b>Mapa interactivo</b><span>Leonida · GTA 6</span></div><nav class="mh-nav" aria-label="Web"><a href="guias/index.html">Wiki</a><a href="guias/codigos-gta-6.html">Códigos</a><a href="index.html#videos">Vídeos</a><a href="index.html#shorts">Shorts</a></nav></header>
+<div class="riel" id="riel" aria-label="Ir a un grupo"></div>
 <div id="mapa" role="application" aria-label="Mapa interactivo de Leonida"></div>
 <div class="panel" id="panel"><button class="plegar" id="plegar" type="button" title="Ocultar la leyenda">◂ Ocultar</button>
 <h1><span>Mapa de Leonida</span></h1>
@@ -1014,7 +1077,7 @@ var res = document.getElementById('lista'), q = document.getElementById('buscar'
 function filaItem(it) { return '<button type="button" data-it="' + it.i + '" class="' + (esCol(it) && tiene(it.id) ? 'hecho' : '') + '">' + icoLista(ik(CAT_ICO[it.key], it.gl), it.col) +
   '<span>' + it.n + '<small>' + esc(it.sub) + (it.ap ? ' · aprox.' : '') + '</small></span></button>'; }
 function filaNota(o, i) { return '<button type="button" data-m="' + i + '">' + icoLista('mia', '#FF3E8E') + '<span>' + esc(o.n) + '<small>' + (o.d ? esc(o.d.slice(0, 70)) : cerca(o.x, o.y)) + '</small></span></button>'; }
-function render() {
+function render() { if (window.pintarRiel) window.pintarRiel();
   var h = '';
   if (qv) {   // búsqueda: todo lo que coincide (aunque su categoría esté apagada)
     var hr = ''; Object.keys(D.rutas).forEach(function (k) { var r = D.rutas[k]; if (plano_(r.tit).indexOf(qv) >= 0)
@@ -1289,7 +1352,7 @@ window.nube = (function () {
   }
   function pintar() {
     caja.hidden = false;
-    if (!token) { caja.innerHTML = '<button type="button" class="abrir-cuenta" id="abrir-cuenta">👤 Entrar</button>';
+    if (!token) { caja.innerHTML = '<button type="button" class="abrir-cuenta" id="abrir-cuenta" title="Entra con Google para guardar tu progreso">☁ Guarda tu progreso</button>';
       document.getElementById('abrir-cuenta').onclick = abrir;
       return; }
     caja.innerHTML = (quien.foto ? '<img src="' + quien.foto + '" alt="" referrerpolicy="no-referrer">' : '') + '<span>Hola, <b>' + quien.nombre + '</b></span>' +
@@ -1341,7 +1404,7 @@ window.nube = (function () {
     if (antes) google.accounts.id.prompt();
     var vista = false; try { vista = sessionStorage.getItem('leonida-cuenta-no') === '1'; } catch (e) {}
     var q = new URLSearchParams(location.search);
-    if (!vista && !q.has('editar') && !q.has('ruta') && !q.has('p') && !q.has('x')) setTimeout(function () { if (!token) abrir(); }, antes ? 3500 : 1200);
+    // (07-12-2026) ya no se abre sola al entrar: la píldora «Guarda tu progreso» de la cabecera la abre
   };
   document.head.appendChild(s); pintar();
   return { programar: function () { if (!token) return; clearTimeout(t); t = setTimeout(subir, 1200); } };
@@ -1409,15 +1472,38 @@ if (!modoRuta && pq) { var nk = parseInt(qs.get('n'), 10) || 0, cand = ITEMS.fil
 (function () {   // ordenador: ocultar / mostrar la leyenda (se recuerda) · móvil: plegar hacia abajo
   var panel = document.getElementById('panel'), pl = document.getElementById('plegar'), mo = document.getElementById('mostrar');
   function movil() { return innerWidth < 760; }
-  function rotulo() { pl.textContent = movil() ? (panel.classList.contains('plegado') ? '▴' : '▾') : '◂ Ocultar';
-    PAD.x = !movil() && !panel.classList.contains('oculto') ? panel.offsetWidth + 30 : 10; }
+  function rotulo() { var oc = panel.classList.contains('oculto');
+    pl.textContent = movil() ? (panel.classList.contains('plegado') ? '▴' : '▾') : '◂ Ocultar';
+    if (!movil()) { mo.textContent = oc ? '▸' : '◂'; mo.title = oc ? 'Mostrar el panel' : 'Ocultar el panel'; } else mo.textContent = '☰ Leyenda';
+    var antes = document.body.classList.contains('sin-panel'); document.body.classList.toggle('sin-panel', !movil() && oc);
+    if (antes !== document.body.classList.contains('sin-panel')) setTimeout(function () { mapa.invalidateSize(); }, 0);
+    PAD.x = 10; }
   try { if (!movil() && localStorage.getItem('leonida-leyenda') === 'oculta') panel.classList.add('oculto'); } catch (e) {}
-  if (movil() && (qs.has('p') || qs.has('x'))) panel.classList.add('plegado');
+  if (movil()) panel.classList.add('plegado');   // móvil (07-12-2026): empieza plegada, el mapa se ve y se mueve desde el principio
+  panel.querySelector('h1').addEventListener('click', function () { if (movil() && panel.classList.contains('plegado')) { panel.classList.remove('plegado'); rotulo(); } });
   pl.addEventListener('click', function () {
     if (movil()) panel.classList.toggle('plegado');
     else { panel.classList.add('oculto'); guardarLocal('leonida-leyenda', 'oculta'); }
     rotulo(); });
-  mo.addEventListener('click', function () { panel.classList.remove('oculto'); try { localStorage.removeItem('leonida-leyenda'); } catch (e) {} rotulo(); });
+  mo.addEventListener('click', function () {
+    if (!movil() && !panel.classList.contains('oculto')) { panel.classList.add('oculto'); guardarLocal('leonida-leyenda', 'oculta'); rotulo(); return; }
+    panel.classList.remove('oculto'); try { localStorage.removeItem('leonida-leyenda'); } catch (e) {} rotulo(); });
+  // columna de grupos (07-12-2026): un icono por grupo; al pulsarlo abre el panel, despliega el grupo y lo lleva arriba
+  var riel = document.getElementById('riel');
+  function pintarRiel() { if (!riel) return; var h = '';
+    GRUPOS.forEach(function (g) { if (!g.keys.length) return;
+      h += '<button type="button" data-riel="' + g.k + '" title="' + esc(g.n) + '" aria-label="Ir a ' + esc(g.n) + '">' + icoLista(ik(GRUPO_ICO[g.k], GLIFO_GRUPO[g.k] || (g.keys[0] && g.keys[0].gl) || 'lugares'), g.c || '#FFD45C') + '</button>'; });
+    riel.innerHTML = h; marcarRiel(); }
+  var rielActivo = '';
+  function marcarRiel() { riel.querySelectorAll('button').forEach(function (x) { x.classList.toggle('activo', x.dataset.riel === rielActivo); }); }
+  window.pintarRiel = pintarRiel;   // render() la vuelve a llamar: los grupos se completan cuando llegan los datos
+  if (riel) { pintarRiel();
+    riel.addEventListener('click', function (ev) { var b = ev.target.closest('[data-riel]'); if (!b) return; var k = b.dataset.riel;
+      panel.classList.remove('oculto'); try { localStorage.removeItem('leonida-leyenda'); } catch (e) {} rotulo();
+      var pe = document.querySelector('[data-pes="explorar"]'); if (pe && !pe.classList.contains('activa')) pe.click();
+      gabiertos[k] = true; render();
+      var c = document.querySelector('#lista [data-gabrir="' + k + '"]'); if (c) c.closest('.cat').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      rielActivo = k; marcarRiel(); }); }
   new MutationObserver(rotulo).observe(panel, { attributes: true, attributeFilter: ['class'] });
   addEventListener('resize', rotulo); rotulo();
 })();
