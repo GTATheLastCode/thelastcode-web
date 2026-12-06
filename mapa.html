@@ -218,7 +218,7 @@ body{overflow:hidden}
 .vista{position:absolute;z-index:1000;right:14px;bottom:40px;display:flex;padding:3px;border-radius:10px;background:rgba(18,10,46,.92);border:1px solid rgba(255,212,92,.5)}
 .vista button{font:700 17px Burbank,'Arial Narrow',sans-serif;border:0;border-radius:7px;background:none;color:#fff;padding:7px 12px 5px;cursor:pointer}
 .vista button.activa{background:#FFD45C;color:#1B1446}
-.agua-cv{position:absolute;left:0;top:0;mix-blend-mode:screen;transition:opacity .25s}
+.agua-cv{position:absolute;left:0;top:0;transition:opacity .25s}
 /* ventanas de los puntos */
 .pop a.foto-ref{display:block;margin:8px 0 0;padding:0;border-radius:10px;overflow:hidden;background:#120A2E;border:2px solid rgba(255,212,92,.55);aspect-ratio:16/9;cursor:zoom-in}
 .pop a.foto-ref img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
@@ -553,8 +553,8 @@ var limites = [[-D.h, 0], [0, D.w]];
 var extension = [[-3797, -230], [226, 2879]];
 L.tileLayer('mapa/p3/{z}/{x}/{y}.webp?v=3', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
 mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 300, 2879 + 300]]);
-// ── agua animada (07-12-2026; rehecha el mismo día: los destellos parecían nieve) ──
-// WebGL: red de reflejos de luz que ondula (como el fondo de una piscina) y ondas suaves por todo el mar, más vivas junto a la costa.
+// ── agua animada (07-12-2026; rehecha dos veces: los destellos parecían nieve y los reflejos de piscina no gustaron → oleaje) ──
+// WebGL: oleaje (5 olas que se cruzan y avanzan, con luz de sol: crestas claras, senos oscuros, brillo y borreguitos) y espuma que llega y rompe en la orilla.
 // Máscara: mapa/agua/{c}_{f}.png (2 × 3 trozos) de canal/mapa/agua_mascara.py; alfa = agua (0,2 mar abierto … 1 junto a la costa); 1 px por unidad del póster
 (function () {
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -566,24 +566,33 @@ mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 30
   pane.appendChild(cv);
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = [
-    '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+    'precision highp float;',
+    '#else',
+    'precision mediump float;',
+    '#endif',
     'uniform vec2 res,org;uniform float esc,t,fuerza;uniform vec4 ext;uniform sampler2D masc;',
-    'vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}',
-    'float red(vec2 p,float t){vec2 i=floor(p),f=fract(p);float d1=8.,d2=8.;',
-    ' for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=h2(i+g);o=.5+.42*sin(t+6.2831*o);',
-    '  float d=length(g+o-f);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}',
-    ' return d2-d1;}',
+    'float h=0.;vec2 g=vec2(0.);',
+    'void ola(vec2 q,vec2 d,float lon,float vel,float amp){d=normalize(d);float k=6.2831/lon;float f=dot(q,d)*k-t*vel;h+=amp*sin(f);g+=amp*k*cos(f)*d;}',
     'void main(){vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec2 w=(px-org)/esc;vec2 uv=(w-ext.xy)/ext.zw;',
     ' if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.){gl_FragColor=vec4(0.);return;}',
-    ' float a=texture2D(masc,uv).a;if(a<.03){gl_FragColor=vec4(0.);return;}',
-    ' vec2 q=px-org;',                                                     // píxeles de pantalla pegados al mapa
-    ' vec2 wa=vec2(sin(q.y*.021+t*.9)+sin(q.x*.013-t*.5),cos(q.x*.019-t*.7)+cos(q.y*.011+t*.4))*9.+vec2(sin(q.y*.047-t*1.3),cos(q.x*.043+t*1.1))*3.;',
-    ' float c1=red((q+wa)/62.,t*.75),c2=red((q-wa*.8)/104.+7.3,t*.5);',
-    ' float l=smoothstep(.13,.0,c1)*.8+smoothstep(.10,.0,c2)*.45;',
-    ' float ola=.5+.5*sin(q.x*.010+q.y*.006+t*1.2+2.*sin(q.y*.008-q.x*.003-t*.6));',
-    ' float costa=clamp((a-.2)/.8,0.,1.),agua=smoothstep(.03,.18,a);',
-    ' float v=agua*fuerza*(l*(.22+.26*costa)+ola*(.07+.06*costa));',
-    ' gl_FragColor=vec4(vec3(.80,.96,1.)*v,v);}'
+    ' float a=texture2D(masc,uv).a;if(a<.02){gl_FragColor=vec4(0.);return;}',
+    ' float d=-45.*log(max(a-.04,.002)/.96);',
+    ' vec2 q=px-org;vec2 qw=q+22.*vec2(sin(q.y*.0042+t*.15),sin(q.x*.0037-t*.12));',
+    ' ola(qw,vec2(-.80,-.60),240.,1.1,1.0);ola(qw,vec2(-.60,-.80),160.,1.4,.45);ola(qw,vec2(-.94,-.34),110.,1.8,.25);',
+    ' ola(qw,vec2(-.45,-.89),70.,2.3,.12);ola(qw,vec2(-.99,-.12),44.,2.9,.06);',
+    ' vec3 n=normalize(vec3(-g*24.,1.));vec3 luz=normalize(vec3(-.45,-.55,.7));',
+    ' float dif=dot(n,luz)-luz.z;float bri=pow(max(dot(reflect(-luz,n),vec3(0.,0.,1.)),0.),30.);',
+    ' float cresta=smoothstep(1.25,1.85,h+.35*sin(q.x*.047+q.y*.039+t*1.3));',
+    ' float vz=smoothstep(.2,.8,esc);',
+    ' float zona=smoothstep(34.,3.,d);',
+    ' float lin=sin(d*.42+t*1.7+.8*sin(q.x*.009+q.y*.012+t*.2));',
+    ' float espuma=smoothstep(.86,1.,lin)*zona*(.45+.55*smoothstep(12.,0.,d))*vz;',
+    ' float borde=smoothstep(3.5,.3,d)*(.5+.5*sin(t*2.2+q.x*.031-q.y*.027));',
+    ' float claro=max(dif,0.)*.6+bri*.25+espuma*.55+borde*.4;',
+    ' float oscuro=max(-dif,0.)*.32;',
+    ' float m=smoothstep(.02,.06,a)*fuerza;claro*=m;oscuro*=m;',
+    ' gl_FragColor=vec4(vec3(.92,.99,1.)*claro+vec3(0.,.10,.22)*oscuro,clamp(claro+oscuro,0.,1.));}'
   ].join(String.fromCharCode(10));
   function sh(tipo, src) { var o = gl.createShader(tipo); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : (console.warn('agua:', gl.getShaderInfoLog(o)), null); }
   var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) { cv.remove(); return; }
@@ -597,7 +606,7 @@ mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 30
   var lg = lienzo.getContext('2d'), CW = Math.ceil(MW / 2), CH = Math.ceil(MH / 3);
   [0, 1].forEach(function (c) { [0, 1, 2].forEach(function (fi) {
     var im = new Image(); im.onload = function () { lg.drawImage(im, c * CW, fi * CH); if (--faltan === 0) subir(); };
-    im.src = 'mapa/agua/' + c + '_' + fi + '.png?v=3'; }); });
+    im.src = 'mapa/agua/' + c + '_' + fi + '.png?v=5'; }); });
   function subir() {
     var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
