@@ -497,7 +497,7 @@ footer a{margin-right:18px}
 <li>«Dónde aparecen los vehículos» está apagado de entrada: enciende su ojo para cargarlo.</li>
 </ul>
 <h3>Créditos</h3>
-<p class="nota" style="font-size:18px;opacity:.9">Mapa dibujado por GTA The Last Code. Nombres y lugares oficiales: Rockstar Games. Puntos de las guías: nuestros vídeos. Catálogo de lugares, coleccionables y vehículos: <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap</a> (datos de la comunidad, reutilizables; iconos nuestros). Tiendas y lugares de Leonida: <a href="https://gtadb.org" target="_blank" rel="noopener">GTADB</a> (CC BY 4.0). Animales y caza: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener" style="color:#FFD45C">Open GTA 6 Map</a> (CC BY 4.0; traducido y adaptado a nuestro mapa). Hecho con Leaflet y Leaflet.markercluster (código libre). Web de fans, sin relación con Rockstar Games.</p>
+<p class="nota" style="font-size:18px;opacity:.9">Mapa dibujado por GTA The Last Code. Nombres y lugares oficiales: Rockstar Games. Puntos de las guías: nuestros vídeos. Catálogo de lugares, coleccionables y vehículos: <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap</a> (datos de la comunidad, reutilizables; iconos nuestros). Tiendas y lugares de Leonida: <a href="https://gtadb.org" target="_blank" rel="noopener">GTADB</a> (CC BY 4.0). Animales y caza: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener" style="color:#FFD45C">Open GTA 6 Map</a> (CC BY 4.0; traducido y adaptado a nuestro mapa). Fotos de los puntos: <a href="https://www.gtabase.com/es/gta-6/mapa/" target="_blank" rel="noopener">GTABase</a> (con su permiso; el autor de cada captura sale en su ventana) y Open GTA 6 Map (capturas del juego © Rockstar Games). Hecho con Leaflet y Leaflet.markercluster (código libre). Web de fans, sin relación con Rockstar Games.</p>
 </div></div>
 <div class="velo-cuenta" id="velo-cuenta" hidden><div class="cuenta" role="dialog" aria-modal="true" aria-labelledby="cuenta-tit">
 <button class="cerrar" type="button" id="cuenta-x" aria-label="Cerrar">×</button>
@@ -510,7 +510,7 @@ footer a{margin-right:18px}
 <button class="ahora-no" type="button" id="cuenta-no">Ahora no, seguir sin cuenta</button>
 <p class="nota">Se usa tu cuenta de Google. Solo guardamos un código anónimo y tus marcas, nunca tu correo. Puedes borrarlo todo cuando quieras. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>
 </div></div>
-<div class="creditos">Mapa: GTA The Last Code · Nombres y lugares: Rockstar Games · Datos: <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener" style="color:#FFD45C">GTAVIMap</a> y <a href="https://gtadb.org" target="_blank" rel="noopener" style="color:#FFD45C">GTADB</a> y <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener" style="color:#FFD45C">Open GTA 6 Map</a> (CC BY 4.0) · Web de fans · <button type="button" data-c="ayuda">Ubicaciones aprox. y créditos</button></div>
+<div class="creditos">Mapa: GTA The Last Code · Nombres y lugares: Rockstar Games · Datos: <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener" style="color:#FFD45C">GTAVIMap</a> y <a href="https://gtadb.org" target="_blank" rel="noopener" style="color:#FFD45C">GTADB</a> y <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener" style="color:#FFD45C">Open GTA 6 Map</a> (CC BY 4.0) · Fotos: <a href="https://www.gtabase.com/es/gta-6/mapa/" target="_blank" rel="noopener" style="color:#FFD45C">GTABase</a> y Open GTA 6 Map · Web de fans · <button type="button" data-c="ayuda">Ubicaciones aprox. y créditos</button></div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -810,8 +810,10 @@ function popHtml(it) {
       '<button type="button" data-nav="1" data-i="' + it.i + '" aria-label="Siguiente">›</button></span>' : '') + '</div>';
   h += '<h3>' + it.n + '</h3><div class="etis">' + (it.ap ? '<span class="apx">Ubicación aproximada</span>' : '') +
     '<span style="color:' + it.col + ';border-color:' + it.col + '">' + (it.tipo === 'guia' ? 'Guía con vídeo' : it.tipo === 'ofi' ? 'Oficial' : it.tipo === 'gm' ? (it.coleccionable ? 'Coleccionable' : esc(it.grupo)) : esc(it.sub)) + '</span></div>';
-  if (it.foto) h += '<a class="foto-ref" href="' + FOTOS_WEB + it.foto + '" target="_blank" rel="noopener" title="Ver la foto más grande"><img src="' + FOTOS_WEB + it.foto + '" alt="Foto del sitio en el juego" loading="lazy" onerror="this.parentNode.remove()"></a>' +
-    '<p class="foto-cred">Foto: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0) · imagen del juego © Rockstar Games</p>';
+  if (it.foto) { var fu = it.foto.indexOf('mapa/') === 0 ? it.foto : FOTOS_WEB + it.foto;
+    h += '<a class="foto-ref" href="' + fu + '" target="_blank" rel="noopener" title="Ver la foto más grande"><img src="' + fu + '" alt="Foto del sitio en el juego" loading="lazy" onerror="this.parentNode.remove()"></a>' +
+      '<p class="foto-cred">Foto: ' + (it.fotoAutor ? esc(it.fotoAutor) + ' · <a href="https://www.gtabase.com/es/gta-6/mapa/" target="_blank" rel="noopener">GTABase</a>'
+        : '<a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0)') + ' · imagen del juego © Rockstar Games</p>'; }
   h += '<div class="vista-mm" data-x="' + it.x + '" data-y="' + it.y + '" title="Acercar el mapa a este sitio"><span class="mira"></span><span class="vista-eti">Vista ampliada</span></div>';
   var fuente = '';
   if (it.tipo === 'guia') { var p = it.p;
@@ -1137,7 +1139,7 @@ function meterGM(grupos) {
       if (!fila) { gr.keys.push(fila = { key: key, n: c.n, col: g.c, gl: c.i, sec: fau ? g.n.replace(/^Fauna · /, '') : null, ig: fau ? slugIco(g.n) : null }); F.off[key] = 1; }   // también estas, apagadas al cargar
       if (!c.p) { fila.cu = c.cu; return; }
       c.p.forEach(function (pt, ip) { if (pt[2] == null) pt[2] = c.k + ':' + ip;
-        nuevo({ tipo: 'gm', key: key, id: 'gm:' + pt[2], n: pt[3] || c.mn || c.n, sub: c.n, grupo: g.n, x: pt[0], y: pt[1], col: g.c, gl: c.i, cat: c, pt: pt, coleccionable: !!c.col, foto: c.fo && c.fo[ip] });
+        nuevo({ tipo: 'gm', key: key, id: 'gm:' + pt[2], n: pt[3] || c.mn || c.n, sub: c.n, grupo: g.n, x: pt[0], y: pt[1], col: g.c, gl: c.i, cat: c, pt: pt, coleccionable: !!c.col, foto: c.fo && c.fo[ip], fotoAutor: c.fa && c.fa[ip] });
       });
     });
   });
