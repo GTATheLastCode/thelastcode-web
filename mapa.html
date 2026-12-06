@@ -84,7 +84,7 @@ body{overflow:hidden}
 .herr button.activo{background:#FF3E8E;color:#fff}
 .herr span{font-size:18px;opacity:.85}
 .sub-panel{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 14px 0;padding:8px 6px 6px;border-radius:8px;background:#FF0033;color:#fff;font:700 18px Burbank,'Arial Narrow',sans-serif;letter-spacing:.4px;text-decoration:none}
-.sub-panel:hover,.invita-bot a:hover{background:#D9002B}.yt{display:inline-flex;align-items:center;justify-content:center;width:22px;height:16px;border-radius:4px;background:#fff;color:#FF0033;font-size:10px;line-height:1}
+.sub-panel:hover,.invita-bot a:hover{background:#D9002B}.yt-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:16px;border-radius:4px;background:#fff;color:#FF0033;font-size:10px;line-height:1}
 .invita{position:absolute;z-index:1002;right:14px;bottom:72px;width:310px;max-width:calc(100vw - 28px);padding:14px 16px 14px;border-radius:14px;background:linear-gradient(180deg,#2A1A5E,#1B1446);border:2px solid #FFD45C;box-shadow:0 12px 30px rgba(0,0,0,.5);color:#fff;animation:invitaEntra .35s ease-out}
 .invita h4{margin:0 26px 6px 0;font:700 23px Burbank,'Arial Narrow',sans-serif;color:#FFD45C;letter-spacing:.4px}.invita p{margin:0 0 12px;font-size:16px;line-height:1.3;opacity:.92}
 .invita-x{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer;opacity:.7}
@@ -219,6 +219,14 @@ body{overflow:hidden}
 .vista button{font:700 17px Burbank,'Arial Narrow',sans-serif;border:0;border-radius:7px;background:none;color:#fff;padding:7px 12px 5px;cursor:pointer}
 .vista button.activa{background:#FFD45C;color:#1B1446}
 /* ventanas de los puntos */
+.pop a.foto-ref{display:block;margin:8px 0 0;padding:0;border-radius:10px;overflow:hidden;background:#120A2E;border:2px solid rgba(255,212,92,.55);aspect-ratio:16/9;cursor:zoom-in}
+.pop a.foto-ref img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.pop .foto-cred{margin:3px 0 0;font-size:12px;opacity:.7;line-height:1.2}.pop .foto-cred a{display:inline;padding:0;margin:0;background:none;border:0;color:inherit;text-decoration:underline;font:inherit}
+.vista-mm{position:relative;height:140px;margin:8px 0 10px;border-radius:10px;overflow:hidden;border:2px solid rgba(255,212,92,.55);background:#2E6FA8;cursor:zoom-in}
+.vista-mm.leaflet-container{background:#2E6FA8;font:inherit}
+.vista-mm .mira{position:absolute;z-index:500;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #FF3E8E;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 12px rgba(0,0,0,.6);pointer-events:none}
+.vista-mm .mira::before,.vista-mm .mira::after{content:'';position:absolute;background:#FF3E8E;box-shadow:0 0 0 1px #fff}.vista-mm .mira::before{left:50%;top:-12px;bottom:-12px;width:2px;margin-left:-1px}.vista-mm .mira::after{top:50%;left:-12px;right:-12px;height:2px;margin-top:-1px}
+.vista-eti{position:absolute;z-index:500;left:6px;bottom:6px;padding:2px 7px 0;border-radius:6px;background:rgba(18,10,46,.85);color:#fff;font-size:13px;letter-spacing:.3px;pointer-events:none}
 .leaflet-container .leaflet-popup-content{width:290px!important}
 .pop2 .cab{display:flex;align-items:center;gap:8px;margin:0 22px 8px 0;font-size:15px;letter-spacing:1px;text-transform:uppercase}
 .pop2 .cab .ico{flex:none;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1.5px solid #0B0B12}
@@ -444,13 +452,13 @@ footer a{margin-right:18px}
 <div class="interruptores"><button type="button" class="interr" id="todo" role="switch" aria-checked="false"><i></i>Ocultar todo</button><button type="button" class="interr" id="ocultar" role="switch" aria-checked="false"><i></i>Ocultar encontrados</button></div>
 <div class="herr"><button type="button" class="sec" id="reset">Restablecer</button><button type="button" class="sec" id="obj" title="Deja solo lo que cuenta para completar el juego">Objetivos 100 %</button></div>
 <div class="resultados" id="lista"></div>
-<a class="sub-panel" href="https://www.youtube.com/@gtalastcode?sub_confirmation=1" target="_blank" rel="noopener" title="Abre YouTube para suscribirte al canal"><span class="yt">▶</span> Suscríbete al canal</a>
+<a class="sub-panel" href="https://www.youtube.com/@gtalastcode?sub_confirmation=1" target="_blank" rel="noopener" title="Abre YouTube para suscribirte al canal"><span class="yt-ico">▶</span> Suscríbete al canal</a>
 <div class="pie-panel"><button type="button" id="b-ajustes">⚙ Ajustes y copia</button><button type="button" id="b-ayuda">? Ayuda y créditos</button></div>
 </div>
 <div class="ruta" id="ruta" hidden></div></div>
 <button class="mostrar" id="mostrar" type="button">☰ Leyenda</button>
 <div class="sesion" id="sesion" hidden></div>
-<div class="invita" id="invita" hidden role="dialog" aria-labelledby="invita-tit"><button type="button" class="invita-x" id="invita-x" aria-label="Cerrar">×</button><h4 id="invita-tit">¿Te está sirviendo el mapa?</h4><p>Suscríbete a <b>GTA The Last Code</b>: cada guía nueva del canal aparece aquí, en el mapa, con su ubicación exacta.</p><div class="invita-bot"><a href="https://www.youtube.com/@gtalastcode?sub_confirmation=1" target="_blank" rel="noopener" id="invita-si"><span class="yt">▶</span> Suscribirme</a><button type="button" id="invita-no">Ahora no</button></div></div>
+<div class="invita" id="invita" hidden role="dialog" aria-labelledby="invita-tit"><button type="button" class="invita-x" id="invita-x" aria-label="Cerrar">×</button><h4 id="invita-tit">¿Te está sirviendo el mapa?</h4><p>Suscríbete a <b>GTA The Last Code</b>: cada guía nueva del canal aparece aquí, en el mapa, con su ubicación exacta.</p><div class="invita-bot"><a href="https://www.youtube.com/@gtalastcode?sub_confirmation=1" target="_blank" rel="noopener" id="invita-si"><span class="yt-ico">▶</span> Suscribirme</a><button type="button" id="invita-no">Ahora no</button></div></div>
 <div class="online" id="online" hidden aria-live="polite"><i></i><span><b>1</b> viendo el mapa</span></div>
 <div class="ctrl" id="ctrl" aria-label="Controles del mapa">
 <button type="button" data-c="mas" title="Acercar" aria-label="Acercar mapa">+</button>
@@ -750,6 +758,20 @@ var elegido = null;
 function quitarAnillo() { if (!elegido) return; elegido.classList.remove('elegido'); var a = elegido.querySelector('.anillo'); if (a) a.remove(); elegido = null; }
 mapa.on('popupopen', function (e) { quitarAnillo(); var m = e.popup._source, el = m && m.getElement && m.getElement();
   if (!el || !(m instanceof L.Marker)) return; el.classList.add('elegido'); el.insertAdjacentHTML('beforeend', ANILLO); elegido = el; });
+// minimapa de la ventana (07-12-2026): se crea al abrirla y se borra al cerrarla
+var VISTA_Z = 2.5;
+function iniVista(pp) { var el = pp.getElement(), v = el && el.querySelector('.vista-mm'); if (!v || v._mm) return;
+  if (pp._vista) { pp._vista.remove(); pp._vista = null; }
+  var x = +v.dataset.x, y = +v.dataset.y;
+  var mm = L.map(v, { crs: L.CRS.Simple, zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
+    boxZoom: false, keyboard: false, touchZoom: false, tap: false, minZoom: -3, maxZoom: 5, zoomSnap: 0.25, fadeAnimation: false });
+  L.tileLayer('mapa/p3/{z}/{x}/{y}.webp?v=3', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension }).addTo(mm);
+  mm.setView(plano(x, y), VISTA_Z, { animate: false }); v._mm = mm; pp._vista = mm;
+  v.addEventListener('click', function () { mapa.setView(plano(x, y), Math.max(mapa.getZoom(), 3)); });
+  setTimeout(function () { mm.invalidateSize(false); mm.setView(plano(x, y), VISTA_Z, { animate: false }); }, 60); }
+mapa.on('popupopen', function (e) { var pp = e.popup; iniVista(pp);
+  if (!pp._conVista) { pp._conVista = 1; pp.on('contentupdate', function () { setTimeout(function () { iniVista(pp); }, 0); }); } });
+mapa.on('popupclose', function (e) { if (e.popup._vista) { e.popup._vista.remove(); e.popup._vista = null; } });
 mapa.on('popupclose', function (e) { if (e.popup._source && e.popup._source.getElement && e.popup._source.getElement() === elegido) quitarAnillo(); });
 var tengo = leer('leonida-tengo'), favs = leer('leonida-favs'), mias = leer('leonida-mias');
 var F = leerObj('leonida-filtros'); F.off = F.off || {};   // { off: {clave: 1}, todo: bool, enc: bool, v, vv: versiones }
@@ -780,6 +802,7 @@ function enlaceDe(it) {
   var base = location.origin + location.pathname;
   return it.tipo === 'guia' ? base + '?p=' + it.p.sl + (it.p.k ? '&n=' + it.p.k : '') : base + '?x=' + it.x + '&y=' + it.y;
 }
+var FOTOS_WEB = 'https://fbritoferreira.github.io/gta6/';   // fotos de referencia de Open GTA 6 Map (07-12-2026)
 function popHtml(it) {
   var grupo = POR_KEY[it.key].filter(function (o) { return o === it || visible(o); }), pos = grupo.indexOf(it);
   var h = '<div class="pop pop2"><div class="cab">' + icoLista(ik(CAT_ICO[it.key], it.gl), it.col) + '<b>' + esc(NOMBRE_CAT[it.key] || '') + '</b>' +
@@ -787,6 +810,9 @@ function popHtml(it) {
       '<button type="button" data-nav="1" data-i="' + it.i + '" aria-label="Siguiente">›</button></span>' : '') + '</div>';
   h += '<h3>' + it.n + '</h3><div class="etis">' + (it.ap ? '<span class="apx">Ubicación aproximada</span>' : '') +
     '<span style="color:' + it.col + ';border-color:' + it.col + '">' + (it.tipo === 'guia' ? 'Guía con vídeo' : it.tipo === 'ofi' ? 'Oficial' : it.tipo === 'gm' ? (it.coleccionable ? 'Coleccionable' : esc(it.grupo)) : esc(it.sub)) + '</span></div>';
+  if (it.foto) h += '<a class="foto-ref" href="' + FOTOS_WEB + it.foto + '" target="_blank" rel="noopener" title="Ver la foto más grande"><img src="' + FOTOS_WEB + it.foto + '" alt="Foto del sitio en el juego" loading="lazy" onerror="this.parentNode.remove()"></a>' +
+    '<p class="foto-cred">Foto: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0) · imagen del juego © Rockstar Games</p>';
+  h += '<div class="vista-mm" data-x="' + it.x + '" data-y="' + it.y + '" title="Acercar el mapa a este sitio"><span class="mira"></span><span class="vista-eti">Vista ampliada</span></div>';
   var fuente = '';
   if (it.tipo === 'guia') { var p = it.p;
     h += '<img src="' + p.img + '" alt="" loading="lazy">' + (p.et ? '<p><b>' + p.et + '</b></p>' : '') + '<p>' + p.res + '</p>' +
@@ -1111,7 +1137,7 @@ function meterGM(grupos) {
       if (!fila) { gr.keys.push(fila = { key: key, n: c.n, col: g.c, gl: c.i, sec: fau ? g.n.replace(/^Fauna · /, '') : null, ig: fau ? slugIco(g.n) : null }); F.off[key] = 1; }   // también estas, apagadas al cargar
       if (!c.p) { fila.cu = c.cu; return; }
       c.p.forEach(function (pt, ip) { if (pt[2] == null) pt[2] = c.k + ':' + ip;
-        nuevo({ tipo: 'gm', key: key, id: 'gm:' + pt[2], n: pt[3] || c.mn || c.n, sub: c.n, grupo: g.n, x: pt[0], y: pt[1], col: g.c, gl: c.i, cat: c, pt: pt, coleccionable: !!c.col });
+        nuevo({ tipo: 'gm', key: key, id: 'gm:' + pt[2], n: pt[3] || c.mn || c.n, sub: c.n, grupo: g.n, x: pt[0], y: pt[1], col: g.c, gl: c.i, cat: c, pt: pt, coleccionable: !!c.col, foto: c.fo && c.fo[ip] });
       });
     });
   });
