@@ -678,7 +678,7 @@ D.srv.forEach(function (t) { var tp = D.tipos[t.t]; nuevo({ tipo: 'srv', key: 't
 var GLIFO_GRUPO = { guias: 'libro', oficiales: 'oficial', tiendas: 'tienda', easter_eggs: 'easter_eggs', robberies: 'banco', illegal_operations: 'matraz',
   missions: 'misiones', exploration: 'coleccionables', waink_locations: 'movil', collectible_cards: 'carta', stunts: 'rampa', racing: 'meta', activities: 'mando',
   sports: 'balon', random_encounters: 'exclamacion', points_of_interest: 'camara', lugares_leonida: 'lugares', locations: 'tienda', style: 'percha',
-  food_drink: 'hamburguesa', vehicles: 'vehiculos', animales: 'huella' };   // icono de cada grupo en el panel (06-12-2026)
+  food_drink: 'hamburguesa', vehicles: 'vehiculos', animales: 'huella', fauna_birds: 'flamenco', fauna_fishing: 'pez', fauna_aquatic: 'pez' };   // icono de cada grupo en el panel (06-12-2026)
 var GRUPOS = [
   { k: 'guias', n: 'GUÍAS DEL CANAL', keys: D.cats.map(function (c) { return { key: 'cat:' + c.k, n: c.n, col: c.c, gl: c.k }; }) },
   { k: 'oficiales', n: 'LUGARES OFICIALES', keys: [{ key: 'ofi', n: 'Regiones de Rockstar', col: '#FFD45C', gl: 'oficial' }] },
@@ -1037,25 +1037,33 @@ mapa.on('contextmenu', function (ev) {
 });
 document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-nota-aqui]'); if (!b) return; var c = b.dataset.notaAqui.split(','); mapa.closePopup(); formNota(L.latLng(-c[1], +c[0]), null); });
 // ── catálogo de GTAVIMap (miles de puntos, en su archivo aparte) con nuestros iconos ──
-var GM = { fuente: 'https://jeanropke.github.io/GTAVIMap/' }, VEH = null, vehCargando = false;
+var GM = { fuente: 'https://jeanropke.github.io/GTAVIMap/' }, VEH = null, vehCargando = false, FAU = null, fauCargando = false;
 function meterGM(grupos) {
   grupos.forEach(function (g) {
     var gr = GRUPOS.filter(function (x) { return x.k === g.k; })[0];
     if (!gr) { gr = { k: g.k, n: g.n.toUpperCase(), c: g.c, keys: [] }; GRUPOS.push(gr); }
     g.cats.forEach(function (c) {
-      var key = (g.k === 'vehiculos' ? 'gv:' : 'gm:') + c.k;
+      var key = (g.k === 'vehiculos' ? 'gv:' : g.k.indexOf('fauna_') === 0 ? 'gf:' : 'gm:') + c.k;
       NOMBRE_CAT[key] = c.n;
       var fila = gr.keys.filter(function (x) { return x.key === key; })[0];
       if (!fila) { gr.keys.push(fila = { key: key, n: c.n, col: g.c, gl: c.i }); F.off[key] = 1; }   // también estas, apagadas al cargar
       if (!c.p) { fila.cu = c.cu; return; }
-      c.p.forEach(function (pt) {
+      c.p.forEach(function (pt, ip) { if (pt[2] == null) pt[2] = c.k + ':' + ip;
         nuevo({ tipo: 'gm', key: key, id: 'gm:' + pt[2], n: pt[3] || c.mn || c.n, sub: c.n, grupo: g.n, x: pt[0], y: pt[1], col: g.c, gl: c.i, cat: c, pt: pt, coleccionable: !!c.col });
       });
     });
   });
   ordenarGrupos();
 }
+function cargarFauna() {   // la fauna (decenas de miles de puntos) solo se baja si se enciende alguna especie
+  if (FAU || fauCargando || !GM.fauna) return;
+  if (!GM.fauna.some(function (g) { return g.cats.some(function (c) { return !F.off['gf:' + c.k]; }); })) return;
+  fauCargando = true; avisar('Cargando la fauna…');
+  fetch('mapa/fauna.json').then(function (r) { return r.json(); }).then(function (j) { FAU = j; meterGM(j.grupos); aplicar(); render(); avisar('✔ Fauna cargada'); })
+    .catch(function () { fauCargando = false; avisar('✗ No se ha podido cargar la fauna'); });
+}
 function cargarVehiculos() {
+  cargarFauna();
   if (VEH || vehCargando || !GM.veh) return;
   if (!GM.veh.cats.some(function (c) { return !F.off['gv:' + c.k]; })) return;
   vehCargando = true; avisar('Cargando los vehículos…');
@@ -1067,6 +1075,7 @@ fetch('mapa/gtavimap.json').then(function (r) { return r.json(); }).then(functio
   GM = j; meterGM(j.grupos);
   if (j.veh) { if (!F.vv) { j.veh.cats.forEach(function (c) { F.off['gv:' + c.k] = 1; }); F.vv = 1; guardarFiltros(); }   // vehículos apagados de entrada
     meterGM([{ k: j.veh.k, n: j.veh.n, c: j.veh.c, cats: j.veh.cats }]); }
+  if (j.fauna) meterGM(j.fauna);   // solo la lista de especies; los puntos llegan con cargarFauna()
   aplicar(); pintarTengo(); cargarVehiculos(); abrirEnlace();
 }).catch(function () { avisar('✗ No se ha podido cargar el catálogo de puntos'); abrirEnlace(); });
 // ── sesión opcional con Google: notas, favoritos y encontrados en la nube, en todos tus dispositivos (api/marcas.php) ──
