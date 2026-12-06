@@ -581,10 +581,10 @@ mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 30
     ' float d=-45.*log(max(a-.04,.002)/.96);if(d>48.){gl_FragColor=vec4(0.);return;}',
     ' vec2 q=px-org;',
     ' float vz=smoothstep(.2,.8,esc);',
-    ' vec2 fp=q/14.;float n1=fbm(fp+vec2(t*.13,-t*.09)),n2=fbm(fp*1.35+vec2(-t*.11,t*.08)+5.2);',
+    ' vec2 fp=q/14.;float n1=fbm(fp+vec2(t*.38,-t*.27)),n2=fbm(fp*1.35+vec2(-t*.33,t*.25)+5.2);',
     ' float nm=(n1+n2)*.5,rid=1.-abs(2.*nm-1.),cerca=exp(-d/24.);',
-    ' float jir=smoothstep(.91-.07*cerca,.975-.03*cerca,rid)*smoothstep(42.,1.,d)*(.35+.65*smoothstep(.42,.62,n1))*vz;',
-    ' float halo=exp(-d/3.2)*.7+exp(-d/10.)*.16;',
+    ' float ent=.5+.5*sin(d*.30+t*2.1+2.5*n1); float jir=smoothstep(.90-.08*cerca,.975-.03*cerca,rid)*smoothstep(42.,1.,d)*(.35+.65*smoothstep(.42,.62,n1))*(.25+.95*smoothstep(.35,.95,ent))*vz;',
+    ' float res=.5+.5*sin(t*1.5+n2*3.);float halo=exp(-d/(2.4+2.6*res))*(.55+.3*res)+exp(-d/10.)*.16;',
     ' float claro=jir*.6+halo*.6;',
     ' claro*=smoothstep(.02,.06,a)*fuerza;',
     ' gl_FragColor=vec4(vec3(.92,.99,1.)*claro,clamp(claro,0.,1.));}'
