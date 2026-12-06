@@ -507,7 +507,7 @@ function falloIco(el) { var attr = el.tagName.toLowerCase() === 'image' ? 'href'
 var CAT_ICO = {}, GRUPO_ICO = {};
 function slugIco(t) { return plano_(t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'x'; }
 function rutasIconos() { CAT_ICO = {}; GRUPO_ICO = {}; GRUPOS.forEach(function (g) { var gs = slugIco(g.n), u = {}; GRUPO_ICO[g.k] = gs + '/_grupo';
-  g.keys.forEach(function (c) { var cg = c.ig || gs, b = cg + '/' + slugIco(c.n), r = b, n = 2; while (u[r]) r = b + '-' + (n++); u[r] = 1; CAT_ICO[c.key] = r; }); }); }
+  g.keys.forEach(function (c) { if (CAT_ICO[c.key]) return; var cg = c.ig || gs, b = cg + '/' + slugIco(c.n), r = b, n = 2; while (u[r]) r = b + '-' + (n++); u[r] = 1; CAT_ICO[c.key] = r; }); }); }
 function ik(ruta, gl) { return ruta ? 'C|' + ruta + '|' + gl : gl; }
 function partes(k) { if (k && k.indexOf('C|') === 0) { var q = k.split('|'); return { r: q[1], g: q[2] }; } return { r: null, g: k }; }
 fetch('iconos-mapa/LEEME.txt', { method: 'HEAD', cache: 'no-store' }).then(function (r) { if (!r.ok) return; SERV_ICO = 'iconos-mapa/';
@@ -683,7 +683,8 @@ var GLIFO_GRUPO = { guias: 'libro', oficiales: 'oficial', tiendas: 'tienda', eas
 var GRUPOS = [
   { k: 'guias', n: 'GUÍAS DEL CANAL', keys: D.cats.map(function (c) { return { key: 'cat:' + c.k, n: c.n, col: c.c, gl: c.k }; }) },
   { k: 'oficiales', n: 'LUGARES OFICIALES', keys: [{ key: 'ofi', n: 'Regiones de Rockstar', col: '#FFD45C', gl: 'oficial' }] },
-  { k: 'tiendas', n: 'TIENDAS (GTADB)', keys: D.orden_tipos.map(function (k) { return { key: 'tipo:' + k, n: D.tipos[k][0], col: D.tipos[k][1], gl: k }; }) }
+  { k: 'locations', n: 'TIENDAS', c: '#FFADC9', keys: D.orden_tipos.filter(function (k) { return k !== 'armeria' && k !== 'peluqueria'; })
+      .map(function (k) { return { key: 'tipo:' + k, n: D.tipos[k][0], col: D.tipos[k][1], gl: k }; }) }   // un solo grupo de tiendas (07-12-2026)
 ];
 // orden alfabético (06-12-2026): grupos y categorías por nombre; «Guías del canal» siempre arriba
 function porNombre(a, b) { return a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }); }
@@ -1070,6 +1071,15 @@ function meterGM(grupos) {
   });
   ordenarGrupos();
 }
+function cochesEspeciales() {   // (07-12-2026) en «Dónde aparecen los vehículos»: los coches de nuestras guías (A todo gas…) y los vehículos de la historia
+  var veh = GRUPOS.filter(function (x) { return x.k === 'vehiculos'; })[0]; if (!veh) return;
+  if (POR_KEY['cat:vehiculos'] && !veh.keys.some(function (c) { return c.key === 'cat:vehiculos'; }))
+    veh.keys.push({ key: 'cat:vehiculos', n: 'Coches especiales', col: '#3DE4FF', gl: 'vehiculos' });   // la misma categoría que en «Guías del canal»
+  GRUPOS.forEach(function (g) { if (g === veh) return; var i = g.keys.map(function (c) { return c.key; }).indexOf('gm:standout_vehicles');
+    if (i >= 0) { var f = g.keys.splice(i, 1)[0]; f.n = 'Vehículos de la historia'; NOMBRE_CAT[f.key] = f.n; veh.keys.push(f); } });
+  GRUPOS = GRUPOS.filter(function (g) { return g.keys.length; });
+  ordenarGrupos();
+}
 function cargarFauna() {   // la fauna (decenas de miles de puntos) solo se baja si se enciende alguna especie
   if (FAU || fauCargando || !GM.fauna) return;
   if (!GM.fauna.some(function (g) { return g.cats.some(function (c) { return !F.off['gf:' + c.k]; }); })) return;
@@ -1091,6 +1101,7 @@ fetch('mapa/gtavimap.json').then(function (r) { return r.json(); }).then(functio
   if (j.veh) { if (!F.vv) { j.veh.cats.forEach(function (c) { F.off['gv:' + c.k] = 1; }); F.vv = 1; guardarFiltros(); }   // vehículos apagados de entrada
     meterGM([{ k: j.veh.k, n: j.veh.n, c: j.veh.c, cats: j.veh.cats }]); }
   if (j.fauna) meterGM(j.fauna);   // solo la lista de especies; los puntos llegan con cargarFauna()
+  cochesEspeciales();
   aplicar(); pintarTengo(); cargarVehiculos(); abrirEnlace();
 }).catch(function () { avisar('✗ No se ha podido cargar el catálogo de puntos'); abrirEnlace(); });
 // ── sesión opcional con Google: notas, favoritos y encontrados en la nube, en todos tus dispositivos (api/marcas.php) ──
