@@ -83,6 +83,10 @@ body{overflow:hidden}
 .herr button.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .herr button.activo{background:#FF3E8E;color:#fff}
 .herr span{font-size:18px;opacity:.85}
+.online{position:absolute;z-index:1000;top:78px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:6px 15px 4px;border-radius:999px;background:rgba(18,10,46,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.35);color:#fff;font-size:17px;letter-spacing:.3px;white-space:nowrap;pointer-events:none}
+.online i{flex:none;width:9px;height:9px;border-radius:50%;background:#45F28A;box-shadow:0 0 0 0 rgba(69,242,138,.7);animation:latido 2s infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(69,242,138,.7)}70%{box-shadow:0 0 0 8px rgba(69,242,138,0)}100%{box-shadow:0 0 0 0 rgba(69,242,138,0)}}
+@media(max-width:759px){.online{top:auto;bottom:64px;font-size:15px}}
 .sesion{position:absolute;z-index:1001;top:72px;right:14px;display:flex;gap:8px;align-items:center;max-width:calc(100vw - 90px);padding:6px 8px;border-radius:10px;background:rgba(18,10,46,.92);border:1px solid rgba(255,212,92,.5);box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:18px}
 .sesion[hidden]{display:none}
 .sesion img{width:26px;height:26px;border-radius:50%}
@@ -436,6 +440,7 @@ footer a{margin-right:18px}
 <div class="ruta" id="ruta" hidden></div></div>
 <button class="mostrar" id="mostrar" type="button">☰ Leyenda</button>
 <div class="sesion" id="sesion" hidden></div>
+<div class="online" id="online" hidden aria-live="polite"><i></i><span><b>1</b> viendo el mapa</span></div>
 <div class="ctrl" id="ctrl" aria-label="Controles del mapa">
 <button type="button" data-c="mas" title="Acercar" aria-label="Acercar mapa">+</button>
 <button type="button" data-c="menos" title="Alejar" aria-label="Alejar mapa">−</button>
@@ -1135,6 +1140,18 @@ fetch('mapa/gtavimap.json').then(function (r) { return r.json(); }).then(functio
   cochesEspeciales();
   aplicar(); pintarTengo(); cargarVehiculos(); abrirEnlace();
 }).catch(function () { avisar('✗ No se ha podido cargar el catálogo de puntos'); abrirEnlace(); });
+// ── personas viendo el mapa ahora (api/online.php, 07-12-2026): un código aleatorio por pestaña, sin datos personales ──
+(function () {
+  var el = document.getElementById('online'); if (!el || location.protocol === 'file:') return;
+  var id = sessionStorage.getItem('leonida-online');
+  if (!id) { id = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 24); sessionStorage.setItem('leonida-online', id); }
+  function aviso() { if (document.hidden) return;
+    fetch('api/online.php?id=' + id, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { var n = +j.n || 1;
+      el.querySelector('b').textContent = n.toLocaleString('es-ES'); el.hidden = false; }).catch(function () {}); }
+  aviso(); setInterval(aviso, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) aviso(); });
+  addEventListener('pagehide', function () { if (navigator.sendBeacon) navigator.sendBeacon('api/online.php?fuera=1&id=' + id); });
+})();
 // ── sesión opcional con Google: notas, favoritos y encontrados en la nube, en todos tus dispositivos (api/marcas.php) ──
 window.nube = (function () {
   var caja = document.getElementById('sesion'); if (!GCID || !caja) return null;
