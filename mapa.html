@@ -56,7 +56,7 @@ body{overflow:hidden}
 .pop a.yt{background:#E62117;color:#fff}
 .eti{background:none;border:0}
 .eti span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font:700 15px/1 Burbank,'Arial Narrow',sans-serif;letter-spacing:.5px;
-  text-shadow:0 0 3px #120A2E,0 0 3px #120A2E,0 1px 2px #120A2E;pointer-events:none;text-transform:uppercase}
+  -webkit-text-stroke:.2em #000;paint-order:stroke fill;text-shadow:.09em .11em 0 #000;pointer-events:none;text-transform:uppercase}
 .eti-condado span{font-size:30px;letter-spacing:2px;color:rgba(255,255,255,.92)}
 .eti-ciudad span{font-size:26px;color:#FFD45C}
 .leaflet-condados-pane path:focus,.leaflet-condados-pane path:focus-visible{outline:none}
@@ -71,6 +71,13 @@ body{overflow:hidden}
 .leaflet-control-attribution{display:none}
 .editar{position:absolute;z-index:1001;right:14px;top:72px;background:#FFD45C;color:#1B1446;padding:8px 12px;border-radius:8px;font-size:17px}
 .herr{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px;align-items:center}
+.interruptores{display:flex;gap:16px;flex-wrap:wrap;padding:0 14px 10px}
+.interr{display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px 0;color:#fff;font:700 17px Burbank,'Arial Narrow',sans-serif;letter-spacing:.3px;cursor:pointer}
+.interr i{position:relative;flex:none;width:38px;height:22px;border-radius:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);transition:background .2s}
+.interr i:after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.interr[aria-checked=true] i{background:#FF3E8E;border-color:#FF3E8E}
+.interr[aria-checked=true] i:after{transform:translateX(16px)}
+.interr:focus-visible i{outline:2px solid #FFD45C;outline-offset:2px}
 .herr button{font:700 18px Burbank,'Arial Narrow',sans-serif;border-radius:8px;border:0;background:#FFD45C;color:#1B1446;padding:6px 10px 4px;cursor:pointer}
 .herr button.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .herr button.activo{background:#FF3E8E;color:#fff}
@@ -229,7 +236,7 @@ body{overflow:hidden}
 .aviso-solo{display:flex;align-items:center;gap:8px;margin:8px 14px 4px;padding:8px 10px 6px;border-radius:9px;background:#FFD45C;color:#1B1446;font-size:17px}
 .aviso-solo span{flex:1;line-height:1.15}
 .resultados .aviso-solo button{width:auto;flex:none;background:#1B1446;color:#fff;border:0;border-radius:7px;font-size:16px;padding:6px 10px 4px}
-.resultados .cat.grupo2 button.nom{font-size:19px;letter-spacing:.5px;color:#FFD45C;padding-left:14px}
+.resultados .cat.grupo2 button.nom{font-size:19px;letter-spacing:.5px;color:#FFFFFF;padding-left:14px}
 .resultados .gcol{flex:none;width:12px;height:30px;border-radius:4px}
 .pop2 .codigo{font-size:18px!important;opacity:1!important}.pop2 .codigo b{font-size:26px;color:#45F28A;letter-spacing:2px}
 .pop2 .codigo button{margin:0 0 0 8px;padding:3px 8px 1px;font-size:14px}
@@ -408,13 +415,13 @@ footer a{margin-right:18px}
 <div class="panel" id="panel"><button class="plegar" id="plegar" type="button" title="Ocultar la leyenda">◂ Ocultar</button>
 <h1><span>Mapa de Leonida</span></h1>
 <div class="plegable">
-<p class="sub">23 puntos de nuestras guías, 5.883 lugares y coleccionables, 6 lugares oficiales y 97 zonas. Pulsa un punto para ver qué hay.</p>
 <div class="progreso"><div class="fila"><b>TU PROGRESO</b><span id="pct">0%</span></div>
 <div class="barra" id="barra" role="progressbar" aria-label="Puntos de las guías encontrados" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barra-i"></i></div>
 <small id="cuenta"></small></div>
 <div class="busca"><input id="buscar" type="search" placeholder="Busca un sitio, un coche, un arma…" aria-label="Buscar en el mapa" autocomplete="off"><kbd>Ctrl K</kbd></div>
 <div class="pestanas" role="tablist" aria-label="Secciones del mapa"><button type="button" role="tab" data-pes="explorar" class="activa">Explorar</button><button type="button" role="tab" data-pes="favs">Favoritos <span id="n-favs"></span></button><button type="button" role="tab" data-pes="notas">Mis notas <span id="n-notas"></span></button></div>
-<div class="herr"><button type="button" class="sec" id="todo">Ocultar todo</button><button type="button" class="sec" id="ocultar">Ocultar encontrados</button><button type="button" class="sec" id="reset">Restablecer</button><button type="button" class="sec" id="obj" title="Deja solo lo que cuenta para completar el juego">Objetivos 100 %</button></div>
+<div class="interruptores"><button type="button" class="interr" id="todo" role="switch" aria-checked="false"><i></i>Ocultar todo</button><button type="button" class="interr" id="ocultar" role="switch" aria-checked="false"><i></i>Ocultar encontrados</button></div>
+<div class="herr"><button type="button" class="sec" id="reset">Restablecer</button><button type="button" class="sec" id="obj" title="Deja solo lo que cuenta para completar el juego">Objetivos 100 %</button></div>
 <div class="resultados" id="lista"></div>
 <div class="pie-panel"><button type="button" id="b-ajustes">⚙ Ajustes y copia</button><button type="button" id="b-ayuda">? Ayuda y créditos</button></div>
 </div>
@@ -754,8 +761,7 @@ function pintarTengo() { ITEMS.forEach(refrescar); progreso(); render(); }   // 
 function guardarFiltros() { guardarLocal('leonida-filtros', F); botonesHerr(); }
 function botonesHerr() {
   var t = document.getElementById('todo'), o = document.getElementById('ocultar');
-  t.textContent = F.todo ? 'Mostrar todo' : 'Ocultar todo'; t.classList.toggle('activo', !!F.todo);
-  o.textContent = F.enc ? 'Ver encontrados' : 'Ocultar encontrados'; o.classList.toggle('activo', !!F.enc);
+  t.setAttribute('aria-checked', !!F.todo); o.setAttribute('aria-checked', !!F.enc);   // interruptores (06-12-2026)
   var b = document.getElementById('obj'); b.textContent = F.obj ? 'Salir de 100 %' : 'Objetivos 100 %'; b.classList.toggle('activo', !!F.obj);
 }
 document.getElementById('obj').addEventListener('click', function () {   // solo lo que se puede marcar como encontrado (guías y coleccionables)
