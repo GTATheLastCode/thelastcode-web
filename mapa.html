@@ -232,11 +232,6 @@ body{overflow:hidden}
 .racimo{width:40px;height:40px;border-radius:50%;background:rgba(255,62,142,.9);border:3px solid #FFD45C;color:#fff;display:flex;align-items:center;justify-content:center;
   font:700 19px/1 Burbank,'Arial Narrow',sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .racimo.g{width:48px;height:48px;font-size:21px;background:rgba(124,58,237,.92)}
-/* estilo neón: el mismo mapa propio con otra luz */
-#mapa.neon{background:#140630}
-#mapa.neon .leaflet-tile-pane{filter:brightness(.55) saturate(1.7) hue-rotate(45deg) contrast(1.3)}
-#mapa.neon .eti span{color:#7CF2FF;text-shadow:0 0 6px #FF3E8E,0 0 2px #120A2E}
-#mapa.neon .eti-ciudad span{color:#FF7AC8}
 /* ventanas de ajustes y ayuda */
 .modal .fila-op{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .modal .fila-op input{width:24px;height:24px;accent-color:#FF3E8E}
@@ -427,7 +422,6 @@ footer a{margin-right:18px}
 <button type="button" data-c="menos" title="Alejar" aria-label="Alejar mapa">−</button>
 <button type="button" data-c="centro" title="Centrar Leonida" aria-label="Centrar Leonida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 <button type="button" data-c="pantalla" class="solo-pc" title="Pantalla completa" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-<button type="button" data-c="neon" class="solo-pc" title="Estilo neón" aria-label="Estilo neón" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
 <button type="button" data-c="nota" title="Añadir una nota en el mapa" aria-label="Añadir una nota en el mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.8 6.5-11a6.5 6.5 0 0 0-13 0c0 5.2 6.5 11 6.5 11z"/><path d="M12 7v6M9 10h6"/></svg></button>
 <button type="button" data-c="ayuda" class="solo-pc" title="Ayuda y créditos" aria-label="Ayuda y créditos">?</button>
 </div>
@@ -437,7 +431,6 @@ footer a{margin-right:18px}
 <div class="velo-cuenta modal" id="velo-ajustes" hidden><div class="cuenta" role="dialog" aria-modal="true" aria-labelledby="aj-tit">
 <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
 <h2 id="aj-tit">Ajustes</h2>
-<label class="fila-op">Estilo neón <input type="checkbox" id="op-neon"></label>
 <label class="fila-op">Nombres de las zonas <input type="checkbox" id="op-nombres"></label>
 <label class="fila-op">Agrupar los puntos cercanos <input type="checkbox" id="op-agrupar"></label>
 <h3>Copia de seguridad</h3>
@@ -496,7 +489,7 @@ var mapa = L.map('mapa', { crs: L.CRS.Simple, minZoom: -3, maxZoom: 5, zoomSnap:
 var limites = [[-D.h, 0], [0, D.w]];
 // mapa propio en teselas (mapa/p3/{z}/{x}/{y}.webp, zoom −3 a 4, ampliado ×2 con IA en teselas_ia.py; si se rehacen, cambia la carpeta a p2, p3… para saltarse la caché de 7 días; si solo se retocan, sube el ?v=); su extensión en unidades del póster:
 var extension = [[-3797, -230], [226, 2879]];
-L.tileLayer('mapa/p3/{z}/{x}/{y}.webp?v=2', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
+L.tileLayer('mapa/p3/{z}/{x}/{y}.webp?v=3', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
 mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 300, 2879 + 300]]);
 // nombres de zonas encima del mapa (el mapa propio no lleva rótulos), según el zoom; se pueden quitar en Ajustes
 var DESDE = { condado: [-3, 0.25], ciudad: [-1.25, 9], zona: [0, 9], lugar: [0, 9], isla: [0, 9], barrio: [0.75, 9] };
@@ -623,6 +616,10 @@ function esCol(it) { return it.tipo === 'guia' || !!it.coleccionable; }   // se 
 D.pts.forEach(function (p) { nuevo({ tipo: 'guia', key: 'cat:' + p.cat, id: p.url + '#' + p.x + ',' + p.y, n: p.tit, sub: p.et || p.cn, x: p.x, y: p.y, col: p.col, gl: p.cat, ap: p.ap, p: p }); });
 D.ofi.forEach(function (o) { nuevo({ tipo: 'ofi', key: 'ofi', id: 'ofi:' + o.n, n: o.n, sub: 'Lugar oficial de Rockstar', x: o.x, y: o.y, col: '#FFD45C', gl: 'oficial', o: o }); });
 D.srv.forEach(function (t) { var tp = D.tipos[t.t]; nuevo({ tipo: 'srv', key: 'tipo:' + t.t, id: 'srv:' + t.t + ':' + t.n + ':' + t.x + ',' + t.y, n: t.n, sub: tp[0], x: t.x, y: t.y, col: tp[1], gl: t.t, ap: t.ap, t: t }); });
+var GLIFO_GRUPO = { guias: 'libro', oficiales: 'oficial', tiendas: 'tienda', easter_eggs: 'easter_eggs', robberies: 'banco', illegal_operations: 'matraz',
+  missions: 'misiones', exploration: 'coleccionables', waink_locations: 'movil', collectible_cards: 'carta', stunts: 'rampa', racing: 'meta', activities: 'mando',
+  sports: 'balon', random_encounters: 'exclamacion', points_of_interest: 'camara', lugares_leonida: 'lugares', locations: 'tienda', style: 'percha',
+  food_drink: 'hamburguesa', vehicles: 'vehiculos' };   // icono de cada grupo en el panel (06-12-2026)
 var GRUPOS = [
   { k: 'guias', n: 'GUÍAS DEL CANAL', keys: D.cats.map(function (c) { return { key: 'cat:' + c.k, n: c.n, col: c.c, gl: c.k }; }) },
   { k: 'oficiales', n: 'LUGARES OFICIALES', keys: [{ key: 'ofi', n: 'Regiones de Rockstar', col: '#FFD45C', gl: 'oficial' }] },
@@ -807,7 +804,7 @@ function render() {
       if (!g.keys.length) return;
       var todosOff = g.keys.every(function (c) { return F.off[c.key]; }), ga = !!gabiertos[g.k];
       var total = g.keys.reduce(function (s, c) { var a = POR_KEY[c.key] || []; return s + (a.length || c.cu || 0); }, 0);
-      h += '<div class="cat grupo2' + (todosOff ? ' off' : '') + (ga ? ' abierta' : '') + (F.solo && F.solo.k === g.k ? ' solo' : '') + '"><button type="button" class="nom" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" title="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '"><span class="gcol" style="background:' + (g.c || '#FFD45C') + '"></span>' +
+      h += '<div class="cat grupo2' + (todosOff ? ' off' : '') + (ga ? ' abierta' : '') + (F.solo && F.solo.k === g.k ? ' solo' : '') + '"><button type="button" class="nom" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" title="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '">' + icoLista(GLIFO_GRUPO[g.k] || (g.keys[0] && g.keys[0].gl) || 'lugares', g.c || '#FFD45C') + '' +
         '<span>' + esc(g.n) + '</span><b>' + total.toLocaleString('es-ES') + '</b></button><button type="button" class="flecha" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" aria-label="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '">▸</button><button type="button" class="ojo" data-grupo="' + g.k + '" aria-pressed="' + !todosOff + '" title="' +
         (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '" aria-label="' + (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '">' + (todosOff ? OJO_NO : OJO) + '</button></div>';
       if (!ga) return;
@@ -901,21 +898,18 @@ document.addEventListener('click', function (ev) {
   if (acc === 'mas') mapa.zoomIn(); else if (acc === 'menos') mapa.zoomOut();
   else if (acc === 'centro') mapa.flyToBounds(limites, { duration: .8 });
   else if (acc === 'pantalla') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
-  else if (acc === 'neon') { AJ.neon = !AJ.neon; guardarLocal('leonida-ajustes', AJ); estilo(); }
   else if (acc === 'nota') modoNota(!modoMarca);
   else if (acc === 'ayuda') abrirModal('velo-ayuda');
 });
 // ── ajustes, copia de seguridad y ayuda ──
-function estilo() { document.getElementById('mapa').classList.toggle('neon', !!AJ.neon);
-  var bn = document.querySelector('[data-c="neon"]'); bn.classList.toggle('activo', !!AJ.neon); bn.setAttribute('aria-pressed', !!AJ.neon); }
+function estilo() { }   // el estilo neón (modo noche) se quitó el 06-12-2026
 function abrirModal(id) { cerrarModal(); var v = document.getElementById(id); v.hidden = false;
-  if (id === 'velo-ajustes') { document.getElementById('op-neon').checked = !!AJ.neon; document.getElementById('op-nombres').checked = !!AJ.nombres; document.getElementById('op-agrupar').checked = !!AJ.agrupar; document.getElementById('imp-estado').textContent = ''; }
+  if (id === 'velo-ajustes') { document.getElementById('op-nombres').checked = !!AJ.nombres; document.getElementById('op-agrupar').checked = !!AJ.agrupar; document.getElementById('imp-estado').textContent = ''; }
   var c = v.querySelector('.cerrar'); if (c) c.focus(); }
 function cerrarModal() { document.querySelectorAll('.modal').forEach(function (v) { v.hidden = true; }); }
 document.querySelectorAll('.modal').forEach(function (v) { v.addEventListener('click', function (ev) { if (ev.target === v) cerrarModal(); }); });
 document.getElementById('b-ajustes').addEventListener('click', function () { abrirModal('velo-ajustes'); });
 document.getElementById('b-ayuda').addEventListener('click', function () { abrirModal('velo-ayuda'); });
-document.getElementById('op-neon').addEventListener('change', function () { AJ.neon = this.checked; guardarLocal('leonida-ajustes', AJ); estilo(); });
 document.getElementById('op-nombres').addEventListener('change', function () { AJ.nombres = this.checked; guardarLocal('leonida-ajustes', AJ); pintarRotulos(); });
 document.getElementById('op-agrupar').addEventListener('change', function () { AJ.agrupar = this.checked; guardarLocal('leonida-ajustes', AJ); crearCont(); });
 document.getElementById('exportar').addEventListener('click', function () {
