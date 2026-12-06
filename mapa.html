@@ -660,6 +660,13 @@ var GRUPOS = [
   { k: 'oficiales', n: 'LUGARES OFICIALES', keys: [{ key: 'ofi', n: 'Regiones de Rockstar', col: '#FFD45C', gl: 'oficial' }] },
   { k: 'tiendas', n: 'TIENDAS (GTADB)', keys: D.orden_tipos.map(function (k) { return { key: 'tipo:' + k, n: D.tipos[k][0], col: D.tipos[k][1], gl: k }; }) }
 ];
+// orden alfabético (06-12-2026): grupos y categorías por nombre; «Guías del canal» siempre arriba
+function porNombre(a, b) { return a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }); }
+function ordenarGrupos() {
+  GRUPOS.forEach(function (g) { g.keys.sort(porNombre); });
+  GRUPOS.sort(function (a, b) { return (a.k === 'guias' ? -1 : b.k === 'guias' ? 1 : porNombre(a, b)); });
+}
+ordenarGrupos();
 var tengo = leer('leonida-tengo'), favs = leer('leonida-favs'), mias = leer('leonida-mias');
 var F = leerObj('leonida-filtros'); F.off = F.off || {};   // { off: {clave: 1}, todo: bool, enc: bool, v, vv: versiones }
 if (!F.v) { D.orden_tipos.forEach(function (k) { F.off['tipo:' + k] = 1; }); F.v = 2; }   // las tiendas de GTADB se repiten con las de GTAVIMap: apagadas de entrada
@@ -1008,6 +1015,7 @@ function meterGM(grupos) {
       });
     });
   });
+  ordenarGrupos();
 }
 function cargarVehiculos() {
   if (VEH || vehCargando || !GM.veh) return;
