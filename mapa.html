@@ -709,7 +709,7 @@ var F = leerObj('leonida-filtros'); F.off = F.off || {};   // { off: {clave: 1},
 if (!F.v) { D.orden_tipos.forEach(function (k) { F.off['tipo:' + k] = 1; }); F.v = 2; }   // las tiendas de GTADB se repiten con las de GTAVIMap: apagadas de entrada
 // el mapa arranca SIEMPRE con todos los iconos ocultos (06-12-2026): solo se ve lo que se enciende en el panel
 F.off = {}; F.todo = false; F.solo = null; GRUPOS.forEach(function (g) { g.keys.forEach(function (c) { F.off[c.key] = 1; }); });
-var gabiertos = { guias: true }, sabiertos = {};
+var gabiertos = {}, sabiertos = {};   // todos los grupos salen plegados (07-12-2026)
 var qv = '', pestana = 'explorar', abiertos = {}, modoRuta = false;
 function tiene(id) { return tengo.indexOf(id) >= 0; }
 function esFav(id) { return favs.indexOf(id) >= 0; }
