@@ -244,6 +244,7 @@ body{overflow:hidden}
 .aviso-solo span{flex:1;line-height:1.15}
 .resultados .aviso-solo button{width:auto;flex:none;background:#1B1446;color:#fff;border:0;border-radius:7px;font-size:16px;padding:6px 10px 4px}
 .resultados .cat.grupo2 button.nom{font-size:19px;letter-spacing:.5px;color:#FFFFFF;padding-left:14px}
+.resultados .cat.seccion{background:rgba(255,255,255,.05)}.resultados .cat.seccion button.nom{font-size:17px;color:#E9F7D5;text-transform:uppercase;letter-spacing:.4px}.resultados .cat.seccion small{display:inline;opacity:.6;font-size:13px}
 .resultados .gcol{flex:none;width:12px;height:30px;border-radius:4px}
 .pop2 .codigo{font-size:18px!important;opacity:1!important}.pop2 .codigo b{font-size:26px;color:#45F28A;letter-spacing:2px}
 .pop2 .codigo button{margin:0 0 0 8px;padding:3px 8px 1px;font-size:14px}
@@ -506,7 +507,7 @@ function falloIco(el) { var attr = el.tagName.toLowerCase() === 'image' ? 'href'
 var CAT_ICO = {}, GRUPO_ICO = {};
 function slugIco(t) { return plano_(t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'x'; }
 function rutasIconos() { CAT_ICO = {}; GRUPO_ICO = {}; GRUPOS.forEach(function (g) { var gs = slugIco(g.n), u = {}; GRUPO_ICO[g.k] = gs + '/_grupo';
-  g.keys.forEach(function (c) { var b = slugIco(c.n), r = b, n = 2; while (u[r]) r = b + '-' + (n++); u[r] = 1; CAT_ICO[c.key] = gs + '/' + r; }); }); }
+  g.keys.forEach(function (c) { var cg = c.ig || gs, b = cg + '/' + slugIco(c.n), r = b, n = 2; while (u[r]) r = b + '-' + (n++); u[r] = 1; CAT_ICO[c.key] = r; }); }); }
 function ik(ruta, gl) { return ruta ? 'C|' + ruta + '|' + gl : gl; }
 function partes(k) { if (k && k.indexOf('C|') === 0) { var q = k.split('|'); return { r: q[1], g: q[2] }; } return { r: null, g: k }; }
 fetch('iconos-mapa/LEEME.txt', { method: 'HEAD', cache: 'no-store' }).then(function (r) { if (!r.ok) return; SERV_ICO = 'iconos-mapa/';
@@ -687,7 +688,7 @@ var GRUPOS = [
 // orden alfabético (06-12-2026): grupos y categorías por nombre; «Guías del canal» siempre arriba
 function porNombre(a, b) { return a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }); }
 function ordenarGrupos() {
-  GRUPOS.forEach(function (g) { g.keys.sort(porNombre); });
+  GRUPOS.forEach(function (g) { g.keys.sort(function (a, b) { var x = (a.sec || '').localeCompare(b.sec || '', 'es'); return x || porNombre(a, b); }); });
   GRUPOS.sort(function (a, b) { return (a.k === 'guias' ? -1 : b.k === 'guias' ? 1 : porNombre(a, b)); });
   rutasIconos();
 }
@@ -708,7 +709,7 @@ var F = leerObj('leonida-filtros'); F.off = F.off || {};   // { off: {clave: 1},
 if (!F.v) { D.orden_tipos.forEach(function (k) { F.off['tipo:' + k] = 1; }); F.v = 2; }   // las tiendas de GTADB se repiten con las de GTAVIMap: apagadas de entrada
 // el mapa arranca SIEMPRE con todos los iconos ocultos (06-12-2026): solo se ve lo que se enciende en el panel
 F.off = {}; F.todo = false; F.solo = null; GRUPOS.forEach(function (g) { g.keys.forEach(function (c) { F.off[c.key] = 1; }); });
-var gabiertos = { guias: true };
+var gabiertos = { guias: true }, sabiertos = {};
 var qv = '', pestana = 'explorar', abiertos = {}, modoRuta = false;
 function tiene(id) { return tengo.indexOf(id) >= 0; }
 function esFav(id) { return favs.indexOf(id) >= 0; }
@@ -887,7 +888,15 @@ function render() {
         '<span>' + esc(g.n) + '</span><b>' + total.toLocaleString('es-ES') + '</b></button><button type="button" class="flecha" data-gabrir="' + g.k + '" aria-expanded="' + ga + '" aria-label="' + (ga ? 'Plegar ' : 'Desplegar ') + esc(g.n) + '">▸</button><button type="button" class="ojo" data-grupo="' + g.k + '" aria-pressed="' + !todosOff + '" title="' +
         (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '" aria-label="' + (todosOff ? 'Mostrar ' : 'Ocultar ') + esc(g.n) + '">' + (todosOff ? OJO_NO : OJO) + '</button></div>';
       if (!ga) return;
+      var secAnt = null;
       g.keys.forEach(function (c) {
+        if (c.sec && c.sec !== secAnt) { secAnt = c.sec; var sk = g.k + '|' + c.sec, sks = g.keys.filter(function (x) { return x.sec === c.sec; }),
+            soff = sks.every(function (x) { return F.off[x.key]; }), sa = !!sabiertos[sk], stot = sks.reduce(function (s2, x) { return s2 + ((POR_KEY[x.key] || []).length || x.cu || 0); }, 0);
+          h += '<div class="cat seccion' + (soff ? ' off' : '') + (sa ? ' abierta' : '') + '"><button type="button" class="nom" data-sabrir="' + esc(sk) + '" aria-expanded="' + sa + '" title="' + (sa ? 'Plegar ' : 'Desplegar ') + esc(c.sec) + '">' +
+            icoLista(ik(c.ig + '/_grupo', c.gl), c.col) + '<span>' + esc(c.sec) + ' <small>(' + sks.length + ')</small></span><b>' + stot.toLocaleString('es-ES') + '</b></button>' +
+            '<button type="button" class="flecha" data-sabrir="' + esc(sk) + '" aria-expanded="' + sa + '" aria-label="' + (sa ? 'Plegar ' : 'Desplegar ') + esc(c.sec) + '">▸</button><button type="button" class="ojo" data-sec="' + esc(sk) + '" aria-pressed="' + !soff + '" title="' +
+            (soff ? 'Mostrar ' : 'Ocultar ') + esc(c.sec) + '" aria-label="' + (soff ? 'Mostrar ' : 'Ocultar ') + esc(c.sec) + '">' + (soff ? OJO_NO : OJO) + '</button></div>'; }
+        if (c.sec && !sabiertos[g.k + '|' + c.sec]) return;
         var its = POR_KEY[c.key] || [], off = !!F.off[c.key], ab = !!abiertos[c.key], cu = its.length || c.cu || 0;
         var hechos = its.length && esCol(its[0]) ? its.filter(function (o) { return tiene(o.id); }).length + '/' : '';
         h += '<div class="cat' + (off ? ' off' : '') + (ab ? ' abierta' : '') + (F.solo && F.solo.k === c.key ? ' solo' : '') + '"><button type="button" class="nom" data-solo="' + c.key + '" title="Ver solo ' + esc(c.n) + '">' + icoLista(ik(CAT_ICO[c.key], c.gl), c.col) +
@@ -910,6 +919,9 @@ res.addEventListener('click', function (ev) {
   var b = ev.target.closest('button'); if (!b) return;
   if (b.dataset.ojo) { if (F.off[b.dataset.ojo]) delete F.off[b.dataset.ojo]; else F.off[b.dataset.ojo] = 1; F.todo = false; F.solo = null; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
   if (b.dataset.gabrir) { gabiertos[b.dataset.gabrir] = !gabiertos[b.dataset.gabrir]; render(); return; }
+  if (b.dataset.sabrir) { sabiertos[b.dataset.sabrir] = !sabiertos[b.dataset.sabrir]; render(); return; }
+  if (b.dataset.sec) { var sp = b.dataset.sec.split('|'), sg = GRUPOS.filter(function (x) { return x.k === sp[0]; })[0], sks2 = sg.keys.filter(function (c) { return c.sec === sp[1]; }), sapagar = sks2.some(function (c) { return !F.off[c.key]; });
+    sks2.forEach(function (c) { if (sapagar) F.off[c.key] = 1; else delete F.off[c.key]; }); F.todo = false; F.solo = null; guardarFiltros(); cargarVehiculos(); aplicar(); render(); return; }
   if (b.dataset.abrir) { abiertos[b.dataset.abrir] = !abiertos[b.dataset.abrir]; render(); return; }
   if (b.dataset.solo || b.dataset.gsolo) {
     var k = b.dataset.solo || b.dataset.gsolo;
@@ -918,7 +930,7 @@ res.addEventListener('click', function (ev) {
     var antes = F.solo ? F.solo.antes : JSON.parse(JSON.stringify(F.off));
     F.off = {}; GRUPOS.forEach(function (x) { x.keys.forEach(function (c) { if (quedan.indexOf(c.key) < 0) F.off[c.key] = 1; }); });
     F.solo = { k: k, n: g2 ? g2.n.charAt(0) + g2.n.slice(1).toLowerCase() : NOMBRE_CAT[k], antes: antes }; F.todo = false;
-    if (g2) gabiertos[k] = true; else { abiertos[k] = true; GRUPOS.forEach(function (x) { if (x.keys.some(function (c) { return c.key === k; })) gabiertos[x.k] = true; }); }   // su lista de puntos, abierta
+    if (g2) gabiertos[k] = true; else { abiertos[k] = true; GRUPOS.forEach(function (x) { x.keys.forEach(function (c) { if (c.key === k) { gabiertos[x.k] = true; if (c.sec) sabiertos[x.k + '|' + c.sec] = true; } }); }); }   // su lista de puntos, abierta
     if (qv) { qv = ''; q.value = ''; }
     guardarFiltros(); cargarVehiculos(); aplicar(); render(); encuadrar();
     var sel = res.querySelector('.cat.solo'); if (sel) sel.scrollIntoView({ block: 'nearest' });
@@ -1040,13 +1052,14 @@ document.addEventListener('click', function (ev) { var b = ev.target.closest('[d
 var GM = { fuente: 'https://jeanropke.github.io/GTAVIMap/' }, VEH = null, vehCargando = false, FAU = null, fauCargando = false;
 function meterGM(grupos) {
   grupos.forEach(function (g) {
-    var gr = GRUPOS.filter(function (x) { return x.k === g.k; })[0];
-    if (!gr) { gr = { k: g.k, n: g.n.toUpperCase(), c: g.c, keys: [] }; GRUPOS.push(gr); }
+    var fau = g.k.indexOf('fauna_') === 0, dest = fau ? 'animales' : g.k;   // la fauna va dentro de «Animales y caza», en secciones (07-12-2026)
+    var gr = GRUPOS.filter(function (x) { return x.k === dest; })[0];
+    if (!gr) { gr = { k: dest, n: fau ? 'ANIMALES Y CAZA' : g.n.toUpperCase(), c: fau ? '#C2EB98' : g.c, keys: [] }; GRUPOS.push(gr); }
     g.cats.forEach(function (c) {
       var key = (g.k === 'vehiculos' ? 'gv:' : g.k.indexOf('fauna_') === 0 ? 'gf:' : 'gm:') + c.k;
       NOMBRE_CAT[key] = c.n;
       var fila = gr.keys.filter(function (x) { return x.key === key; })[0];
-      if (!fila) { gr.keys.push(fila = { key: key, n: c.n, col: g.c, gl: c.i }); F.off[key] = 1; }   // también estas, apagadas al cargar
+      if (!fila) { gr.keys.push(fila = { key: key, n: c.n, col: g.c, gl: c.i, sec: fau ? g.n.replace(/^Fauna · /, '') : null, ig: fau ? slugIco(g.n) : null }); F.off[key] = 1; }   // también estas, apagadas al cargar
       if (!c.p) { fila.cu = c.cu; return; }
       c.p.forEach(function (pt, ip) { if (pt[2] == null) pt[2] = c.k + ':' + ip;
         nuevo({ tipo: 'gm', key: key, id: 'gm:' + pt[2], n: pt[3] || c.mn || c.n, sub: c.n, grupo: g.n, x: pt[0], y: pt[1], col: g.c, gl: c.i, cat: c, pt: pt, coleccionable: !!c.col });
