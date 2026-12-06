@@ -514,7 +514,7 @@ mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 30
 var DESDE = { condado: [-3, 9], region: [-1.5, 9], ciudad: [0, 9], zona: [0, 9], lugar: [0, 9], isla: [0, 9], barrio: [0.75, 9] };   // por niveles que se suman (06-12-2026): condados; al acercar, + las 6 regiones de Rockstar; luego + el resto. Nada desaparece
 var rotulos = {};
 var MOVER_LOGO = { 'Ambrosia': [180, 130] };   // para que el logo no pise los nombres de Leonard ni de Kelly County
-D.zonas.filter(function (z) { return !D.ofi.some(function (o) { return o.n === z.n; }); }).concat(D.ofi.map(function (o) { var d = MOVER_LOGO[o.n] || [0, 0]; return { n: o.n, t: 'region', x: o.x + d[0], y: o.y + d[1] }; })).forEach(function (z) {
+D.zonas.filter(function (z) { return !D.ofi.some(function (o) { return o.n === z.n || z.n.indexOf(o.n + ' ') === 0; }); })   /* «Mount Kalaga National Park» ya va en el logo */.concat(D.ofi.map(function (o) { var d = MOVER_LOGO[o.n] || [0, 0]; return { n: o.n, t: 'region', x: o.x + d[0], y: o.y + d[1] }; })).forEach(function (z) {
   var g = rotulos[z.t] = rotulos[z.t] || L.layerGroup();
   L.marker(plano(z.x, z.y), { interactive: false, keyboard: false, icon: L.divIcon({ className: 'eti eti-' + z.t + (z.t === 'region' && (D.logos || {})[z.n] ? ' eti-logo' : ''), html: z.t === 'region' && (D.logos || {})[z.n] ? '<img src="' + D.logos[z.n].u + '" alt="' + z.n + '" draggable="false" style="width:calc(' + D.logos[z.n].w + 'px * var(--esc-logo,1))">' : '<span>' + z.n + '</span>', iconSize: [0, 0] }) }).addTo(g);
 });
