@@ -114,6 +114,12 @@ body{overflow:hidden}
 .pin2{position:relative;width:34px;height:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6));transition:transform .15s ease;transform-origin:50% 100%}
 .pin2 svg{display:block;width:100%;height:100%}
 .pin2.mia{width:28px;height:36px}
+/* punto elegido (06-12-2026): anillo blanco en 4 tramos con flechitas hacia dentro, dibujo propio */
+.leaflet-marker-icon.elegido{z-index:100000!important}
+.anillo{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;pointer-events:none;animation:anilloEntra .28s cubic-bezier(.2,1.6,.4,1) both}
+.pin2 + .anillo,.elegido .pin2 ~ .anillo{top:37.7%}
+.anillo svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes anilloEntra{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
 .leaflet-marker-icon:hover .pin2{transform:scale(1.18)}
 .pin2.hecho svg{filter:grayscale(.85) brightness(.7)}
 .pin2.hecho::after{content:'';position:absolute;right:-4px;top:-3px;width:17px;height:17px;border-radius:50%;border:2px solid #120A2E;
@@ -667,6 +673,17 @@ function ordenarGrupos() {
   GRUPOS.sort(function (a, b) { return (a.k === 'guias' ? -1 : b.k === 'guias' ? 1 : porNombre(a, b)); });
 }
 ordenarGrupos();
+// punto elegido: al abrir su ficha se rodea con el anillo de selección; al cerrarla, se quita
+var ANILLO = '<span class="anillo"><svg viewBox="0 0 48 48" aria-hidden="true">' +
+  '<circle cx="24" cy="24" r="19" fill="none" stroke="#120A2E" stroke-width="6" stroke-dasharray="23.85 6" stroke-dashoffset="26.85" stroke-linecap="round" opacity=".55"/>' +
+  '<circle cx="24" cy="24" r="19" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-dasharray="23.85 6" stroke-dashoffset="26.85" stroke-linecap="round"/>' +
+  [0, 90, 180, 270].map(function (g) { return '<path transform="rotate(' + g + ' 24 24)" d="M39.4 24 45.6 20.2 45.6 27.8Z" fill="#FFFFFF" stroke="#120A2E" stroke-width="1.4" stroke-linejoin="round"/>'; }).join('') +
+  '</svg></span>';
+var elegido = null;
+function quitarAnillo() { if (!elegido) return; elegido.classList.remove('elegido'); var a = elegido.querySelector('.anillo'); if (a) a.remove(); elegido = null; }
+mapa.on('popupopen', function (e) { quitarAnillo(); var m = e.popup._source, el = m && m.getElement && m.getElement();
+  if (!el || !(m instanceof L.Marker)) return; el.classList.add('elegido'); el.insertAdjacentHTML('beforeend', ANILLO); elegido = el; });
+mapa.on('popupclose', function (e) { if (e.popup._source && e.popup._source.getElement && e.popup._source.getElement() === elegido) quitarAnillo(); });
 var tengo = leer('leonida-tengo'), favs = leer('leonida-favs'), mias = leer('leonida-mias');
 var F = leerObj('leonida-filtros'); F.off = F.off || {};   // { off: {clave: 1}, todo: bool, enc: bool, v, vv: versiones }
 if (!F.v) { D.orden_tipos.forEach(function (k) { F.off['tipo:' + k] = 1; }); F.v = 2; }   // las tiendas de GTADB se repiten con las de GTAVIMap: apagadas de entrada
