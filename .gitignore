@@ -5,3 +5,6 @@ Thumbs.db
 # pruebas locales con mapas ajenos: NUNCA se publican
 prueba-tif/
 mapa-prueba.html
+
+# iconos del mapa: se suben y cambian a mano en Hostinger (public_html/iconos-mapa/); nunca van en git
+iconos-mapa/
