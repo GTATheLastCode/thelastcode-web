@@ -218,6 +218,7 @@ body{overflow:hidden}
 .vista{position:absolute;z-index:1000;right:14px;bottom:40px;display:flex;padding:3px;border-radius:10px;background:rgba(18,10,46,.92);border:1px solid rgba(255,212,92,.5)}
 .vista button{font:700 17px Burbank,'Arial Narrow',sans-serif;border:0;border-radius:7px;background:none;color:#fff;padding:7px 12px 5px;cursor:pointer}
 .vista button.activa{background:#FFD45C;color:#1B1446}
+.agua-cv{position:absolute;left:0;top:0;mix-blend-mode:screen;transition:opacity .25s}
 /* ventanas de los puntos */
 .pop a.foto-ref{display:block;margin:8px 0 0;padding:0;border-radius:10px;overflow:hidden;background:#120A2E;border:2px solid rgba(255,212,92,.55);aspect-ratio:16/9;cursor:zoom-in}
 .pop a.foto-ref img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
@@ -552,6 +553,60 @@ var limites = [[-D.h, 0], [0, D.w]];
 var extension = [[-3797, -230], [226, 2879]];
 L.tileLayer('mapa/p3/{z}/{x}/{y}.webp?v=3', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
 mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 300, 2879 + 300]]);
+// ── agua animada (07-12-2026): brillos y espuma que se mueven sobre el mar, más fuertes junto a la costa ──
+// mapa/agua.png sale de canal/mapa/agua_mascara.py (alfa = cuánto brilla el agua; 1 px por unidad del póster, justo la extensión del mapa)
+(function () {
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { if (localStorage.getItem('leonida-agua') === '0') return; } catch (e) {}
+  var pane = mapa.createPane('agua'); pane.style.zIndex = 250; pane.style.pointerEvents = 'none';
+  var cv = document.createElement('canvas'); cv.className = 'agua-cv'; pane.appendChild(cv);
+  var cx = cv.getContext('2d'), masc = new Image(), lista = false;
+  masc.onload = function () { lista = true; }; masc.src = 'mapa/agua.png?v=2';
+  function azar(n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
+  function motas(sem, tam, n) {     // un mosaico de destellos (sin costuras: cada mota se repite en los bordes)
+    var c = document.createElement('canvas'); c.width = c.height = tam; var g = c.getContext('2d'), k = 0;
+    for (var i = 0; i < n; i++) {
+      var x = azar(sem + k++) * tam, y = azar(sem + k++) * tam, grupo = 1 + Math.floor(azar(sem + k++) * 5);
+      for (var j = 0; j < grupo; j++) {
+        var px = x + (azar(sem + k++) - .5) * 14, py = y + (azar(sem + k++) - .5) * 9;
+        var rx = .6 + azar(sem + k++) * 1.9, ry = rx * (.45 + azar(sem + k++) * .5), al = .25 + azar(sem + k++) * .7;
+        g.fillStyle = 'rgba(230,250,255,' + al.toFixed(2) + ')';
+        for (var ox = -1; ox <= 1; ox++) for (var oy = -1; oy <= 1; oy++) { g.beginPath(); g.ellipse(px + ox * tam, py + oy * tam, rx, ry, 0, 0, 6.283); g.fill(); }
+      }
+    }
+    return cx.createPattern(c, 'repeat');
+  }
+  var A = motas(1, 320, 210), B = motas(7, 320, 210), C = motas(13, 480, 130);
+  var ancho = 0, alto = 0, oculto = false, ultimo = 0;
+  function medir() { var t = mapa.getSize(); if (t.x !== ancho || t.y !== alto) { ancho = cv.width = t.x; alto = cv.height = t.y; } }
+  function capa(pat, dx, dy, al) {
+    cx.globalAlpha = al; cx.setTransform(1, 0, 0, 1, dx, dy); cx.fillStyle = pat;
+    cx.fillRect(-dx, -dy, ancho, alto); cx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  function dibujar(t) {
+    if (!lista || oculto) return;
+    var z = mapa.getZoom(), fuerza = Math.max(0, Math.min(1, (4.6 - z) / 1.2));   // de muy cerca se apaga: la máscara es de 1 px por unidad
+    L.DomUtil.setPosition(cv, mapa.containerPointToLayerPoint([0, 0]));
+    cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.clearRect(0, 0, ancho, alto);
+    if (fuerza <= 0) return;
+    var o = mapa.latLngToContainerPoint([0, 0]), s = t / 1000, f = Math.sin(s * 1.7), h = Math.sin(s * 1.13 + 2);
+    capa(A, o.x + s * 9, o.y + s * 4, .55 + .45 * f);              // tres capas que se mueven y se alternan: centellean
+    capa(B, o.x - s * 7, o.y + s * 6, .55 - .45 * f);
+    capa(C, o.x + s * 3, o.y - s * 5, .35 + .25 * h);
+    var p0 = mapa.latLngToContainerPoint([226, -230]), p1 = mapa.latLngToContainerPoint([-3797, 2879]);
+    cx.globalAlpha = fuerza; cx.globalCompositeOperation = 'destination-in'; cx.imageSmoothingEnabled = true;
+    cx.drawImage(masc, p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+    cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
+  }
+  function bucle(t) { requestAnimationFrame(bucle); if (quieto || document.hidden || t - ultimo < 40) return; ultimo = t; dibujar(t); }
+  medir();
+  mapa.on('resize', function () { medir(); dibujar(performance.now()); });
+  mapa.on('move', function () { dibujar(performance.now()); });
+  mapa.on('zoomstart', function () { oculto = true; cv.style.opacity = 0; });
+  mapa.on('zoomend', function () { oculto = false; dibujar(performance.now()); cv.style.opacity = 1; });
+  masc.addEventListener('load', function () { dibujar(performance.now()); });
+  requestAnimationFrame(bucle);
+})();
 // nombres de zonas encima del mapa (el mapa propio no lleva rótulos), según el zoom; se pueden quitar en Ajustes
 var DESDE = { condado: [-3, 9], region: [-1.5, 9], ciudad: [0, 9], zona: [0, 9], lugar: [0, 9], isla: [0, 9], barrio: [0.75, 9] };   // por niveles que se suman (06-12-2026): condados; al acercar, + las 6 regiones de Rockstar; luego + el resto. Nada desaparece
 var rotulos = {};
