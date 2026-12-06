@@ -553,58 +553,73 @@ var limites = [[-D.h, 0], [0, D.w]];
 var extension = [[-3797, -230], [226, 2879]];
 L.tileLayer('mapa/p3/{z}/{x}/{y}.webp?v=3', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
 mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 300, 2879 + 300]]);
-// ── agua animada (07-12-2026): brillos y espuma que se mueven sobre el mar, más fuertes junto a la costa ──
-// mapa/agua.png sale de canal/mapa/agua_mascara.py (alfa = cuánto brilla el agua; 1 px por unidad del póster, justo la extensión del mapa)
+// ── agua animada (07-12-2026; rehecha el mismo día: los destellos parecían nieve) ──
+// WebGL: red de reflejos de luz que ondula (como el fondo de una piscina) y ondas suaves por todo el mar, más vivas junto a la costa.
+// Máscara: mapa/agua/{c}_{f}.png (2 × 3 trozos) de canal/mapa/agua_mascara.py; alfa = agua (0,2 mar abierto … 1 junto a la costa); 1 px por unidad del póster
 (function () {
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   try { if (localStorage.getItem('leonida-agua') === '0') return; } catch (e) {}
   var pane = mapa.createPane('agua'); pane.style.zIndex = 250; pane.style.pointerEvents = 'none';
-  var cv = document.createElement('canvas'); cv.className = 'agua-cv'; pane.appendChild(cv);
-  var cx = cv.getContext('2d'), masc = new Image(), lista = false;
-  masc.onload = function () { lista = true; }; masc.src = 'mapa/agua.png?v=2';
-  function azar(n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
-  function motas(sem, tam, n) {     // un mosaico de destellos (sin costuras: cada mota se repite en los bordes)
-    var c = document.createElement('canvas'); c.width = c.height = tam; var g = c.getContext('2d'), k = 0;
-    for (var i = 0; i < n; i++) {
-      var x = azar(sem + k++) * tam, y = azar(sem + k++) * tam, grupo = 1 + Math.floor(azar(sem + k++) * 5);
-      for (var j = 0; j < grupo; j++) {
-        var px = x + (azar(sem + k++) - .5) * 14, py = y + (azar(sem + k++) - .5) * 9;
-        var rx = .6 + azar(sem + k++) * 1.9, ry = rx * (.45 + azar(sem + k++) * .5), al = .25 + azar(sem + k++) * .7;
-        g.fillStyle = 'rgba(230,250,255,' + al.toFixed(2) + ')';
-        for (var ox = -1; ox <= 1; ox++) for (var oy = -1; oy <= 1; oy++) { g.beginPath(); g.ellipse(px + ox * tam, py + oy * tam, rx, ry, 0, 0, 6.283); g.fill(); }
-      }
-    }
-    return cx.createPattern(c, 'repeat');
+  var cv = document.createElement('canvas'); cv.className = 'agua-cv';
+  var gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false }) || cv.getContext('experimental-webgl');
+  if (!gl) return;
+  pane.appendChild(cv);
+  var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var FS = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+    'uniform vec2 res,org;uniform float esc,t,fuerza;uniform vec4 ext;uniform sampler2D masc;',
+    'vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}',
+    'float red(vec2 p,float t){vec2 i=floor(p),f=fract(p);float d1=8.,d2=8.;',
+    ' for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=h2(i+g);o=.5+.42*sin(t+6.2831*o);',
+    '  float d=length(g+o-f);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}',
+    ' return d2-d1;}',
+    'void main(){vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec2 w=(px-org)/esc;vec2 uv=(w-ext.xy)/ext.zw;',
+    ' if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.){gl_FragColor=vec4(0.);return;}',
+    ' float a=texture2D(masc,uv).a;if(a<.03){gl_FragColor=vec4(0.);return;}',
+    ' vec2 q=px-org;',                                                     // píxeles de pantalla pegados al mapa
+    ' vec2 wa=vec2(sin(q.y*.021+t*.9)+sin(q.x*.013-t*.5),cos(q.x*.019-t*.7)+cos(q.y*.011+t*.4))*9.+vec2(sin(q.y*.047-t*1.3),cos(q.x*.043+t*1.1))*3.;',
+    ' float c1=red((q+wa)/62.,t*.75),c2=red((q-wa*.8)/104.+7.3,t*.5);',
+    ' float l=smoothstep(.13,.0,c1)*.8+smoothstep(.10,.0,c2)*.45;',
+    ' float ola=.5+.5*sin(q.x*.010+q.y*.006+t*1.2+2.*sin(q.y*.008-q.x*.003-t*.6));',
+    ' float costa=clamp((a-.2)/.8,0.,1.),agua=smoothstep(.03,.18,a);',
+    ' float v=agua*fuerza*(l*(.22+.26*costa)+ola*(.07+.06*costa));',
+    ' gl_FragColor=vec4(vec3(.80,.96,1.)*v,v);}'
+  ].join(String.fromCharCode(10));
+  function sh(tipo, src) { var o = gl.createShader(tipo); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : (console.warn('agua:', gl.getShaderInfoLog(o)), null); }
+  var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) { cv.remove(); return; }
+  var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); gl.useProgram(pr);
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  var ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  var U = {}; ['res', 'org', 'esc', 't', 'fuerza', 'ext', 'masc'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+  var X0 = -230, Y0 = -226, MW = 3109, MH = 4023;   // extensión del mapa en unidades del póster (= extension)
+  gl.uniform4f(U.ext, X0, Y0, MW, MH); gl.uniform1i(U.masc, 0);
+  var lista = false, faltan = 6, lienzo = document.createElement('canvas'); lienzo.width = MW; lienzo.height = MH;
+  var lg = lienzo.getContext('2d'), CW = Math.ceil(MW / 2), CH = Math.ceil(MH / 3);
+  [0, 1].forEach(function (c) { [0, 1, 2].forEach(function (fi) {
+    var im = new Image(); im.onload = function () { lg.drawImage(im, c * CW, fi * CH); if (--faltan === 0) subir(); };
+    im.src = 'mapa/agua/' + c + '_' + fi + '.png?v=3'; }); });
+  function subir() {
+    var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, lienzo);
+    lienzo = lg = null; lista = true; dibujar(performance.now());
   }
-  var A = motas(1, 320, 210), B = motas(7, 320, 210), C = motas(13, 480, 130);
-  var ancho = 0, alto = 0, oculto = false, ultimo = 0;
-  function medir() { var t = mapa.getSize(); if (t.x !== ancho || t.y !== alto) { ancho = cv.width = t.x; alto = cv.height = t.y; } }
-  function capa(pat, dx, dy, al) {
-    cx.globalAlpha = al; cx.setTransform(1, 0, 0, 1, dx, dy); cx.fillStyle = pat;
-    cx.fillRect(-dx, -dy, ancho, alto); cx.setTransform(1, 0, 0, 1, 0, 0);
-  }
+  var ancho = 0, alto = 0, oculto = false, ultimo = 0, t0 = performance.now();
+  function medir() { var s = mapa.getSize(); if (s.x !== ancho || s.y !== alto) { ancho = cv.width = s.x; alto = cv.height = s.y; gl.viewport(0, 0, ancho, alto); } }
   function dibujar(t) {
     if (!lista || oculto) return;
-    var z = mapa.getZoom(), fuerza = Math.max(0, Math.min(1, (4.6 - z) / 1.2));   // de muy cerca se apaga: la máscara es de 1 px por unidad
-    L.DomUtil.setPosition(cv, mapa.containerPointToLayerPoint([0, 0]));
-    cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.clearRect(0, 0, ancho, alto);
-    if (fuerza <= 0) return;
-    var o = mapa.latLngToContainerPoint([0, 0]), s = t / 1000, f = Math.sin(s * 1.7), h = Math.sin(s * 1.13 + 2);
-    capa(A, o.x + s * 9, o.y + s * 4, .55 + .45 * f);              // tres capas que se mueven y se alternan: centellean
-    capa(B, o.x - s * 7, o.y + s * 6, .55 - .45 * f);
-    capa(C, o.x + s * 3, o.y - s * 5, .35 + .25 * h);
-    var p0 = mapa.latLngToContainerPoint([226, -230]), p1 = mapa.latLngToContainerPoint([-3797, 2879]);
-    cx.globalAlpha = fuerza; cx.globalCompositeOperation = 'destination-in'; cx.imageSmoothingEnabled = true;
-    cx.drawImage(masc, p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
-    cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
+    medir(); L.DomUtil.setPosition(cv, mapa.containerPointToLayerPoint([0, 0]));
+    var z = mapa.getZoom(), fz = Math.max(0, Math.min(1, (4.8 - z) / 1)), o = mapa.latLngToContainerPoint([0, 0]);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (fz <= 0) return;
+    gl.uniform2f(U.res, ancho, alto); gl.uniform2f(U.org, o.x, o.y); gl.uniform1f(U.esc, Math.pow(2, z));
+    gl.uniform1f(U.t, ((t - t0) / 1000) % 3600); gl.uniform1f(U.fuerza, fz);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  function bucle(t) { requestAnimationFrame(bucle); if (quieto || document.hidden || t - ultimo < 40) return; ultimo = t; dibujar(t); }
-  medir();
-  mapa.on('resize', function () { medir(); dibujar(performance.now()); });
-  mapa.on('move', function () { dibujar(performance.now()); });
+  function bucle(t) { requestAnimationFrame(bucle); if (quieto || document.hidden || t - ultimo < 33) return; ultimo = t; dibujar(t); }
+  mapa.on('resize move', function () { dibujar(performance.now()); });
   mapa.on('zoomstart', function () { oculto = true; cv.style.opacity = 0; });
   mapa.on('zoomend', function () { oculto = false; dibujar(performance.now()); cv.style.opacity = 1; });
-  masc.addEventListener('load', function () { dibujar(performance.now()); });
   requestAnimationFrame(bucle);
 })();
 // nombres de zonas encima del mapa (el mapa propio no lleva rótulos), según el zoom; se pueden quitar en Ajustes
