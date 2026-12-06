@@ -679,16 +679,46 @@ D.srv.forEach(function (t) { var tp = D.tipos[t.t]; nuevo({ tipo: 'srv', key: 't
 var GLIFO_GRUPO = { guias: 'libro', oficiales: 'oficial', tiendas: 'tienda', easter_eggs: 'easter_eggs', robberies: 'banco', illegal_operations: 'matraz',
   missions: 'misiones', exploration: 'coleccionables', waink_locations: 'movil', collectible_cards: 'carta', stunts: 'rampa', racing: 'meta', activities: 'mando',
   sports: 'balon', random_encounters: 'exclamacion', points_of_interest: 'camara', lugares_leonida: 'lugares', locations: 'tienda', style: 'percha',
-  food_drink: 'hamburguesa', vehicles: 'vehiculos', animales: 'huella', fauna_birds: 'flamenco', fauna_fishing: 'pez', fauna_aquatic: 'pez' };   // icono de cada grupo en el panel (06-12-2026)
+  food_drink: 'hamburguesa', vehicles: 'vehiculos', animales: 'huella', personal: 'propiedades', armas: 'armas', lugares: 'lugares', vehiculos: 'vehiculos', fauna_birds: 'flamenco', fauna_fishing: 'pez', fauna_aquatic: 'pez' };   // icono de cada grupo en el panel (06-12-2026)
 var GRUPOS = [
   { k: 'guias', n: 'GUÍAS DEL CANAL', keys: D.cats.map(function (c) { return { key: 'cat:' + c.k, n: c.n, col: c.c, gl: c.k }; }) },
   { k: 'oficiales', n: 'LUGARES OFICIALES', keys: [{ key: 'ofi', n: 'Regiones de Rockstar', col: '#FFD45C', gl: 'oficial' }] },
-  { k: 'locations', n: 'TIENDAS', c: '#FFADC9', keys: D.orden_tipos.filter(function (k) { return k !== 'armeria' && k !== 'peluqueria'; })
-      .map(function (k) { return { key: 'tipo:' + k, n: D.tipos[k][0], col: D.tipos[k][1], gl: k }; }) }   // un solo grupo de tiendas (07-12-2026)
+  { k: 'locations', n: 'TIENDAS', c: '#FFADC9', keys: D.orden_tipos.filter(function (k) { return false; })   // (07-12-2026) repetían las de GTAVIMap
+      .map(function (k) { return { key: 'tipo:' + k, n: D.tipos[k][0], col: D.tipos[k][1], gl: k, ig: 'tiendas' }; }) }   // un solo grupo de tiendas (07-12-2026)
 ];
+// grupos grandes al estilo de GTABase (07-12-2026): cada categoría va al grupo de GDEST (por grupo de origen) o de DEST (por categoría)
+var GMETA = { personal: ['PERSONAL', '#FFD45C'], robberies: ['ATRACOS', '#FF8A8A'], activities: ['ACTIVIDADES', '#9EE6FF'], exploration: ['COLECCIONABLES', '#FFE08A'],
+  vehiculos: ['VEHÍCULOS', '#CAD3E2'], armas: ['ARMAS Y OBJETOS', '#FF9E94'], style: ['ESTILO', '#E3B8FF'], food_drink: ['COMIDA Y BEBIDA', '#FFC48A'], lugares: ['LUGARES', '#C3D0FF'] };
+var GDEST = { stunts: 'activities', racing: 'activities', sports: 'activities', random_encounters: 'activities', illegal_operations: 'robberies', waink_locations: 'exploration',
+  easter_eggs: 'lugares', oficiales: 'lugares', lugares_leonida: 'lugares', points_of_interest: 'lugares', vehicles: 'vehiculos', locations: 'lugares', missions: 'exploration' };
+var SECCION = { stunts: 'Acrobacias', racing: 'Carreras', sports: 'Deportes', random_encounters: 'Encuentros aleatorios', illegal_operations: 'Operaciones ilegales',
+  waink_locations: 'Escáner de Waink', easter_eggs: 'Misterios y secretos', vehicles: 'Transporte y servicios' };   // los grupos que entran enteros forman una sección plegable
+var RENOMBRAR = { 'gm:gas_stations': 'Gasolineras', 'gm:garages': 'Garajes', 'gm:native_region_souvenir_swimwear': 'Tiendas de recuerdos', 'gm:native_mod_shops': 'Talleres de tuneo' };
+var QUITAR = { 'gm:gtadb_noche': 1 };   // repetidos con otra categoría
+var DEST = { 'gm:garages': 'personal', 'gm:purchasable_garages': 'personal', 'gm:gtadb_pisos': 'personal', 'gm:kitty_litter_labs': 'robberies',
+  'gm:native_meditations': 'activities', 'gm:native_region_gyms': 'activities', 'gm:gtadb_tenis': 'activities', 'gm:gtadb_circuitos': 'activities',
+  'gm:native_region_clubs': 'food_drink', 'gm:gtadb_noche': 'food_drink', 'tipo:comida': 'food_drink', 'tipo:tienda': 'food_drink', 'gm:native_shops': 'food_drink',
+  'gm:gtadb_aeropuertos': 'vehiculos', 'gm:gtadb_metro': 'vehiculos', 'gm:gtadb_puertos': 'vehiculos', 'tipo:gasolinera': 'vehiculos', 'tipo:taller': 'vehiculos', 'gm:standout_vehicles': 'vehiculos',
+  'gm:native_gun_stores': 'armas', 'gm:native_hair_beauty': 'style', 'tipo:ropa': 'style', 'tipo:tatuajes': 'style' };
+function reagrupar() {
+  var filas = []; GRUPOS.forEach(function (g) { g.keys.forEach(function (c) { if (!c.ig) c.ig = slugIco(g.n); filas.push([g, c]); }); });   // el icono se queda en su carpeta de siempre
+  filas.forEach(function (p) { var g = p[0], c = p[1], d = DEST[c.key] || GDEST[g.k];
+    if (RENOMBRAR[c.key]) { c.n = RENOMBRAR[c.key]; NOMBRE_CAT[c.key] = c.n; }
+    if (QUITAR[c.key]) { g.keys.splice(g.keys.indexOf(c), 1); return; }
+    if (g.k === 'vehiculos' && c.key.indexOf('gv:') === 0 && !c.sec) c.sec = 'Dónde aparecen';
+    if (!d || d === g.k) return;
+    if (!DEST[c.key] && SECCION[g.k] && !c.sec) c.sec = SECCION[g.k];
+    var gd = GRUPOS.filter(function (x) { return x.k === d; })[0];
+    if (!gd) { var mt = GMETA[d] || [d.toUpperCase(), '#FFD45C']; gd = { k: d, n: mt[0], c: mt[1], keys: [] }; GRUPOS.push(gd); }
+    g.keys.splice(g.keys.indexOf(c), 1); gd.keys.push(c); });
+  GRUPOS.forEach(function (g) { if (GMETA[g.k]) { g.n = GMETA[g.k][0]; if (!g.c) g.c = GMETA[g.k][1]; } });
+  GRUPOS = GRUPOS.filter(function (g) { return g.keys.length; });
+}
+function buscarFila(key) { for (var i = 0; i < GRUPOS.length; i++) for (var j = 0; j < GRUPOS[i].keys.length; j++) if (GRUPOS[i].keys[j].key === key) return GRUPOS[i].keys[j]; return null; }
 // orden alfabético (06-12-2026): grupos y categorías por nombre; «Guías del canal» siempre arriba
 function porNombre(a, b) { return a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }); }
 function ordenarGrupos() {
+  reagrupar();
   GRUPOS.forEach(function (g) { g.keys.sort(function (a, b) { var x = (a.sec || '').localeCompare(b.sec || '', 'es'); return x || porNombre(a, b); }); });
   GRUPOS.sort(function (a, b) { return (a.k === 'guias' ? -1 : b.k === 'guias' ? 1 : porNombre(a, b)); });
   rutasIconos();
@@ -725,7 +755,7 @@ function iconoDe(it) {
 }
 function coincide(it, v) { return plano_(it.n + ' ' + it.sub + ' ' + (NOMBRE_CAT[it.key] || '')).indexOf(v) >= 0; }
 function visible(it) {
-  if (modoRuta || F.todo || F.off[it.key]) return false;
+  if (modoRuta || F.todo || F.off[it.key] || it.tipo === 'srv') return false;   // las tiendas de GTADB ya no salen (repetían las de GTAVIMap, 07-12-2026)
   if (F.enc && esCol(it) && tiene(it.id)) return false;
   return !qv || coincide(it, qv);
 }
@@ -1061,7 +1091,7 @@ function meterGM(grupos) {
     g.cats.forEach(function (c) {
       var key = (g.k === 'vehiculos' ? 'gv:' : g.k.indexOf('fauna_') === 0 ? 'gf:' : 'gm:') + c.k;
       NOMBRE_CAT[key] = c.n;
-      var fila = gr.keys.filter(function (x) { return x.key === key; })[0];
+      var fila = buscarFila(key);
       if (!fila) { gr.keys.push(fila = { key: key, n: c.n, col: g.c, gl: c.i, sec: fau ? g.n.replace(/^Fauna · /, '') : null, ig: fau ? slugIco(g.n) : null }); F.off[key] = 1; }   // también estas, apagadas al cargar
       if (!c.p) { fila.cu = c.cu; return; }
       c.p.forEach(function (pt, ip) { if (pt[2] == null) pt[2] = c.k + ':' + ip;
@@ -1077,6 +1107,7 @@ function cochesEspeciales() {   // (07-12-2026) en «Dónde aparecen los vehícu
     veh.keys.push({ key: 'cat:vehiculos', n: 'Coches especiales', col: '#3DE4FF', gl: 'vehiculos' });   // la misma categoría que en «Guías del canal»
   GRUPOS.forEach(function (g) { if (g === veh) return; var i = g.keys.map(function (c) { return c.key; }).indexOf('gm:standout_vehicles');
     if (i >= 0) { var f = g.keys.splice(i, 1)[0]; f.n = 'Vehículos de la historia'; NOMBRE_CAT[f.key] = f.n; veh.keys.push(f); } });
+  var hist = buscarFila('gm:standout_vehicles'); if (hist) { hist.n = 'Vehículos de la historia'; NOMBRE_CAT[hist.key] = hist.n; }
   GRUPOS = GRUPOS.filter(function (g) { return g.keys.length; });
   ordenarGrupos();
 }
