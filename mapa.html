@@ -83,8 +83,17 @@ body{overflow:hidden}
 .herr button.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .herr button.activo{background:#FF3E8E;color:#fff}
 .herr span{font-size:18px;opacity:.85}
+.sub-panel{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 14px 0;padding:8px 6px 6px;border-radius:8px;background:#FF0033;color:#fff;font:700 18px Burbank,'Arial Narrow',sans-serif;letter-spacing:.4px;text-decoration:none}
+.sub-panel:hover,.invita-bot a:hover{background:#D9002B}.yt{display:inline-flex;align-items:center;justify-content:center;width:22px;height:16px;border-radius:4px;background:#fff;color:#FF0033;font-size:10px;line-height:1}
+.invita{position:absolute;z-index:1002;right:14px;bottom:72px;width:310px;max-width:calc(100vw - 28px);padding:14px 16px 14px;border-radius:14px;background:linear-gradient(180deg,#2A1A5E,#1B1446);border:2px solid #FFD45C;box-shadow:0 12px 30px rgba(0,0,0,.5);color:#fff;animation:invitaEntra .35s ease-out}
+.invita h4{margin:0 26px 6px 0;font:700 23px Burbank,'Arial Narrow',sans-serif;color:#FFD45C;letter-spacing:.4px}.invita p{margin:0 0 12px;font-size:16px;line-height:1.3;opacity:.92}
+.invita-x{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer;opacity:.7}
+.invita-bot{display:flex;gap:8px}.invita-bot a,.invita-bot button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;padding:8px 6px 6px;font:700 18px Burbank,'Arial Narrow',sans-serif;text-decoration:none;cursor:pointer}
+.invita-bot a{background:#FF0033;color:#fff;border:0}.invita-bot button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
+@keyframes invitaEntra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:759px){.invita{bottom:110px;right:14px}}
 .online{position:absolute;z-index:1000;top:78px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:6px 15px 4px;border-radius:999px;background:rgba(18,10,46,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.35);color:#fff;font-size:17px;letter-spacing:.3px;white-space:nowrap;pointer-events:none}
-.online i{flex:none;width:9px;height:9px;border-radius:50%;background:#45F28A;box-shadow:0 0 0 0 rgba(69,242,138,.7);animation:latido 2s infinite}
+.online[hidden],.invita[hidden]{display:none}.online i{flex:none;width:9px;height:9px;border-radius:50%;background:#45F28A;box-shadow:0 0 0 0 rgba(69,242,138,.7);animation:latido 2s infinite}
 @keyframes latido{0%{box-shadow:0 0 0 0 rgba(69,242,138,.7)}70%{box-shadow:0 0 0 8px rgba(69,242,138,0)}100%{box-shadow:0 0 0 0 rgba(69,242,138,0)}}
 @media(max-width:759px){.online{top:auto;bottom:64px;font-size:15px}}
 .sesion{position:absolute;z-index:1001;top:72px;right:14px;display:flex;gap:8px;align-items:center;max-width:calc(100vw - 90px);padding:6px 8px;border-radius:10px;background:rgba(18,10,46,.92);border:1px solid rgba(255,212,92,.5);box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:18px}
@@ -435,11 +444,13 @@ footer a{margin-right:18px}
 <div class="interruptores"><button type="button" class="interr" id="todo" role="switch" aria-checked="false"><i></i>Ocultar todo</button><button type="button" class="interr" id="ocultar" role="switch" aria-checked="false"><i></i>Ocultar encontrados</button></div>
 <div class="herr"><button type="button" class="sec" id="reset">Restablecer</button><button type="button" class="sec" id="obj" title="Deja solo lo que cuenta para completar el juego">Objetivos 100 %</button></div>
 <div class="resultados" id="lista"></div>
+<a class="sub-panel" href="https://www.youtube.com/@gtalastcode?sub_confirmation=1" target="_blank" rel="noopener" title="Abre YouTube para suscribirte al canal"><span class="yt">▶</span> Suscríbete al canal</a>
 <div class="pie-panel"><button type="button" id="b-ajustes">⚙ Ajustes y copia</button><button type="button" id="b-ayuda">? Ayuda y créditos</button></div>
 </div>
 <div class="ruta" id="ruta" hidden></div></div>
 <button class="mostrar" id="mostrar" type="button">☰ Leyenda</button>
 <div class="sesion" id="sesion" hidden></div>
+<div class="invita" id="invita" hidden role="dialog" aria-labelledby="invita-tit"><button type="button" class="invita-x" id="invita-x" aria-label="Cerrar">×</button><h4 id="invita-tit">¿Te está sirviendo el mapa?</h4><p>Suscríbete a <b>GTA The Last Code</b>: cada guía nueva del canal aparece aquí, en el mapa, con su ubicación exacta.</p><div class="invita-bot"><a href="https://www.youtube.com/@gtalastcode?sub_confirmation=1" target="_blank" rel="noopener" id="invita-si"><span class="yt">▶</span> Suscribirme</a><button type="button" id="invita-no">Ahora no</button></div></div>
 <div class="online" id="online" hidden aria-live="polite"><i></i><span><b>1</b> viendo el mapa</span></div>
 <div class="ctrl" id="ctrl" aria-label="Controles del mapa">
 <button type="button" data-c="mas" title="Acercar" aria-label="Acercar mapa">+</button>
@@ -1140,6 +1151,14 @@ fetch('mapa/gtavimap.json').then(function (r) { return r.json(); }).then(functio
   cochesEspeciales();
   aplicar(); pintarTengo(); cargarVehiculos(); abrirEnlace();
 }).catch(function () { avisar('✗ No se ha podido cargar el catálogo de puntos'); abrirEnlace(); });
+// ── invitación a suscribirse (07-12-2026): nunca bloquea nada; sale una sola vez (a los 3 min de uso o al entrar con Google) ──
+function invitarSub(titulo) {
+  try { if (localStorage.getItem('leonida-sub')) return; localStorage.setItem('leonida-sub', '1'); } catch (e) { return; }
+  var c = document.getElementById('invita'); if (!c) return; if (titulo) document.getElementById('invita-tit').innerHTML = titulo; c.hidden = false;
+}
+(function () { var c = document.getElementById('invita'); if (!c) return; function fuera() { c.hidden = true; }
+  document.getElementById('invita-x').onclick = fuera; document.getElementById('invita-no').onclick = fuera; document.getElementById('invita-si').addEventListener('click', fuera);
+  setTimeout(function () { invitarSub(); }, 180000); })();
 // ── personas viendo el mapa ahora (api/online.php, 07-12-2026): un código aleatorio por pestaña, sin datos personales ──
 (function () {
   var el = document.getElementById('online'); if (!el || location.protocol === 'file:') return;
@@ -1198,6 +1217,7 @@ window.nube = (function () {
       quien = { nombre: esc(String(p.given_name || p.name || 'jugador')), foto: /^https:/.test(p.picture || '') ? esc(p.picture) : '' }; } catch (e) { quien = { nombre: 'jugador', foto: '' }; }
     guardarLocal('leonida-sesion', '1');
     estado = 'Cargando tus marcas…'; pintar();
+    setTimeout(function () { invitarSub('¡Hola, ' + quien.nombre + '! ¿Te está sirviendo el mapa?'); }, 1500);
     api('leer').then(function (j) {
       poner(mias, unir(j.mias || [], mias, function (o) { return o.n + '|' + o.x + '|' + o.y; }));
       poner(tengo, unir(j.tengo || [], tengo, String)); poner(favs, unir(j.favs || [], favs, String));
