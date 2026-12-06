@@ -11,7 +11,7 @@
 <link rel="preload" href="burbank.woff" as="font" type="font/woff" crossorigin><link rel="preconnect" href="https://i.ytimg.com">
 <style>
 body{overflow:hidden}
-#mapa{position:absolute;top:58px;left:0;right:0;bottom:0;background:#11A6D6}
+#mapa{position:absolute;top:58px;left:0;right:0;bottom:0;background:#0C3482}
 #mapa.leaflet-container{font:700 17px Burbank,'Arial Narrow',sans-serif}
 .panel{position:absolute;z-index:1000;top:72px;left:14px;width:400px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;
   background:rgba(18,10,46,.94);border:1px solid rgba(255,212,92,.5);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);overflow:hidden}
@@ -171,7 +171,7 @@ body{overflow:hidden}
 }
 
 /* ── panel nuevo (05-12): progreso, pestañas, grupos, ventanas, botones del mapa ── */
-#mapa.leaflet-container{background:#11A6D6}
+#mapa.leaflet-container{background:#0C3482}
 .panel .plegable{display:flex;flex-direction:column;min-height:0;flex:1}
 .progreso{margin:0 14px 10px;padding:10px 12px 8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .progreso .fila{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;letter-spacing:1px}
@@ -223,8 +223,8 @@ body{overflow:hidden}
 .pop a.foto-ref{display:block;margin:8px 0 0;padding:0;border-radius:10px;overflow:hidden;background:#120A2E;border:2px solid rgba(255,212,92,.55);aspect-ratio:16/9;cursor:zoom-in}
 .pop a.foto-ref img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
 .pop .foto-cred{margin:3px 0 0;font-size:12px;opacity:.7;line-height:1.2}.pop .foto-cred a{display:inline;padding:0;margin:0;background:none;border:0;color:inherit;text-decoration:underline;font:inherit}
-.vista-mm{position:relative;height:140px;margin:8px 0 10px;border-radius:10px;overflow:hidden;border:2px solid rgba(255,212,92,.55);background:#2E6FA8;cursor:zoom-in}
-.vista-mm.leaflet-container{background:#2E6FA8;font:inherit}
+.vista-mm{position:relative;height:140px;margin:8px 0 10px;border-radius:10px;overflow:hidden;border:2px solid rgba(255,212,92,.55);background:#0C3482;cursor:zoom-in}
+.vista-mm.leaflet-container{background:#0C3482;font:inherit}
 .vista-mm .mira{position:absolute;z-index:500;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #FF3E8E;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 12px rgba(0,0,0,.6);pointer-events:none}
 .vista-mm .mira::before,.vista-mm .mira::after{content:'';position:absolute;background:#FF3E8E;box-shadow:0 0 0 1px #fff}.vista-mm .mira::before{left:50%;top:-12px;bottom:-12px;width:2px;margin-left:-1px}.vista-mm .mira::after{top:50%;left:-12px;right:-12px;height:2px;margin-top:-1px}
 .vista-eti{position:absolute;z-index:500;left:6px;bottom:6px;padding:2px 7px 0;border-radius:6px;background:rgba(18,10,46,.85);color:#fff;font-size:13px;letter-spacing:.3px;pointer-events:none}
@@ -549,9 +549,9 @@ if (AJ.agrupar === undefined) AJ.agrupar = true;   // con miles de puntos, agrup
 // minZoom entero: con uno fraccionario (−2,5) Leaflet.markercluster no dibuja los puntos sueltos
 var mapa = L.map('mapa', { crs: L.CRS.Simple, minZoom: -3, maxZoom: 5, zoomSnap: 0.25, attributionControl: false, zoomControl: false });
 var limites = [[-D.h, 0], [0, D.w]];
-// mapa propio en teselas (mapa/p3/{z}/{x}/{y}.webp, zoom −3 a 4, ampliado ×2 con IA en teselas_ia.py; si se rehacen, cambia la carpeta a p2, p3… para saltarse la caché de 7 días; si solo se retocan, sube el ?v=); su extensión en unidades del póster:
+// mapa propio en teselas (mapa/p4/{z}/{x}/{y}.webp: las de p3 —zoom −3 a 4, ampliado ×2 con IA en teselas_ia.py— repintadas con aspecto satélite por canal/mapa/teselas_satelite.py, 07-12-2026; si se rehacen, cambia la carpeta a p2, p3… para saltarse la caché de 7 días; si solo se retocan, sube el ?v=); su extensión en unidades del póster:
 var extension = [[-3797, -230], [226, 2879]];
-L.tileLayer('mapa/p3/{z}/{x}/{y}.webp?v=3', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
+L.tileLayer('mapa/p4/{z}/{x}/{y}.webp?v=1', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
 mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 300, 2879 + 300]]);
 // ── agua animada (07-12-2026; rehecha dos veces: los destellos parecían nieve y los reflejos de piscina no gustaron → oleaje) ──
 // WebGL: SOLO en la orilla, como el vídeo del usuario: halo blanco turquesa pegado a la costa y jirones de espuma rota que cambian de forma. El mar abierto, liso (el oleaje no gustó).
@@ -571,30 +571,34 @@ mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 30
     '#else',
     'precision mediump float;',
     '#endif',
-    'uniform vec2 res,org;uniform float esc,t,fuerza;uniform vec4 ext;uniform sampler2D masc;',
+    'uniform vec2 res,org;uniform float esc,t,fuerza,nubes;uniform vec4 ext;uniform sampler2D masc;',
     'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}',
     'float fbm(vec2 p){float s=0.,m=.5;for(int i=0;i<4;i++){s+=m*vn(p);p=p*2.03+vec2(1.7,9.2);m*=.5;}return s;}',
-    'void main(){vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec2 w=(px-org)/esc;vec2 uv=(w-ext.xy)/ext.zw;',
-    ' if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.){gl_FragColor=vec4(0.);return;}',
-    ' float a=texture2D(masc,uv).a;if(a<.02){gl_FragColor=vec4(0.);return;}',
-    ' float d=-45.*log(max(a-.04,.002)/.96);if(d>48.){gl_FragColor=vec4(0.);return;}',
-    ' vec2 q=px-org;',
-    ' float vz=smoothstep(.2,.8,esc);',
+    'float espuma(vec2 px,vec2 w,vec2 uv){',
+    ' if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return 0.;',
+    ' float a=texture2D(masc,uv).a;if(a<.02)return 0.;',
+    ' float d=-45.*log(max(a-.04,.002)/.96);if(d>48.)return 0.;',
+    ' vec2 q=px-org;float vz=smoothstep(.2,.8,esc);',
     ' vec2 fp=q/14.;float n1=fbm(fp+vec2(t*.38,-t*.27)),n2=fbm(fp*1.35+vec2(-t*.33,t*.25)+5.2);',
     ' float nm=(n1+n2)*.5,rid=1.-abs(2.*nm-1.),cerca=exp(-d/24.);',
-    ' float ent=.5+.5*sin(d*.30+t*2.1+2.5*n1); float jir=smoothstep(.90-.08*cerca,.975-.03*cerca,rid)*smoothstep(42.,1.,d)*(.35+.65*smoothstep(.42,.62,n1))*(.25+.95*smoothstep(.35,.95,ent))*vz;',
+    ' float ent=.5+.5*sin(d*.30+t*2.1+2.5*n1);float jir=smoothstep(.90-.08*cerca,.975-.03*cerca,rid)*smoothstep(42.,1.,d)*(.35+.65*smoothstep(.42,.62,n1))*(.25+.95*smoothstep(.35,.95,ent))*vz;',
     ' float res=.5+.5*sin(t*1.5+n2*3.);float halo=exp(-d/(2.4+2.6*res))*(.55+.3*res)+exp(-d/10.)*.16;',
-    ' float claro=jir*.6+halo*.6;',
-    ' claro*=smoothstep(.02,.06,a)*fuerza;',
-    ' gl_FragColor=vec4(vec3(.92,.99,1.)*claro,clamp(claro,0.,1.));}'
+    ' return (jir*.6+halo*.6*smoothstep(.15,.6,esc))*smoothstep(.02,.06,a);}',
+    'float lejos(vec2 w){vec2 uv=(w-ext.xy)/ext.zw;if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return 1.;float a=texture2D(masc,uv).a;return a<.02?0.:smoothstep(.25,.06,a);}',
+    'float nube(vec2 w){vec2 p=w/520.+vec2(t*.0025,t*.001);float c=fbm(p)*.7+fbm(p*3.3+3.1)*.3+fbm(p*9.+8.)*.12;return smoothstep(.66,.82,c)*lejos(w);}',
+    'void main(){vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec2 w=(px-org)/esc;vec2 uv=(w-ext.xy)/ext.zw;',
+    ' float e=espuma(px,w,uv)*fuerza;vec4 col=vec4(vec3(.92,.99,1.)*e,clamp(e,0.,1.));',
+    ' if(nubes>0.){float so=nube(w-vec2(-10.,-14.))*.30*nubes;col=vec4(vec3(.01,.03,.07)*so,so)+col*(1.-so);',
+    '  float nb=nube(w)*.93*nubes;col=vec4(vec3(1.,1.,1.)*nb,nb)+col*(1.-nb);}',
+    ' gl_FragColor=col;}'
   ].join(String.fromCharCode(10));
   function sh(tipo, src) { var o = gl.createShader(tipo); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : (console.warn('agua:', gl.getShaderInfoLog(o)), null); }
   var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) { cv.remove(); return; }
   var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); gl.useProgram(pr);
   var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   var ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-  var U = {}; ['res', 'org', 'esc', 't', 'fuerza', 'ext', 'masc'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+  var U = {}; ['res', 'org', 'esc', 't', 'fuerza', 'nubes', 'ext', 'masc'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
   var X0 = -230, Y0 = -226, MW = 3109, MH = 4023;   // extensión del mapa en unidades del póster (= extension)
   gl.uniform4f(U.ext, X0, Y0, MW, MH); gl.uniform1i(U.masc, 0);
   var lista = false, faltan = 6, lienzo = document.createElement('canvas'); lienzo.width = MW; lienzo.height = MH;
@@ -615,7 +619,8 @@ mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 30
     if (!lista || oculto) return;
     medir(); L.DomUtil.setPosition(cv, mapa.containerPointToLayerPoint([0, 0]));
     var z = mapa.getZoom(), fz = Math.max(0, Math.min(1, (4.8 - z) / 1)), o = mapa.latLngToContainerPoint([0, 0]);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (fz <= 0) return;
+    var fn = Math.max(0, Math.min(1, (0.25 - z) / 1.25));   // nubes: solo con el mapa alejado
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (fz <= 0) return; gl.uniform1f(U.nubes, fn);
     gl.uniform2f(U.res, ancho, alto); gl.uniform2f(U.org, o.x, o.y); gl.uniform1f(U.esc, Math.pow(2, z));
     gl.uniform1f(U.t, ((t - t0) / 1000) % 3600); gl.uniform1f(U.fuerza, fz);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -839,7 +844,7 @@ function iniVista(pp) { var el = pp.getElement(), v = el && el.querySelector('.v
   var x = +v.dataset.x, y = +v.dataset.y;
   var mm = L.map(v, { crs: L.CRS.Simple, zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
     boxZoom: false, keyboard: false, touchZoom: false, tap: false, minZoom: -3, maxZoom: 5, zoomSnap: 0.25, fadeAnimation: false });
-  L.tileLayer('mapa/p3/{z}/{x}/{y}.webp?v=3', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension }).addTo(mm);
+  L.tileLayer('mapa/p4/{z}/{x}/{y}.webp?v=1', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension }).addTo(mm);
   mm.setView(plano(x, y), VISTA_Z, { animate: false }); v._mm = mm; pp._vista = mm;
   v.addEventListener('click', function () { mapa.setView(plano(x, y), Math.max(mapa.getZoom(), 3)); });
   setTimeout(function () { mm.invalidateSize(false); mm.setView(plano(x, y), VISTA_Z, { animate: false }); }, 60); }
