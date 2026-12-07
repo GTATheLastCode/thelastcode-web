@@ -256,6 +256,9 @@ body{overflow:hidden}
 .blip.fav{box-shadow:none}
 .blip.gm{width:24px;height:24px;border-radius:7px}.blip.gm svg,.blip.gm img{width:16px;height:16px}
 /* (07-12-2026) a petición del usuario: sin recuadro; el icono tal cual está en iconos-mapa/ */
+.ico,.riel .ico,.pop2 .cab .ico,.resultados .ico{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+/* en el panel oscuro los SVG de línea negra no se verían: ahí salen en blanco; los PNG/WebP propios, tal cual */
+.ico img[src$='.svg'],.ico svg{filter:invert(1)}
 .blip,.blip.gm{width:28px;height:28px;background:none!important;border:0;border-radius:0;box-shadow:none}
 .blip svg,.blip img,.blip.gm svg,.blip.gm img{width:28px;height:28px}
 .blip.fav img,.blip.fav svg{filter:drop-shadow(0 0 2px #FFD45C) drop-shadow(0 0 3px #FFD45C)}
@@ -834,7 +837,7 @@ function icono(cuerpo, g, color, cls) {
   var p = cls && cls.indexOf('mia') >= 0 ? [28, 36] : [34, 44];
   return L.divIcon({ className: '', html: '<div class="pin2 ' + (cls || '') + '">' + pinSvg(cuerpo, g, color || cuerpo) + '</div>', iconSize: p, iconAnchor: [p[0] / 2, p[1] - 1], popupAnchor: [0, -p[1] + 4] });
 }
-function icoLista(k, col) { return '<span class="ico" style="background:' + col + '">' + figura(k, 19) + '</span>'; }
+function icoLista(k, col) { return '<span class="ico">' + figura(k, 22) + '</span>'; }   // (07-12-2026) sin recuadro de color, como en los iconos del mapa
 var plano_ = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
 function cerca(x, y) { var mejor = null, dm = 1e12;
   D.zonas.forEach(function (z) { var d = (z.x - x) * (z.x - x) + (z.y - y) * (z.y - y); if (d < dm) { dm = d; mejor = z; } });
