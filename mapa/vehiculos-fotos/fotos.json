@@ -1,0 +1,1507 @@
+{
+"Airgator Airboat 09": {
+"f": "grassrivers-01-360.webp",
+"n": "Airboat 09",
+"b": 1
+},
+"Airtug de HVY": {
+"f": "hvy-airtug.webp",
+"n": "HVY Airtug",
+"b": 1
+},
+"Albany Cavalcade XL": {
+"f": "albany-cavalcade-xl.webp",
+"n": "Albany Cavalcade XL",
+"b": 0
+},
+"Albany Devanity (1959)": {
+"f": "59-albany-devanity.webp",
+"n": "'59 Albany Devanity",
+"b": 0
+},
+"Albany Emperor (1985)": {
+"f": "albany-emperor.webp",
+"n": "'85 Albany Emperor",
+"b": 0
+},
+"Albany Manana (1977)": {
+"f": "albany-manana.webp",
+"n": "Albany Manana",
+"b": 0
+},
+"Albany Primo": {
+"f": "albany-primo.webp",
+"n": "Albany Primo",
+"b": 0
+},
+"Albany V-STR": {
+"f": "albany-v-str.webp",
+"n": "Albany V-STR",
+"b": 0
+},
+"Annis Hellion (1995)": {
+"f": "annis-hellion.webp",
+"n": "Annis Hellion",
+"b": 0
+},
+"Astron regaliz rosa": {
+"f": "pfister-astron.webp",
+"n": "Pfister Astron",
+"b": 1
+},
+"Avarus alborotadora": {
+"f": "lcc-avarus.webp",
+"n": "LCC Avarus",
+"b": 1
+},
+"Avarus de los Final Chapter": {
+"f": "lcc-avarus.webp",
+"n": "LCC Avarus",
+"b": 1
+},
+"BF Greta": {
+"f": "bf-greta.webp",
+"n": "BF Greta",
+"b": 0
+},
+"BF Injection (1973)": {
+"f": "bf-injection-73.webp",
+"n": "BF Injection '73",
+"b": 0
+},
+"BMX Tuff": {
+"f": "bmx.webp",
+"n": "BMX",
+"b": 1
+},
+"BMX millonetis": {
+"f": "bmx.webp",
+"n": "BMX",
+"b": 1
+},
+"Banshee de Tracción dura": {
+"f": "bravado-banshee.webp",
+"n": "Bravado Banshee",
+"b": 1
+},
+"Benefactor Dubsta": {
+"f": "benefactor-dubsta.webp",
+"n": "Benefactor Dubsta",
+"b": 0
+},
+"Benefactor Schafter S": {
+"f": "benefactor-schafter-s.webp",
+"n": "Benefactor Schafter S",
+"b": 0
+},
+"Benefactor Schafter V12": {
+"f": "benefactor-schafter-v12.webp",
+"n": "Benefactor Schafter V12",
+"b": 0
+},
+"Benefactor Schutzen": {
+"f": "benefactor-schutzen.webp",
+"n": "Benefactor Schutzen",
+"b": 0
+},
+"Benefactor Spritz": {
+"f": "benefactor-spritz.webp",
+"n": "Benefactor Spritz",
+"b": 0
+},
+"Benefactor XLS": {
+"f": "benefactor-xls.webp",
+"n": "Benefactor XLS",
+"b": 0
+},
+"Blade 500": {
+"f": "blade-500.webp",
+"n": "Blade 500",
+"b": 0
+},
+"Bombora S23 CCS": {
+"f": "lure-predator-s23.webp",
+"n": "Bombora S23 CCS",
+"b": 0
+},
+"Boomazoom caracola": {
+"f": "boomazoom.webp",
+"n": "Boomazoom",
+"b": 1
+},
+"Boomazoom donk": {
+"f": "boomazoom.webp",
+"n": "Boomazoom",
+"b": 1
+},
+"Boomazoom pepita": {
+"f": "boomazoom.webp",
+"n": "Boomazoom",
+"b": 1
+},
+"Bottcher 015A": {
+"f": "bottcher-015a.webp",
+"n": "Bottcher 015A",
+"b": 0
+},
+"Bottcher Buzzard": {
+"f": "buzzard-attack-chopper.webp",
+"n": "Bottcher Buzzard",
+"b": 0
+},
+"Bravado Aphid": {
+"f": "bravado-aphid.webp",
+"n": "Bravado Aphid",
+"b": 0
+},
+"Bravado Banshee": {
+"f": "bravado-banshee.webp",
+"n": "Bravado Banshee",
+"b": 0
+},
+"Bravado Bison": {
+"f": "bravado-bison.webp",
+"n": "Bravado Bison",
+"b": 0
+},
+"Bravado Bison (1995)": {
+"f": "bravado-bison.webp",
+"n": "Bravado Bison",
+"b": 0
+},
+"Bravado Bison 1800": {
+"f": "bravado-bison-1800.webp",
+"n": "Bravado Bison 1800",
+"b": 0
+},
+"Bravado Bison 3800": {
+"f": "bravado-bison-3800.webp",
+"n": "Bravado Bison 3800",
+"b": 0
+},
+"Bravado Bison 900 (1995)": {
+"f": "bravado-bison-900.webp",
+"n": "Bravado Bison 900",
+"b": 0
+},
+"Bravado Bogan": {
+"f": "bravado-bogan.webp",
+"n": "Bravado Bogan",
+"b": 0
+},
+"Bravado Buffalo (2007)": {
+"f": "bravado-buffalo.webp",
+"n": "'19 Bravado Buffalo",
+"b": 0
+},
+"Bravado Buffalo (2019)": {
+"f": "bravado-buffalo.webp",
+"n": "'19 Bravado Buffalo",
+"b": 0
+},
+"Bravado Dorado": {
+"f": "bravado-dorado.webp",
+"n": "Bravado Dorado",
+"b": 0
+},
+"Bravado Gauntlet Hellfire": {
+"f": "bravado-gauntlet-hellfire.webp",
+"n": "Bravado Gauntlet Hellfire",
+"b": 0
+},
+"Bravado Gresley XT": {
+"f": "bravado-gresley-xt.webp",
+"n": "Bravado Gresley XT",
+"b": 0
+},
+"Bravado Sojourn": {
+"f": "bravado-sojourn.webp",
+"n": "Bravado Sojourn",
+"b": 0
+},
+"Bravado Swamp Blaster": {
+"f": "bravado-swamp-blaster.webp",
+"n": "Bravado Swamp Blaster",
+"b": 0
+},
+"Bravado Youga (1974)": {
+"f": "bravado-youga.webp",
+"n": "Bravado Youga",
+"b": 0
+},
+"Bravado Youga XL (1979)": {
+"f": "79-bravado-youga-xl.webp",
+"n": "'79 Bravado Youga XL",
+"b": 0
+},
+"Brute Boxville": {
+"f": "brute-boxville.webp",
+"n": "Brute Boxville",
+"b": 0
+},
+"Brute Police Riot": {
+"f": "riot.webp",
+"n": "Brute Police Riot",
+"b": 0
+},
+"Brute Ripley": {
+"f": "brute-ripley.webp",
+"n": "Brute Ripley",
+"b": 0
+},
+"Brute Taco Van": {
+"f": "brute-taco-van.webp",
+"n": "Brute Taco Van",
+"b": 0
+},
+"Buckingham Jubilee": {
+"f": "enus-jubilee.webp",
+"n": "Enus Jubilee",
+"b": 1
+},
+"Buckingham Maverick": {
+"f": "maverick-news.webp",
+"n": "Maverick",
+"b": 1
+},
+"Buckingham Shamal": {
+"f": "shamal.webp",
+"n": "Shamal",
+"b": 1
+},
+"Buckingham Swift": {
+"f": "maibatsu-swift.webp",
+"n": "Buckingham Swift",
+"b": 0
+},
+"Buckingham Valkyrie": {
+"f": "buckingham-valkyrie.webp",
+"n": "Buckingham Valkyrie",
+"b": 0
+},
+"Buckingham Volatus": {
+"f": "buckingham-volatus.webp",
+"n": "Buckingham Volatus",
+"b": 0
+},
+"Buckingham Windsor Drop": {
+"f": "enus-windsor-drop.webp",
+"n": "Enus Windsor Drop",
+"b": 1
+},
+"Bulldozer HVY": {
+"f": "hvy-bulldozer.webp",
+"n": "HVY Bulldozer",
+"b": 1
+},
+"CB69 perla del océano": {
+"f": "calder-cb69.webp",
+"n": "Calder CB69",
+"b": 1
+},
+"Caddy champán rosa": {
+"f": "cellerica-caddy.webp",
+"n": "Cellerica Caddy",
+"b": 1
+},
+"Caddy de Swampy Sal's": {
+"f": "cellerica-caddy.webp",
+"n": "Cellerica Caddy",
+"b": 1
+},
+"Caddy de camuflaje": {
+"f": "cellerica-caddy.webp",
+"n": "Cellerica Caddy",
+"b": 1
+},
+"Caddy de celebración": {
+"f": "cellerica-caddy.webp",
+"n": "Cellerica Caddy",
+"b": 1
+},
+"Caddy donk": {
+"f": "cellerica-caddy.webp",
+"n": "Cellerica Caddy",
+"b": 1
+},
+"Caddy dulce patria": {
+"f": "cellerica-caddy.webp",
+"n": "Cellerica Caddy",
+"b": 1
+},
+"Caddy fiesta": {
+"f": "cellerica-caddy.webp",
+"n": "Cellerica Caddy",
+"b": 1
+},
+"Caddy lowrider": {
+"f": "cellerica-caddy.webp",
+"n": "Cellerica Caddy",
+"b": 1
+},
+"Caddy punkarra": {
+"f": "cellerica-caddy.webp",
+"n": "Cellerica Caddy",
+"b": 1
+},
+"Calder CB69": {
+"f": "calder-cb69.webp",
+"n": "Calder CB69",
+"b": 0
+},
+"Calder Dibnah": {
+"f": "calder-dibnah.webp",
+"n": "Calder Dibnah",
+"b": 0
+},
+"Calder Marquis": {
+"f": "marquis.webp",
+"n": "Marquis",
+"b": 1
+},
+"Calder Shasa": {
+"f": "shasa.webp",
+"n": "Shasa",
+"b": 1
+},
+"Calder Torlan": {
+"f": "calder-torlan.webp",
+"n": "Calder Torlan",
+"b": 0
+},
+"Calder Yakuruna": {
+"f": "yakuruna.webp",
+"n": "Yakuruna",
+"b": 1
+},
+"Camioneta Vapid Montagne": {
+"f": "vapid-montagne.webp",
+"n": "Vapid Montagne",
+"b": 1
+},
+"Canis Crawler (1982)": {
+"f": "canis-82-crawler.webp",
+"n": "Canis '82 Crawler",
+"b": 0
+},
+"Canis Kamacho": {
+"f": "canis-kamacho.webp",
+"n": "Canis Kamacho",
+"b": 0
+},
+"Canis Mesa": {
+"f": "canis-mesa.webp",
+"n": "Canis Mesa",
+"b": 0
+},
+"Caracara de los Jackals": {
+"f": "vapid-caracara.webp",
+"n": "Vapid Caracara",
+"b": 1
+},
+"Cartright Biff": {
+"f": "cartwright-biff.webp",
+"n": "Cartwright Biff",
+"b": 1
+},
+"Cartright Hauler": {
+"f": "cartwright-hauler.webp",
+"n": "Cartwright Hauler",
+"b": 1
+},
+"Chino de Sal": {
+"f": "vapid-chino.webp",
+"n": "Dundreary Chino '65",
+"b": 1
+},
+"Clarion": {
+"f": "clarion.webp",
+"n": "Clarion",
+"b": 0
+},
+"Classique Stallion (1968)": {
+"f": "classique-stallion.webp",
+"n": "Classique Stallion",
+"b": 0
+},
+"Coil Raiden": {
+"f": "coil-raiden.webp",
+"n": "Coil Raiden",
+"b": 0
+},
+"Coquette de Vice Vinyl": {
+"f": "invetero-coquette.webp",
+"n": "Invetero Coquette",
+"b": 1
+},
+"Cypher a pelo": {
+"f": "ubermacht-cypher.webp",
+"n": "Übermacht Cypher",
+"b": 1
+},
+"Declasse Akane": {
+"f": "declasse-akane.webp",
+"n": "Declasse Akane",
+"b": 0
+},
+"Declasse Bobcat 500 (1955)": {
+"f": "55-declasse-bobcat-500.webp",
+"n": "’55 Declasse Bobcat 500",
+"b": 0
+},
+"Declasse Bobcat XL (1984)": {
+"f": "declasse-bobcat-xl-84.webp",
+"n": "Declasse Bobcat XL '84",
+"b": 0
+},
+"Declasse Burrito (1998)": {
+"f": "declasse-burrito.webp",
+"n": "Declasse Burrito",
+"b": 0
+},
+"Declasse D7700": {
+"f": "declasse-d7700.webp",
+"n": "Declasse D7700",
+"b": 0
+},
+"Declasse Granger": {
+"f": "declasse-granger.webp",
+"n": "Declasse Granger",
+"b": 0
+},
+"Declasse Granger 3600LX": {
+"f": "declasse-granger-3600lx.webp",
+"n": "Declasse Granger 3600LX",
+"b": 0
+},
+"Declasse Impaler (1980)": {
+"f": "20-declasse-impaler.webp",
+"n": "’20 Declasse Impaler",
+"b": 0
+},
+"Declasse Impaler (2020)": {
+"f": "20-declasse-impaler.webp",
+"n": "’20 Declasse Impaler",
+"b": 0
+},
+"Declasse Impaler SZ (1995)": {
+"f": "95-declasse-impaler-sz.webp",
+"n": "'95 Declasse Impaler SZ",
+"b": 0
+},
+"Declasse Parkland (1971)": {
+"f": "declasse-parkland.webp",
+"n": "'71 Declasse Parkland",
+"b": 0
+},
+"Declasse Picador (1972)": {
+"f": "declasse-picador-72.webp",
+"n": "Declasse Picador '72",
+"b": 0
+},
+"Declasse Rancher (1986)": {
+"f": "declasse-rancher.webp",
+"n": "Declasse Rancher",
+"b": 0
+},
+"Declasse Tulip (1972)": {
+"f": "declasse-tulip.webp",
+"n": "Declasse Tulip",
+"b": 0
+},
+"Declasse Tulip M-100 (1978)": {
+"f": "declasse-tulip-m-100.webp",
+"n": "Declasse Tulip M-100",
+"b": 0
+},
+"Declasse Vamos (1974)": {
+"f": "declasse-vamos.webp",
+"n": "Declasse Vamos",
+"b": 0
+},
+"Declasse Yosemite 1500": {
+"f": "declasse-yosemite-1500.webp",
+"n": "Declasse Yosemite 1500",
+"b": 0
+},
+"Del Perro Erode": {
+"f": "del-perro-erode.webp",
+"n": "Del Perro Erode",
+"b": 0
+},
+"Del Perro Scorcher": {
+"f": "del-perro-scorcher.webp",
+"n": "Del Perro Scorcher",
+"b": 0
+},
+"Dibnah matricial": {
+"f": "calder-dibnah.webp",
+"n": "Calder Dibnah",
+"b": 1
+},
+"Dibnah mosaico": {
+"f": "calder-dibnah.webp",
+"n": "Calder Dibnah",
+"b": 1
+},
+"Dingus Como": {
+"f": "dinghy.webp",
+"n": "Dingus Como",
+"b": 0
+},
+"Dingus Nepa": {
+"f": "dingus.webp",
+"n": "Dingus Nepa",
+"b": 0
+},
+"Dinka Chavos XS": {
+"f": "dinka-chavos-xs.webp",
+"n": "Dinka Chavos XS",
+"b": 0
+},
+"Dinka Enduro (1972)": {
+"f": "dinka-enduro.webp",
+"n": "Dinka Enduro",
+"b": 0
+},
+"Dinka Sugoi": {
+"f": "dinka-sugoi.webp",
+"n": "Dinka Sugoi",
+"b": 0
+},
+"Dinka Verus": {
+"f": "dinka-verus.webp",
+"n": "Dinka Verus",
+"b": 0
+},
+"Dominator Viva América": {
+"f": "vapid-dominator.webp",
+"n": "Vapid Dominator",
+"b": 1
+},
+"Dominator anarquía": {
+"f": "vapid-dominator.webp",
+"n": "Vapid Dominator",
+"b": 1
+},
+"Dominator iridiscente": {
+"f": "vapid-dominator.webp",
+"n": "Vapid Dominator",
+"b": 1
+},
+"Double-T terciopelo aplastado": {
+"f": "dinka-double-t.webp",
+"n": "Dinka Double-T",
+"b": 1
+},
+"Dubsta de Freddie": {
+"f": "benefactor-dubsta.webp",
+"n": "Benefactor Dubsta",
+"b": 1
+},
+"Dubsta oro": {
+"f": "benefactor-dubsta.webp",
+"n": "Benefactor Dubsta",
+"b": 1
+},
+"Dump": {
+"f": "mtl-dump.webp",
+"n": "MTL Dump",
+"b": 0
+},
+"Dundreary Arcturus (1993)": {
+"f": "dundreary-arcturus-93.webp",
+"n": "Dundreary Arcturus '93",
+"b": 0
+},
+"Dundreary Chino (1965)": {
+"f": "vapid-chino.webp",
+"n": "Dundreary Chino '65",
+"b": 0
+},
+"Dundreary Landstalker XL": {
+"f": "dundreary-landstalker-xl.webp",
+"n": "Dundreary Landstalker XL",
+"b": 0
+},
+"Emerus colmena": {
+"f": "progen-emerus.webp",
+"n": "Progen Emerus",
+"b": 1
+},
+"Emerus espuma": {
+"f": "progen-emerus.webp",
+"n": "Progen Emerus",
+"b": 1
+},
+"Emperor Sultan": {
+"f": "emperor-sultan.webp",
+"n": "Emperor Sultan",
+"b": 0
+},
+"Emperor Vectre": {
+"f": "emperor-vectre.webp",
+"n": "Emperor Vectre",
+"b": 0
+},
+"Esskey Thicc": {
+"f": "principe-esskey.webp",
+"n": "Principe Esskey",
+"b": 1
+},
+"FCR 1000 culona": {
+"f": "ubermacht-fcr-1000.webp",
+"n": "Übermacht FCR 1000",
+"b": 1
+},
+"Fathom FR36": {
+"f": "fathom-fr36.webp",
+"n": "Fathom FR36",
+"b": 0
+},
+"Gallivanter Baller ST-D": {
+"f": "gallivanter-baller-st-d.webp",
+"n": "Gallivanter Baller ST-D",
+"b": 0
+},
+"Ganado cítrico": {
+"f": "ultimate-edition-vapid-ganado-retro-build-01.webp",
+"n": "Vapid Ganado",
+"b": 1
+},
+"Granforma Zorrusso": {
+"f": "granforma-zorrusso.webp",
+"n": "Granforma Zorrusso",
+"b": 0
+},
+"Grotti Carbonizzare": {
+"f": "grotti-carbonizzare.webp",
+"n": "Grotti Carbonizzare",
+"b": 0
+},
+"Grotti Itali RSX": {
+"f": "grotti-itali-rsx.webp",
+"n": "Grotti Itali RSX",
+"b": 0
+},
+"Grouse de huida": {
+"f": "willard-grouse.webp",
+"n": "'92 Willard Grouse",
+"b": 1
+},
+"Grouse sediento": {
+"f": "willard-grouse.webp",
+"n": "'92 Willard Grouse",
+"b": 1
+},
+"Growler chicle": {
+"f": "pfister-growler.webp",
+"n": "Pfister Growler",
+"b": 1
+},
+"HVY Wastelander": {
+"f": "hvy-wastelander.webp",
+"n": "HVY Wastelander",
+"b": 0
+},
+"Hauners APC": {
+"f": "hauners-apc.webp",
+"n": "Hauners APC",
+"b": 0
+},
+"Hauners Cargobob": {
+"f": "buckingham-cargobob.webp",
+"n": "Buckingham Cargobob",
+"b": 1
+},
+"Hauners P-996 LAZER": {
+"f": "hauners-p-996-lazer.webp",
+"n": "Hauners P-996 Lazer",
+"b": 0
+},
+"Hulls Sea Enchantress": {
+"f": "hulls-sea-enchantress.webp",
+"n": "Hulls Sea Enchantress",
+"b": 0
+},
+"Imponte Phoenix (1977)": {
+"f": "imponte-phoenix.webp",
+"n": "Imponte Phoenix",
+"b": 0
+},
+"Imponte Ruiner (1982)": {
+"f": "imponte-ruiner.webp",
+"n": "Imponte Ruiner",
+"b": 0
+},
+"Interstate Benson (1997)": {
+"f": "interstate-benson-97.webp",
+"n": "Interstate Benson '97",
+"b": 0
+},
+"Interstate Stockade (1999)": {
+"f": "brute-stockade.webp",
+"n": "Interstate Stockade '99",
+"b": 0
+},
+"Interstate Yankee (1980)": {
+"f": "interstate-yankee-80.webp",
+"n": "Interstate Yankee '80",
+"b": 0
+},
+"Invetero Coquette": {
+"f": "invetero-coquette.webp",
+"n": "Invetero Coquette",
+"b": 0
+},
+"Invetero Coquette (1964)": {
+"f": "invetero-coquette.webp",
+"n": "Invetero Coquette",
+"b": 0
+},
+"Invetero Coquette D10": {
+"f": "invetero-coquette-d10.webp",
+"n": "Invetero Coquette D10",
+"b": 0
+},
+"Jack Sheepe Fieldmaster (1999)": {
+"f": "jacksheepe-fieldmaster-99.webp",
+"n": "Jacksheepe Fieldmaster '99",
+"b": 1
+},
+"JoBuilt Phantom personalizado (1981)": {
+"f": "jobuilt-phantom.webp",
+"n": "JoBuilt Phantom",
+"b": 1
+},
+"JoBuilt Rubble": {
+"f": "jobuilt-rubble.webp",
+"n": "JoBuilt Rubble",
+"b": 0
+},
+"Jubilee princesa": {
+"f": "enus-jubilee.webp",
+"n": "Enus Jubilee",
+"b": 1
+},
+"Karin Allander": {
+"f": "karin-allander.webp",
+"n": "Karin Allander",
+"b": 0
+},
+"Karin Asterope GZ": {
+"f": "karin-asterope-gz.webp",
+"n": "Karin Asterope GZ",
+"b": 0
+},
+"Karin Contender": {
+"f": "vapid-contender.webp",
+"n": "Vapid Contender",
+"b": 1
+},
+"Karin Feroci (1998)": {
+"f": "karin-feroci-98.webp",
+"n": "'98 Karin Feroci",
+"b": 0
+},
+"Karin Futo (1985)": {
+"f": "karin-futo.webp",
+"n": "Karin Futo",
+"b": 0
+},
+"Karin Intruder": {
+"f": "karin-intruder.webp",
+"n": "Karin Intruder",
+"b": 0
+},
+"Karin Rebel (1984)": {
+"f": "karin-rebel.webp",
+"n": "Karin Rebel",
+"b": 0
+},
+"Karin Vivanite": {
+"f": "karin-vivanite.webp",
+"n": "Karin Vivanite",
+"b": 0
+},
+"LCC Avarus": {
+"f": "lcc-avarus.webp",
+"n": "LCC Avarus",
+"b": 0
+},
+"Lapwing Mallard": {
+"f": "lapwing-mallard.webp",
+"n": "Lapwing Mallard",
+"b": 0
+},
+"Lapwing Mammatus": {
+"f": "lapwing-mammatus.webp",
+"n": "Lapwing Mammatus",
+"b": 0
+},
+"Lapwing Nimbus": {
+"f": "buckingham-nimbus.webp",
+"n": "Lapwing Nimbus",
+"b": 0
+},
+"Lapwing Streamer 216-C": {
+"f": "lapwing-streamer-216-c.webp",
+"n": "Lapwing Streamer 216-C",
+"b": 0
+},
+"Lectro de Emilio": {
+"f": "principe-lectro.webp",
+"n": "Principe Lectro",
+"b": 1
+},
+"Lifta": {
+"f": "hvy-lifta.webp",
+"n": "HVY Lifta",
+"b": 0
+},
+"Lure Predator L20S": {
+"f": "lure-predator-l20s.webp",
+"n": "Lure Predator L20S",
+"b": 0
+},
+"Lure Predator L35P": {
+"f": "lure-predator-l35p.webp",
+"n": "Lure Predator L35P",
+"b": 0
+},
+"MTL CR5013": {
+"f": "mtl-cr5013.webp",
+"n": "MTL CR5013",
+"b": 0
+},
+"MTL Packer": {
+"f": "mtl-packer.webp",
+"n": "MTL Packer",
+"b": 0
+},
+"Maibatsu Boomazoom": {
+"f": "boomazoom.webp",
+"n": "Boomazoom",
+"b": 1
+},
+"Maibatsu Caddy": {
+"f": "maibatsu-caddy-82.webp",
+"n": "Maibatsu Caddy '82",
+"b": 0
+},
+"Maibatsu Caddy (1982)": {
+"f": "maibatsu-caddy-82.webp",
+"n": "Maibatsu Caddy '82",
+"b": 0
+},
+"Maibatsu Iota": {
+"f": "maibatsu-iota.webp",
+"n": "Maibatsu Iota",
+"b": 0
+},
+"Maibatsu Manchez": {
+"f": "maibatsu-manchez.webp",
+"n": "Maibatsu Manchez",
+"b": 0
+},
+"Maibatsu Mule": {
+"f": "maibatsu-mule.webp",
+"n": "Maibatsu Mule",
+"b": 0
+},
+"Maibatsu Penumbra": {
+"f": "maibatsu-penumbra.webp",
+"n": "Maibatsu Penumbra",
+"b": 0
+},
+"Maibatsu Penumbra FF (1997)": {
+"f": "maibatsu-penumbra-ff.webp",
+"n": "Maibatsu Penumbra FF",
+"b": 0
+},
+"Maibatsu Sanchez": {
+"f": "maibatsu-sanchez.webp",
+"n": "Maibatsu Sanchez",
+"b": 0
+},
+"Mallard bala de plata": {
+"f": "lapwing-mallard.webp",
+"n": "Lapwing Mallard",
+"b": 1
+},
+"Mallard de Kyle": {
+"f": "lapwing-mallard.webp",
+"n": "Lapwing Mallard",
+"b": 1
+},
+"Mallard llameante": {
+"f": "lapwing-mallard.webp",
+"n": "Lapwing Mallard",
+"b": 1
+},
+"Mammatus gatita": {
+"f": "lapwing-mammatus.webp",
+"n": "Lapwing Mammatus",
+"b": 1
+},
+"Mammoth Dodo": {
+"f": "mammoth-dodo.webp",
+"n": "Mammoth Dodo",
+"b": 0
+},
+"Mammoth Patriot (1992)": {
+"f": "mammoth-patriot-92.webp",
+"n": "Mammoth Patriot '92",
+"b": 0
+},
+"Manchez Pacific": {
+"f": "maibatsu-manchez.webp",
+"n": "Maibatsu Manchez",
+"b": 1
+},
+"Marshall de Tracción dura": {
+"f": "vapid-marshall.webp",
+"n": "Vapid Marshall",
+"b": 1
+},
+"Marshall venenoso": {
+"f": "vapid-marshall.webp",
+"n": "Vapid Marshall",
+"b": 1
+},
+"Maverick Black Dragon": {
+"f": "maverick-news.webp",
+"n": "Maverick",
+"b": 1
+},
+"Mer-Can Blast": {
+"f": "mer-can-blast.webp",
+"n": "Mer-Can Blast",
+"b": 0
+},
+"Mer-Can Outlaw": {
+"f": "nagasaki-outlaw.webp",
+"n": "Mer-Can Outlaw",
+"b": 0
+},
+"Moocher de predicador": {
+"f": "willard-moocher-83.webp",
+"n": "Willard Moocher '83",
+"b": 1
+},
+"Nagasaki Carbon RS": {
+"f": "nagasaki-carbon-rs.webp",
+"n": "Nagasaki Carbon RS",
+"b": 0
+},
+"Nagasaki Nimbe": {
+"f": "nagasaki-nimbe.webp",
+"n": "Nagasaki Nimbe",
+"b": 0
+},
+"Nagasaki Sea Sparrow": {
+"f": "sea-sparrow.webp",
+"n": "Sea Sparrow",
+"b": 1
+},
+"Nagasaki Street Blazer": {
+"f": "nagasaki-blazer.webp",
+"n": "Nagasaki Blazer",
+"b": 1
+},
+"Nagasaki Tao": {
+"f": "nagasaki-tao.webp",
+"n": "Nagasaki Tao",
+"b": 0
+},
+"Nightblade sectaria": {
+"f": "western-nightblade.webp",
+"n": "Western Nightblade",
+"b": 1
+},
+"Obey 8F Drafter": {
+"f": "obey-8f-drafter.webp",
+"n": "Obey 8F Drafter",
+"b": 0
+},
+"Obey Animus": {
+"f": "obey-animus.webp",
+"n": "Obey Animus",
+"b": 0
+},
+"Obey Tailgater S": {
+"f": "obey-tailgater-s-v2.webp",
+"n": "Obey Tailgater S",
+"b": 0
+},
+"Ocelot Jugular": {
+"f": "ocelot-jugular.webp",
+"n": "Ocelot Jugular",
+"b": 0
+},
+"Pegassi Tempesta": {
+"f": "pegassi-tempesta.webp",
+"n": "Pegassi Tempesta",
+"b": 0
+},
+"Pegassi Toros": {
+"f": "pegassi-toros.webp",
+"n": "Pegassi Toros",
+"b": 0
+},
+"Pegassi Vitello": {
+"f": "pegassi-vitello.webp",
+"n": "Pegassi Vitello",
+"b": 0
+},
+"Penumbra dragón azul": {
+"f": "maibatsu-penumbra.webp",
+"n": "Maibatsu Penumbra",
+"b": 1
+},
+"Penumbra noche de chicas": {
+"f": "maibatsu-penumbra.webp",
+"n": "Maibatsu Penumbra",
+"b": 1
+},
+"Pfister Astron": {
+"f": "pfister-astron.webp",
+"n": "Pfister Astron",
+"b": 0
+},
+"Pfister Growler": {
+"f": "pfister-growler.webp",
+"n": "Pfister Growler",
+"b": 0
+},
+"Pfister Neon": {
+"f": "pfister-neon.webp",
+"n": "Pfister Neon",
+"b": 0
+},
+"Phantom 1776": {
+"f": "jobuilt-phantom.webp",
+"n": "JoBuilt Phantom",
+"b": 1
+},
+"Phoenix ascenso": {
+"f": "imponte-phoenix.webp",
+"n": "Imponte Phoenix",
+"b": 1
+},
+"Picador lucha": {
+"f": "declasse-picador-72.webp",
+"n": "Declasse Picador '72",
+"b": 1
+},
+"Piccia Furia": {
+"f": "grotti-furia.webp",
+"n": "Piccia Furia",
+"b": 0
+},
+"Principe Alvino V1": {
+"f": "principe-alvino-v1.webp",
+"n": "Principe Alvino V1",
+"b": 0
+},
+"Principe Esskey": {
+"f": "principe-esskey.webp",
+"n": "Principe Esskey",
+"b": 0
+},
+"Progen Emerus": {
+"f": "progen-emerus.webp",
+"n": "Progen Emerus",
+"b": 0
+},
+"Rancher antibarro": {
+"f": "declasse-rancher.webp",
+"n": "Declasse Rancher",
+"b": 1
+},
+"Rebel Cheshire": {
+"f": "karin-rebel.webp",
+"n": "Karin Rebel",
+"b": 1
+},
+"Rebel basura": {
+"f": "karin-rebel.webp",
+"n": "Karin Rebel",
+"b": 1
+},
+"Rhode de Henshaw": {
+"f": "rugger-rhode.webp",
+"n": "Rugger Rhode",
+"b": 1
+},
+"Rugger Cretacean": {
+"f": "rugger-cretacean.webp",
+"n": "Rugger Cretacean",
+"b": 0
+},
+"Rugger Fortune": {
+"f": "rugger-fortune.webp",
+"n": "Rugger Fortune",
+"b": 0
+},
+"Rugger Hemming": {
+"f": "rugger-hemming.webp",
+"n": "Rugger Hemming",
+"b": 0
+},
+"Rugger Rhode": {
+"f": "rugger-rhode.webp",
+"n": "Rugger Rhode",
+"b": 0
+},
+"Sanchez crepúsculo": {
+"f": "maibatsu-sanchez.webp",
+"n": "Maibatsu Sanchez",
+"b": 1
+},
+"Sanchez de Berserker": {
+"f": "maibatsu-sanchez.webp",
+"n": "Maibatsu Sanchez",
+"b": 1
+},
+"Sanchez de los Jackals": {
+"f": "maibatsu-sanchez.webp",
+"n": "Maibatsu Sanchez",
+"b": 1
+},
+"Sanchez faraón": {
+"f": "maibatsu-sanchez.webp",
+"n": "Maibatsu Sanchez",
+"b": 1
+},
+"Schyster PMP 700": {
+"f": "schyster-pmp-700.webp",
+"n": "Schyster PMP 700",
+"b": 0
+},
+"Schyster Woodland (1985)": {
+"f": "schyster-85-woodland.webp",
+"n": "Schyster '85 Woodland",
+"b": 0
+},
+"Seashark Azure": {
+"f": "seashark-azure.webp",
+"n": "Seashark Azure",
+"b": 0
+},
+"Seashark Hydroblast": {
+"f": "seashark-2.webp",
+"n": "Seashark Hydroblast",
+"b": 0
+},
+"Seashark Sedna": {
+"f": "seashark-sedna.webp",
+"n": "Seashark Sedna",
+"b": 0
+},
+"Shamal de Cellerica": {
+"f": "shamal.webp",
+"n": "Shamal",
+"b": 1
+},
+"Shamal de Love Fist": {
+"f": "shamal.webp",
+"n": "Shamal",
+"b": 1
+},
+"Shitzu Squalo": {
+"f": "ultimate-edition-squalo-01.webp",
+"n": "Shitzu Squalo",
+"b": 0
+},
+"Sirius Sungrazer (1961)": {
+"f": "61-sirius-sungrazer.webp",
+"n": "’61 Sirius Sungrazer",
+"b": 0
+},
+"Slamvan cohete": {
+"f": "vapid-slamvan.webp",
+"n": "Vapid Slamvan",
+"b": 1
+},
+"Sovereign de Tracción dura": {
+"f": "western-sovereign.webp",
+"n": "Western Sovereign",
+"b": 1
+},
+"Sovereign pavo real": {
+"f": "western-sovereign.webp",
+"n": "Western Sovereign",
+"b": 1
+},
+"Sovereign sed de sangre": {
+"f": "western-sovereign.webp",
+"n": "Western Sovereign",
+"b": 1
+},
+"Speeder 700 GT": {
+"f": "speeder.webp",
+"n": "Speeder",
+"b": 1
+},
+"Stallion apocalipsis": {
+"f": "classique-stallion.webp",
+"n": "Classique Stallion",
+"b": 1
+},
+"Stallion galopante": {
+"f": "classique-stallion.webp",
+"n": "Classique Stallion",
+"b": 1
+},
+"Stanier menta": {
+"f": "vapid-stanier.webp",
+"n": "'98 Vapid Stanier",
+"b": 1
+},
+"Stanley Furrow TC 2350": {
+"f": "stanley-furrow-tc-2350.webp",
+"n": "Stanley Furrow TC 2350",
+"b": 0
+},
+"Street Blazer azalea": {
+"f": "nagasaki-blazer.webp",
+"n": "Nagasaki Blazer",
+"b": 1
+},
+"Taci Ragno": {
+"f": "taci-ragno.webp",
+"n": "Taci Ragno",
+"b": 0
+},
+"Tempesta fiebre del oro": {
+"f": "pegassi-tempesta.webp",
+"n": "Pegassi Tempesta",
+"b": 1
+},
+"Vapid Aleutian": {
+"f": "vapid-aleutian.webp",
+"n": "Vapid Aleutian",
+"b": 0
+},
+"Vapid Caracara 4x4": {
+"f": "vapid-caracara-4x4.webp",
+"n": "Vapid Caracara 4x4",
+"b": 0
+},
+"Vapid Dominator": {
+"f": "vapid-dominator.webp",
+"n": "Vapid Dominator",
+"b": 0
+},
+"Vapid Dominator (1965)": {
+"f": "vapid-dominator.webp",
+"n": "Vapid Dominator",
+"b": 0
+},
+"Vapid Dominator ASP": {
+"f": "vapid-dominator-asp.webp",
+"n": "Vapid Dominator ASP",
+"b": 0
+},
+"Vapid Dominator GT": {
+"f": "vapid-dominator-gt.webp",
+"n": "Vapid Dominator GT",
+"b": 0
+},
+"Vapid Ganado (1970)": {
+"f": "ultimate-edition-vapid-ganado-retro-build-01.webp",
+"n": "Vapid Ganado",
+"b": 0
+},
+"Vapid Hustler (1932)": {
+"f": "32-vapid-hustler.webp",
+"n": "’32 Vapid Hustler",
+"b": 0
+},
+"Vapid Lowline": {
+"f": "vapid-lowline.webp",
+"n": "Vapid Lowline",
+"b": 0
+},
+"Vapid Marshall": {
+"f": "vapid-marshall.webp",
+"n": "Vapid Marshall",
+"b": 0
+},
+"Vapid Montagne": {
+"f": "vapid-montagne.webp",
+"n": "Vapid Montagne",
+"b": 0
+},
+"Vapid Montagne XL": {
+"f": "vapid-montagne-xl.webp",
+"n": "Vapid Montagne XL",
+"b": 0
+},
+"Vapid Reclaimer": {
+"f": "vapid-reclaimer.webp",
+"n": "Vapid Reclaimer",
+"b": 0
+},
+"Vapid Reclaimer (1970)": {
+"f": "vapid-reclaimer.webp",
+"n": "Vapid Reclaimer",
+"b": 0
+},
+"Vapid Rumpo": {
+"f": "bravado-rumpo.webp",
+"n": "Vapid Rumpo",
+"b": 0
+},
+"Vapid Sandking XL": {
+"f": "vapid-sandking-xl.webp",
+"n": "Vapid Sandking XL",
+"b": 0
+},
+"Vapid Sandking XT": {
+"f": "vapid-sandking-xt.webp",
+"n": "Vapid Sandking XT",
+"b": 0
+},
+"Vapid Shifter": {
+"f": "shifter.webp",
+"n": "Shifter",
+"b": 1
+},
+"Vapid Shuttle": {
+"f": "vapid-shuttle.webp",
+"n": "Vapid Shuttle",
+"b": 0
+},
+"Vapid Slamvan (1956)": {
+"f": "vapid-slamvan.webp",
+"n": "Vapid Slamvan",
+"b": 0
+},
+"Vapid Speedo": {
+"f": "vapid-speedo.webp",
+"n": "Vapid Speedo",
+"b": 0
+},
+"Vapid Stanier (1998)": {
+"f": "vapid-stanier.webp",
+"n": "'98 Vapid Stanier",
+"b": 0
+},
+"Vapid Stanier G2": {
+"f": "vapid-stanier-g2.webp",
+"n": "Vapid Stanier G2",
+"b": 0
+},
+"Vitello de Dante": {
+"f": "pegassi-vitello.webp",
+"n": "Pegassi Vitello",
+"b": 1
+},
+"Vitello lipgloss": {
+"f": "pegassi-vitello.webp",
+"n": "Pegassi Vitello",
+"b": 1
+},
+"Volatus atlántico": {
+"f": "buckingham-volatus.webp",
+"n": "Buckingham Volatus",
+"b": 1
+},
+"Volatus libélula": {
+"f": "buckingham-volatus.webp",
+"n": "Buckingham Volatus",
+"b": 1
+},
+"Walter Cruiser": {
+"f": "cruiser-bike.webp",
+"n": "Cruiser",
+"b": 1
+},
+"Walter Crusher": {
+"f": "walter-crusher.webp",
+"n": "Walter Crusher",
+"b": 0
+},
+"Western Cliffhanger (1972)": {
+"f": "western-cliffhanger.webp",
+"n": "'72 Western Cliffhanger",
+"b": 0
+},
+"Western Nightblade": {
+"f": "western-nightblade.webp",
+"n": "Western Nightblade",
+"b": 0
+},
+"Western Sovereign 107": {
+"f": "western-sovereign.webp",
+"n": "Western Sovereign",
+"b": 1
+},
+"Whiffler Airport Bus": {
+"f": "brute-airport-bus.webp",
+"n": "Whiffler Airport Bus",
+"b": 0
+},
+"Whiffler Dashound": {
+"f": "dashound.webp",
+"n": "Whiffler Dashound",
+"b": 0
+},
+"Willard Grouse (1992)": {
+"f": "willard-grouse.webp",
+"n": "'92 Willard Grouse",
+"b": 0
+},
+"Willard Lasso (1990)": {
+"f": "willard-lasso-90.webp",
+"n": "Willard Lasso '90",
+"b": 0
+},
+"Willard Moocher (1983)": {
+"f": "willard-moocher-83.webp",
+"n": "Willard Moocher '83",
+"b": 0
+},
+"Willard Transient": {
+"f": "willard-transient.webp",
+"n": "Willard Transient",
+"b": 0
+},
+"Willard Trotter (1995)": {
+"f": "willard-trotter-95.webp",
+"n": "Willard Trotter '95",
+"b": 0
+},
+"Windsor escarabajo dorado": {
+"f": "enus-windsor.webp",
+"n": "Enus Windsor",
+"b": 1
+},
+"Youga de Love Fist": {
+"f": "bravado-youga.webp",
+"n": "Bravado Youga",
+"b": 1
+},
+"Youga ácida": {
+"f": "bravado-youga.webp",
+"n": "Bravado Youga",
+"b": 1
+},
+"Übermacht APOC": {
+"f": "ubermacht-apoc.webp",
+"n": "Übermacht Apoc",
+"b": 0
+},
+"Übermacht Cypher": {
+"f": "ubermacht-cypher.webp",
+"n": "Übermacht Cypher",
+"b": 0
+},
+"Übermacht Rebla GTS": {
+"f": "ubermacht-rebla-gts.webp",
+"n": "Übermacht Rebla GTS",
+"b": 0
+}
+}
