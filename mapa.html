@@ -333,6 +333,16 @@ nav .marca img{height:42px;width:auto;display:block}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 nav a{font-size:21px;color:#fff;text-decoration:none;opacity:.85}
 nav a:hover{opacity:1;color:#FFD45C}
+/* (07-12-2026) menú en el móvil: botón hamburguesa que despliega los enlaces */
+.menu-bot{display:none;background:none;border:0;color:#fff;padding:8px;margin:0 -8px 0 0;cursor:pointer;border-radius:8px}
+.menu-bot:focus-visible{outline:2px solid #FFD45C}
+@media (max-width:820px){
+  .menu-bot{display:block}
+  nav.abierto .envoltura{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:12px;gap:0}
+  nav.abierto .marca{height:42px}
+  nav.abierto a:not(.marca){display:block!important;flex-basis:100%;font-size:26px;padding:12px 4px;border-top:1px solid rgba(255,255,255,.08);opacity:1}
+  nav.abierto{background:rgba(18,10,46,.97)}
+}
 
 /* portada: atardecer en la costa */
 .atardecer{position:relative;overflow:hidden;min-height:620px;display:flex;align-items:flex-end;
@@ -451,7 +461,7 @@ section td,section th{padding-top:11px;padding-bottom:11px}
 @media(max-width:700px){section p,section li,section td,section th,section summary,section dd,.wiki-cab p,.faq p,.golpe p,.codigo span,.caja-res li,.consejo li{font-size:22px!important}}
 </style></head>
 <body>
-<nav><div class="envoltura"><a class="marca" href="index.html"><img src="logo.png" alt="GTA The Last Code" width="76" height="42"></a><a href="guias/index.html">Wiki</a><a href="mapa.html">Mapa</a><a href="guias/misiones-gta-6.html">Misiones</a><a href="guias/golpes-gta-6.html">Golpes</a><a href="guias/codigos-gta-6.html">Códigos</a><a href="index.html#videos">Vídeos</a><a href="index.html#shorts">Shorts</a><a href="https://www.youtube.com/@gtalastcode" target="_blank" rel="noopener">YouTube</a></div></nav>
+<nav><div class="envoltura"><a class="marca" href="index.html"><img src="logo.png" alt="GTA The Last Code" width="76" height="42"></a><button type="button" class="menu-bot" aria-label="Abrir el menú" aria-expanded="false" onclick="var n=this.closest('nav'),a=n.classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><a href="guias/index.html">Wiki</a><a href="mapa.html">Mapa</a><a href="guias/misiones-gta-6.html">Misiones</a><a href="guias/golpes-gta-6.html">Golpes</a><a href="guias/codigos-gta-6.html">Códigos</a><a href="index.html#videos">Vídeos</a><a href="index.html#shorts">Shorts</a><a href="https://www.youtube.com/@gtalastcode" target="_blank" rel="noopener">YouTube</a></div></nav>
 <style>
 /* ── aspecto profesional, paquete 1 (07-12-2026): cabecera propia, panel fijo con columna de grupos, una tipografía y un acento ── */
 :root{--pro-fondo:#0E0A22;--pro-fondo2:#161033;--pro-linea:rgba(255,255,255,.09);--pro-acento:#FFD45C;--pro-txt:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--pro-riel:56px;--pro-ancho:340px}
@@ -464,6 +474,12 @@ body>nav{display:none}
 .mh-nav{display:flex;gap:4px;margin-left:10px}
 .mh-nav a{font:600 13.5px var(--pro-txt);color:rgba(255,255,255,.72);text-decoration:none;padding:7px 11px;border-radius:8px}
 .mh-nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.mh-menu{display:none;margin-left:auto;background:none;border:0;color:#fff;padding:6px;cursor:pointer;border-radius:8px}
+@media(max-width:759px){.mh-menu{display:block}
+  .mh.abierto .mh-nav{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;margin:0;gap:0;padding:6px 10px 12px;background:var(--pro-fondo);border-bottom:1px solid var(--pro-linea);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+  .mh.abierto .mh-nav a{display:block!important;font-size:20px;padding:13px 8px;border-top:1px solid rgba(255,255,255,.07)}
+  .sesion{right:56px!important}.mh-tit b{white-space:nowrap}}
+@media(max-width:440px){.mh-tit{display:none}}
 #mapa{top:56px}
 .sesion{position:fixed;top:9px;right:14px;z-index:1101;background:none;border:0;box-shadow:none;padding:0}
 .sesion .abrir-cuenta{background:var(--pro-acento);color:#14102E;border:0;border-radius:999px;font:700 13.5px var(--pro-txt);padding:9px 16px;cursor:pointer;display:flex;align-items:center;gap:7px}
@@ -513,7 +529,7 @@ body>nav{display:none}
   .panel.plegado h1{cursor:pointer;padding:12px 16px 12px}
 }
 </style>
-<header class="mh"><a class="mh-logo" href="index.html" title="Volver a la web"><img src="logo.png" alt="GTA The Last Code" width="62" height="34"></a><div class="mh-tit"><b>Mapa interactivo</b><span>Leonida · GTA 6</span></div><nav class="mh-nav" aria-label="Web"><a href="guias/index.html">Wiki</a><a href="guias/misiones-gta-6.html">Misiones</a><a href="guias/golpes-gta-6.html">Golpes</a><a href="guias/codigos-gta-6.html">Códigos</a><a href="index.html#videos">Vídeos</a><a href="index.html#shorts">Shorts</a></nav></header>
+<header class="mh"><a class="mh-logo" href="index.html" title="Volver a la web"><img src="logo.png" alt="GTA The Last Code" width="62" height="34"></a><div class="mh-tit"><b>Mapa interactivo</b><span>Leonida · GTA 6</span></div><button type="button" class="mh-menu" aria-label="Abrir el menú" aria-expanded="false" onclick="var h=this.closest('.mh'),a=h.classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><nav class="mh-nav" aria-label="Web"><a href="index.html">Inicio</a><a href="guias/index.html">Wiki</a><a href="guias/misiones-gta-6.html">Misiones</a><a href="guias/golpes-gta-6.html">Golpes</a><a href="guias/codigos-gta-6.html">Códigos</a><a href="index.html#videos">Vídeos</a><a href="index.html#shorts">Shorts</a></nav></header>
 <div class="riel" id="riel" aria-label="Ir a un grupo"></div>
 <div id="mapa" role="application" aria-label="Mapa interactivo de Leonida"></div>
 <div class="panel" id="panel"><button class="plegar" id="plegar" type="button" title="Ocultar la leyenda">◂ Ocultar</button>
