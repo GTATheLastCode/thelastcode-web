@@ -688,9 +688,9 @@ mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 30
     medir(); L.DomUtil.setPosition(cv, mapa.containerPointToLayerPoint([0, 0]));
     var z = mapa.getZoom(), fz = Math.max(0, Math.min(1, (4.8 - z) / 1)), o = mapa.latLngToContainerPoint([0, 0]);
     var fn = Math.max(0, Math.min(1, (0.25 - z) / 1.25));   // nubes: solo con el mapa alejado
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (fz <= 0) return; gl.uniform1f(U.nubes, fn);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (fn <= 0) return; gl.uniform1f(U.nubes, fn);
     gl.uniform2f(U.res, ancho, alto); gl.uniform2f(U.org, o.x, o.y); gl.uniform1f(U.esc, Math.pow(2, z));
-    gl.uniform1f(U.t, ((t - t0) / 1000) % 3600); gl.uniform1f(U.fuerza, fz);
+    gl.uniform1f(U.t, ((t - t0) / 1000) % 3600); gl.uniform1f(U.fuerza, 0);   /* (07-12-2026) olas de la costa quitadas a petición del usuario; quedan las nubes */
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function bucle(t) { requestAnimationFrame(bucle); if (quieto || document.hidden || t - ultimo < 33) return; ultimo = t; dibujar(t); }
