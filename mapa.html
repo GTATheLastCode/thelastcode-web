@@ -11,7 +11,7 @@
 <link rel="preload" href="burbank.woff" as="font" type="font/woff" crossorigin><link rel="preconnect" href="https://i.ytimg.com">
 <style>
 body{overflow:hidden}
-#mapa{position:absolute;top:58px;left:0;right:0;bottom:0;background:#0C3482}
+#mapa{position:absolute;top:58px;left:0;right:0;bottom:0;background:#0D3C8B}
 #mapa.leaflet-container{font:700 17px Burbank,'Arial Narrow',sans-serif}
 .panel{position:absolute;z-index:1000;top:72px;left:14px;width:400px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;
   background:rgba(18,10,46,.94);border:1px solid rgba(255,212,92,.5);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);overflow:hidden}
@@ -171,7 +171,7 @@ body{overflow:hidden}
 }
 
 /* ── panel nuevo (05-12): progreso, pestañas, grupos, ventanas, botones del mapa ── */
-#mapa.leaflet-container{background:#0C3482}
+#mapa.leaflet-container{background:#0D3C8B}
 .panel .plegable{display:flex;flex-direction:column;min-height:0;flex:1}
 .progreso{margin:0 14px 10px;padding:10px 12px 8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .progreso .fila{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;letter-spacing:1px}
@@ -223,8 +223,8 @@ body{overflow:hidden}
 .pop a.foto-ref{display:block;margin:8px 0 0;padding:0;border-radius:10px;overflow:hidden;background:#120A2E;border:2px solid rgba(255,212,92,.55);aspect-ratio:16/9;cursor:zoom-in}
 .pop a.foto-ref img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
 .pop .foto-cred{margin:3px 0 0;font-size:12px;opacity:.7;line-height:1.2}.pop .foto-cred a{display:inline;padding:0;margin:0;background:none;border:0;color:inherit;text-decoration:underline;font:inherit}
-.vista-mm{position:relative;height:140px;margin:8px 0 10px;border-radius:10px;overflow:hidden;border:2px solid rgba(255,212,92,.55);background:#0C3482;cursor:zoom-in}
-.vista-mm.leaflet-container{background:#0C3482;font:inherit}
+.vista-mm{position:relative;height:140px;margin:8px 0 10px;border-radius:10px;overflow:hidden;border:2px solid rgba(255,212,92,.55);background:#0D3C8B;cursor:zoom-in}
+.vista-mm.leaflet-container{background:#0D3C8B;font:inherit}
 .vista-mm .mira{position:absolute;z-index:500;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #FF3E8E;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 12px rgba(0,0,0,.6);pointer-events:none}
 .vista-mm .mira::before,.vista-mm .mira::after{content:'';position:absolute;background:#FF3E8E;box-shadow:0 0 0 1px #fff}.vista-mm .mira::before{left:50%;top:-12px;bottom:-12px;width:2px;margin-left:-1px}.vista-mm .mira::after{top:50%;left:-12px;right:-12px;height:2px;margin-top:-1px}
 .vista-eti{position:absolute;z-index:500;left:6px;bottom:6px;padding:2px 7px 0;border-radius:6px;background:rgba(18,10,46,.85);color:#fff;font-size:13px;letter-spacing:.3px;pointer-events:none}
