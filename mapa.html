@@ -963,7 +963,7 @@ function enlaceDe(it) {
   var base = location.origin + location.pathname;
   return it.tipo === 'guia' ? base + '?p=' + it.p.sl + (it.p.k ? '&n=' + it.p.k : '') : base + '?x=' + it.x + '&y=' + it.y;
 }
-var VFOTO = {}, VFOTO_V = "42478651";   // fotos de los vehículos (mapa/vehiculos-fotos/, 07-12-2026)
+var VFOTO = {}, VFOTO_V = "e77e1d57";   // fotos de los vehículos (mapa/vehiculos-fotos/, 07-12-2026)
 var FOTOS_WEB = 'https://fbritoferreira.github.io/gta6/';   // fotos de referencia de Open GTA 6 Map (07-12-2026)
 function popHtml(it) {
   var grupo = POR_KEY[it.key].filter(function (o) { return o === it || visible(o); }), pos = grupo.indexOf(it);
