@@ -618,7 +618,7 @@ L.tileLayer('mapa/p4/{z}/{x}/{y}.webp?v=1', { tileSize: 256, minNativeZoom: -3, 
 // (07-12-2026) mar de fondo: el alta mar de las teselas es moteado y formaba un recuadro contra el fondo liso; esta capa (canal/mapa/mar_fondo.py)
 // pinta encima el color del fondo, transparente junto a la costa y opaco en alta mar y en los bordes. Sin WebGL: se ve siempre, también al hacer zoom
 (function () { var pb = mapa.createPane('bordemar'); pb.style.zIndex = 240; pb.style.pointerEvents = 'none';
-  L.imageOverlay('mapa/agua/fondo.png?v=2', [[-5990, -2430], [2426, 5074]], { pane: 'bordemar', interactive: false }).addTo(mapa); })();
+  L.imageOverlay('mapa/agua/fondo.png?v=3', [[-5990, -2430], [2426, 5074]], { pane: 'bordemar', interactive: false }).addTo(mapa); })();
 mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 300, 2879 + 300]]);
 // ── agua animada (07-12-2026; rehecha dos veces: los destellos parecían nieve y los reflejos de piscina no gustaron → oleaje) ──
 // WebGL: SOLO en la orilla, como el vídeo del usuario: halo blanco turquesa pegado a la costa y jirones de espuma rota que cambian de forma. El mar abierto, liso (el oleaje no gustó).
