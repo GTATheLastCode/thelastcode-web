@@ -615,6 +615,10 @@ var limites = [[-D.h, 0], [0, D.w]];
 // mapa propio en teselas (mapa/p4/{z}/{x}/{y}.webp: las de p3 —zoom −3 a 4, ampliado ×2 con IA en teselas_ia.py— repintadas con aspecto satélite por canal/mapa/teselas_satelite.py, 07-12-2026; si se rehacen, cambia la carpeta a p2, p3… para saltarse la caché de 7 días; si solo se retocan, sube el ?v=); su extensión en unidades del póster:
 var extension = [[-3797, -230], [226, 2879]];
 L.tileLayer('mapa/p4/{z}/{x}/{y}.webp?v=1', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
+// (07-12-2026) mar de fondo: el alta mar de las teselas es moteado y formaba un recuadro contra el fondo liso; esta capa (canal/mapa/mar_fondo.py)
+// pinta encima el color del fondo, transparente junto a la costa y opaco en alta mar y en los bordes. Sin WebGL: se ve siempre, también al hacer zoom
+(function () { var pb = mapa.createPane('bordemar'); pb.style.zIndex = 240; pb.style.pointerEvents = 'none';
+  L.imageOverlay('mapa/agua/fondo.png?v=2', [[-5990, -2430], [2426, 5074]], { pane: 'bordemar', interactive: false }).addTo(mapa); })();
 mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 300, 2879 + 300]]);
 // ── agua animada (07-12-2026; rehecha dos veces: los destellos parecían nieve y los reflejos de piscina no gustaron → oleaje) ──
 // WebGL: SOLO en la orilla, como el vídeo del usuario: halo blanco turquesa pegado a la costa y jirones de espuma rota que cambian de forma. El mar abierto, liso (el oleaje no gustó).
@@ -649,10 +653,9 @@ mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 30
     ' float res=.5+.5*sin(t*1.5+n2*3.);float halo=exp(-d/(2.4+2.6*res))*(.55+.3*res)+exp(-d/10.)*.16;',
     ' return (jir*.6+halo*.6*smoothstep(.15,.6,esc))*smoothstep(.02,.06,a);}',
     'float lejos(vec2 w){vec2 uv=(w-ext.xy)/ext.zw;if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return 1.;float a=texture2D(masc,uv).a;return a<.02?0.:smoothstep(.25,.06,a);}',
-    'float nube(vec2 w){vec2 p=w/520.+vec2(t*.0025,t*.001);float c=fbm(p)*.7+fbm(p*3.3+3.1)*.3+fbm(p*9.+8.)*.12;return smoothstep(.66,.82,c)*lejos(w);}',
+    'float nube(vec2 w){vec2 p=w/520.+vec2(t*.045,t*.018);float c=fbm(p)*.7+fbm(p*3.3+3.1+vec2(-t*.06,t*.04))*.3+fbm(p*9.+8.+vec2(t*.12,-t*.09))*.12;return smoothstep(.66,.82,c)*lejos(w);}',   /* (07-12-2026) las nubes avanzan con el viento y cambian de forma */
     'void main(){vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec2 w=(px-org)/esc;vec2 uv=(w-ext.xy)/ext.zw;',
-    ' vec2 dd=min(w-ext.xy,ext.xy+ext.zw-w);float bo=1.-smoothstep(0.,420.,min(dd.x,dd.y));',   /* (07-12-2026) el borde del mapa se funde con el mar de fondo: sin recuadro al alejar */
-    ' float e=espuma(px,w,uv)*fuerza;vec4 col=vec4(vec3(.051,.235,.545)*bo,bo);col=vec4(vec3(.92,.99,1.)*e,clamp(e,0.,1.))+col*(1.-clamp(e,0.,1.));',
+    ' float e=espuma(px,w,uv)*fuerza;vec4 col=vec4(vec3(.92,.99,1.)*e,clamp(e,0.,1.));',
     ' if(nubes>0.){float so=nube(w-vec2(-10.,-14.))*.30*nubes;col=vec4(vec3(.01,.03,.07)*so,so)+col*(1.-so);',
     '  float nb=nube(w)*.93*nubes;col=vec4(vec3(1.,1.,1.)*nb,nb)+col*(1.-nb);}',
     ' gl_FragColor=col;}'
