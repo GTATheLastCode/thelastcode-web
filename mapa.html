@@ -11,7 +11,7 @@
 <link rel="preload" href="burbank.woff" as="font" type="font/woff" crossorigin><link rel="preconnect" href="https://i.ytimg.com">
 <style>
 body{overflow:hidden}
-#mapa{position:absolute;top:58px;left:0;right:0;bottom:0;background:#0D3C8B}
+#mapa{position:absolute;top:58px;left:0;right:0;bottom:0;background:#2C67A4}
 #mapa.leaflet-container{font:700 17px Burbank,'Arial Narrow',sans-serif}
 .panel{position:absolute;z-index:1000;top:72px;left:14px;width:400px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;
   background:rgba(18,10,46,.94);border:1px solid rgba(255,212,92,.5);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);overflow:hidden}
@@ -171,7 +171,7 @@ body{overflow:hidden}
 }
 
 /* ── panel nuevo (05-12): progreso, pestañas, grupos, ventanas, botones del mapa ── */
-#mapa.leaflet-container{background:#0D3C8B}
+#mapa.leaflet-container{background:#2C67A4}
 .panel .plegable{display:flex;flex-direction:column;min-height:0;flex:1}
 .progreso{margin:0 14px 10px;padding:10px 12px 8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .progreso .fila{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;letter-spacing:1px}
@@ -223,8 +223,8 @@ body{overflow:hidden}
 .pop a.foto-ref{display:block;margin:8px 0 0;padding:0;border-radius:10px;overflow:hidden;background:#120A2E;border:2px solid rgba(255,212,92,.55);aspect-ratio:16/9;cursor:zoom-in}
 .pop a.foto-ref img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
 .pop .foto-cred{margin:3px 0 0;font-size:12px;opacity:.7;line-height:1.2}.pop .foto-cred a{display:inline;padding:0;margin:0;background:none;border:0;color:inherit;text-decoration:underline;font:inherit}
-.vista-mm{position:relative;height:140px;margin:8px 0 10px;border-radius:10px;overflow:hidden;border:2px solid rgba(255,212,92,.55);background:#0D3C8B;cursor:zoom-in}
-.vista-mm.leaflet-container{background:#0D3C8B;font:inherit}
+.vista-mm{position:relative;height:140px;margin:8px 0 10px;border-radius:10px;overflow:hidden;border:2px solid rgba(255,212,92,.55);background:#2C67A4;cursor:zoom-in}
+.vista-mm.leaflet-container{background:#2C67A4;font:inherit}
 .vista-mm .mira{position:absolute;z-index:500;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #FF3E8E;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 12px rgba(0,0,0,.6);pointer-events:none}
 .vista-mm .mira::before,.vista-mm .mira::after{content:'';position:absolute;background:#FF3E8E;box-shadow:0 0 0 1px #fff}.vista-mm .mira::before{left:50%;top:-12px;bottom:-12px;width:2px;margin-left:-1px}.vista-mm .mira::after{top:50%;left:-12px;right:-12px;height:2px;margin-top:-1px}
 .vista-eti{position:absolute;z-index:500;left:6px;bottom:6px;padding:2px 7px 0;border-radius:6px;background:rgba(18,10,46,.85);color:#fff;font-size:13px;letter-spacing:.3px;pointer-events:none}
@@ -642,14 +642,15 @@ if (AJ.agrupar === undefined) AJ.agrupar = true;   // con miles de puntos, agrup
 // minZoom entero: con uno fraccionario (−2,5) Leaflet.markercluster no dibuja los puntos sueltos
 var mapa = L.map('mapa', { crs: L.CRS.Simple, minZoom: -3, maxZoom: 5, zoomSnap: 0.25, attributionControl: false, zoomControl: false });
 var limites = [[-D.h, 0], [0, D.w]];
+// (08-12-2026) p6 = el mapa retocado por el usuario en Photoshop (mapa2.psb), encajado sobre p5 y cortado hasta zoom 4.
 // (07-12-2026) p5 = p4 deformado para acoplarse al mapa de Neonida City (exacto con las coordenadas del juego): canal/mapa/acoplar_neonida.py, zoom −3 a 3.
 // mapa propio en teselas (mapa/p4/{z}/{x}/{y}.webp: las de p3 —zoom −3 a 4, ampliado ×2 con IA en teselas_ia.py— repintadas con aspecto satélite por canal/mapa/teselas_satelite.py, 07-12-2026; si se rehacen, cambia la carpeta a p2, p3… para saltarse la caché de 7 días; si solo se retocan, sube el ?v=); su extensión en unidades del póster:
 var extension = [[-3797, -230], [226, 2879]];
-L.tileLayer('mapa/p5/{z}/{x}/{y}.webp?v=1', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 3, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
+L.tileLayer('mapa/p6/{z}/{x}/{y}.webp?v=1', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension, keepBuffer: 4 }).addTo(mapa);
 // (07-12-2026) mar de fondo: el alta mar de las teselas es moteado y formaba un recuadro contra el fondo liso; esta capa (canal/mapa/mar_fondo.py)
 // pinta encima el color del fondo, transparente junto a la costa y opaco en alta mar y en los bordes. Sin WebGL: se ve siempre, también al hacer zoom
 (function () { var pb = mapa.createPane('bordemar'); pb.style.zIndex = 240; pb.style.pointerEvents = 'none';
-  L.imageOverlay('mapa/agua/fondo.png?v=3', [[-5990, -2430], [2426, 5074]], { pane: 'bordemar', interactive: false }).addTo(mapa); })();
+  /* (08-12-2026) quitado: el mapa p6 del usuario ya trae el mar liso */ })();
 mapa.fitBounds(limites); mapa.setMaxBounds([[-3797 - 300, -230 - 300], [226 + 300, 2879 + 300]]);
 // ── agua animada (07-12-2026; rehecha dos veces: los destellos parecían nieve y los reflejos de piscina no gustaron → oleaje) ──
 // WebGL: SOLO en la orilla, como el vídeo del usuario: halo blanco turquesa pegado a la costa y jirones de espuma rota que cambian de forma. El mar abierto, liso (el oleaje no gustó).
@@ -942,7 +943,7 @@ function iniVista(pp) { var el = pp.getElement(), v = el && el.querySelector('.v
   var x = +v.dataset.x, y = +v.dataset.y;
   var mm = L.map(v, { crs: L.CRS.Simple, zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
     boxZoom: false, keyboard: false, touchZoom: false, tap: false, minZoom: -3, maxZoom: 5, zoomSnap: 0.25, fadeAnimation: false });
-  L.tileLayer('mapa/p5/{z}/{x}/{y}.webp?v=1', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 3, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension }).addTo(mm);
+  L.tileLayer('mapa/p6/{z}/{x}/{y}.webp?v=1', { tileSize: 256, minNativeZoom: -3, maxNativeZoom: 4, minZoom: -3, maxZoom: 5, noWrap: true, bounds: extension }).addTo(mm);
   mm.setView(plano(x, y), VISTA_Z, { animate: false }); v._mm = mm; pp._vista = mm;
   v.addEventListener('click', function () { mapa.setView(plano(x, y), Math.max(mapa.getZoom(), 3)); });
   setTimeout(function () { mm.invalidateSize(false); mm.setView(plano(x, y), VISTA_Z, { animate: false }); }, 60); }
