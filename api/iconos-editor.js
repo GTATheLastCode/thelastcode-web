@@ -23,6 +23,9 @@
     'figure label,figure button{font:inherit;font-size:12px;font-weight:600;padding:6px 10px;border-radius:10px;cursor:pointer;border:0}' +
     'figure label{background:#FFD45C;color:#1B1446}figure button{background:rgba(255,255,255,.12);color:#fff}' +
     'figure input[type=file]{display:none}figure.ok{outline:2px solid #34C759}figure.trabajando{opacity:.5;pointer-events:none}' +
+    'h3{font-size:14px;color:#fff;opacity:.85;margin:16px 0 8px}h3 small{opacity:.6;font-weight:400}section>main+h3{margin-top:18px}' +
+    'figcaption em{display:block;font-size:10px;font-style:normal;color:#FFD45C;opacity:.8;margin-top:2px}' +
+    'figure.grupo{background:rgba(255,212,92,.12)}figure.sin .fondo{opacity:.55;outline:1px dashed rgba(255,255,255,.4)}' +
     '.oculto{display:none!important}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -37,40 +40,61 @@
     }, function () { return { error: 'Sin conexión con el servidor' }; });
   }
 
-  function seccionDe(rel) {
-    var p = rel.split('/');
-    if (p[0] === 'controles') return ['0', 'Botones del mapa y punto elegido (controles/)', 'oscuro'];
-    if (p[0] === 'regiones') return ['1', 'Logos de las regiones (regiones/)', 'oscuro ancha'];
-    if (p[0] === 'categorias' && p.length > 2) return ['2' + p[1], 'Categorías: ' + p[1], ''];
-    if (p.length === 1) return ['9', 'Iconos generales (de reserva, si falta el de una categoría)', ''];
-    return ['8' + p.slice(0, -1).join('/'), p.slice(0, -1).join('/') + '/', ''];
-  }
-
-  function ficha(rel, mt, clase) {
-    var sin = rel.replace(/\.(svg|png|webp)$/, ''), nombre = sin.split('/').pop();
-    var acepta = rel.indexOf('regiones/') === 0 ? '.png,.webp,image/png,image/webp' : '.svg,.png,.webp,image/svg+xml,image/png,image/webp';
-    return '<figure class="' + clase + '" data-ruta="' + esc(sin) + '" data-buscar="' + esc(rel.toLowerCase()) + '">' +
-      '<div class="fondo"><img src="' + BASE + esc(rel) + '?v=' + mt + '" alt="" loading="lazy"></div>' +
-      '<figcaption>' + esc(nombre) + '<small>' + esc(rel) + '</small></figcaption>' +
+  // ficha de un icono: ruta sin extensión (la que se sube), archivo que hay ahora (o null: usa el general «gen»)
+  function ficha(o) {
+    var acepta = o.ruta.indexOf('regiones/') === 0 ? '.png,.webp,image/png,image/webp' : '.svg,.png,.webp,image/svg+xml,image/png,image/webp';
+    var src = o.archivo ? BASE + o.archivo + '?v=' + o.mt : BASE + o.gen + '.svg';
+    var bajo = o.archivo ? o.archivo : 'sin icono propio: usa el general (' + o.gen + ')';
+    return '<figure class="' + (o.clase || '') + (o.archivo ? '' : ' sin') + '" data-ruta="' + esc(o.ruta) + '" data-buscar="' + esc((o.nombre + ' ' + o.ruta).toLowerCase()) + '">' +
+      '<div class="fondo"><img src="' + esc(src) + '" alt="" loading="lazy"></div>' +
+      '<figcaption>' + esc(o.nombre) + '<small>' + esc(bajo) + '</small>' + (o.nota ? '<em>' + esc(o.nota) + '</em>' : '') + '</figcaption>' +
       (PANEL ? '<div class="acc"><label>Examinar<input type="file" accept="' + acepta + '"></label>' +
       '<button type="button" class="deshacer" title="Volver a poner el icono anterior">↶</button></div>' : '') + '</figure>';
   }
+  function seccion(titulo, figs, extra) {
+    return figs.length ? '<section><h2>' + esc(titulo) + ' <small style="color:#cfc8ff;font-weight:400">(' + figs.length + ')</small></h2>' + (extra || '') + '<main>' + figs.join('') + '</main></section>' : '';
+  }
 
-  function pintar(lista) {
-    var secs = {};
-    lista.forEach(function (x) {
-      var s = seccionDe(x[0]);
-      (secs[s[0]] = secs[s[0]] || { t: s[1], c: s[2], f: [] }).f.push(ficha(x[0], x[1], s[2]));
-    });
-    var claves = Object.keys(secs).sort();
+  function pintar(lista, menu) {
+    var hay = {}, usados = {};   // ruta sin extensión → [archivo, fecha]; el mapa prueba .svg, luego .png y .webp
+    lista.forEach(function (x) { var b = x[0].replace(/\.(svg|png|webp)$/, ''); if (!hay[b]) hay[b] = x; });
+    function f(ruta, nombre, clase, gen, nota) { usados[ruta] = 1; var h = hay[ruta]; return ficha({ ruta: ruta, archivo: h ? h[0] : null, mt: h ? h[1] : 0, nombre: nombre, clase: clase, gen: gen || 'lugares', nota: nota }); }
+    var html = '', n = 0;
+    var porCarpeta = function (pref, clase) { return lista.filter(function (x) { return x[0].indexOf(pref) === 0; }).map(function (x) { n++; var b = x[0].replace(/\.(svg|png|webp)$/, ''); return f(b, b.split('/').pop(), clase); }); };
+    html += seccion('Botones del mapa y punto elegido', porCarpeta('controles/', 'oscuro'));
+    html += seccion('Logos de las regiones', porCarpeta('regiones/', 'oscuro ancha'));
+    if (menu) {
+      var veces = {};   // archivos que comparten varias categorías
+      menu.forEach(function (g) { g.c.forEach(function (c) { if (c.r) veces[c.r] = (veces[c.r] || []).concat([c.n]); }); });
+      menu.forEach(function (g) {
+        var figs = [], cab = '';
+        if (g.r) { figs.push(f('categorias/' + g.r, 'Icono del grupo', 'grupo', g.g)); n++; }
+        var porSec = {}, orden = [];
+        g.c.forEach(function (c) {
+          var otros = c.r && veces[c.r].length > 1 ? 'mismo icono que: ' + veces[c.r].filter(function (x) { return x !== c.n; }).join(', ') : '';
+          var fi = c.r ? f('categorias/' + c.r, c.n, '', c.g, otros) : '';
+          if (!fi) return; n++;
+          if (c.s) { if (!porSec[c.s]) { porSec[c.s] = []; orden.push(c.s);   // icono de la sección: categorias/<carpeta>/_grupo (el que sale en su cabecera)
+              if (c.i) { porSec[c.s].push(f('categorias/' + c.i + '/_grupo', 'Icono de la sección', 'grupo', c.g)); n++; } }
+            porSec[c.s].push(fi); } else figs.push(fi);
+        });
+        if (orden.length) cab = orden.map(function (s) { return '<h3>' + esc(s) + ' <small>(' + porSec[s].length + ')</small></h3><main>' + porSec[s].join('') + '</main>'; }).join('');
+        html += figs.length || orden.length ? '<section><h2>' + esc(g.n) + ' <small style="color:#cfc8ff;font-weight:400">(' + (figs.length + orden.reduce(function (a, s) { return a + porSec[s].length; }, 0)) + ')</small></h2>' +
+          (figs.length ? '<main>' + figs.join('') + '</main>' : '') + cab + '</section>' : '';
+      });
+    }
+    html += seccion('Iconos generales (los usa una categoría que no tiene el suyo)', lista.filter(function (x) { return x[0].indexOf('/') < 0; }).map(function (x) { n++; var b = x[0].replace(/\.(svg|png|webp)$/, ''); return f(b, b, ''); }));
+    var resto = lista.filter(function (x) { var b = x[0].replace(/\.(svg|png|webp)$/, ''); return !usados[b] && x[0].indexOf('/') > 0; });
+    html += seccion(menu ? 'Otros archivos de la carpeta (ahora el mapa no los usa)' : 'Iconos de las categorías', resto.map(function (x) { n++; var b = x[0].replace(/\.(svg|png|webp)$/, ''); return f(b, b.split('/').slice(1).join(' / '), ''); }),
+      menu ? '<p>Se quedan por si vuelven a hacer falta. Cambiarlos no cambia nada en el mapa.</p>' : '');
     app.innerHTML =
-      '<h1>Iconos del mapa (' + lista.length + ')</h1>' +
-      (PANEL ? '<p>Pulsa <b>Examinar</b> debajo de un icono y elige tu diseño (SVG, PNG o WebP; los logos de las regiones, PNG o WebP). ' +
+      '<h1>Iconos del mapa</h1>' +
+      (PANEL ? '<p>Están en el mismo orden que el menú del mapa. Pulsa <b>Examinar</b> debajo de un icono y elige tu diseño (SVG, PNG o WebP; los logos de las regiones, PNG o WebP). ' +
       'Se cambia al momento en el mapa de la web. El anterior se guarda: con <b>↶</b> vuelves a ponerlo.</p>' +
-      '<p>Los botones del mapa y el punto elegido van en blanco, porque salen sobre fondo oscuro.</p>'
-      : '<p>Estos son los iconos del mapa de Leonida.</p>') +
-      '<div class="barra"><input id="buscar" type="search" placeholder="Buscar icono…"><span id="estado"></span></div>' +
-      claves.map(function (k) { return '<section><h2>' + esc(secs[k].t) + ' <small style="color:#cfc8ff;font-weight:400">(' + secs[k].f.length + ')</small></h2><main>' + secs[k].f.join('') + '</main></section>'; }).join('');
+      '<p>Los que pone «sin icono propio» usan ahora el general; si les subes uno, estrenan el suyo. Los botones del mapa van en blanco, porque salen sobre fondo oscuro.</p>'
+      : '<p>Estos son los iconos del mapa de Leonida, en el mismo orden que su menú.</p>') +
+      (menu ? '' : '<p style="color:#ffb3b3">No he podido leer el menú del mapa: van ordenados por carpetas.</p>') +
+      '<div class="barra"><input id="buscar" type="search" placeholder="Buscar icono o categoría…"><span id="estado"></span></div>' + html;
     preparar();
   }
 
@@ -78,6 +102,7 @@
     document.getElementById('buscar').oninput = function () {
       var q = this.value.trim().toLowerCase();
       document.querySelectorAll('figure').forEach(function (f) { f.classList.toggle('oculto', !!q && f.getAttribute('data-buscar').indexOf(q) < 0); });
+      document.querySelectorAll('main').forEach(function (m) { var h = m.previousElementSibling; if (h && h.tagName === 'H3') h.classList.toggle('oculto', !m.querySelector('figure:not(.oculto)')); });
       document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('oculto', !s.querySelector('figure:not(.oculto)')); });
     };
     if (!PANEL) return;
@@ -85,10 +110,13 @@
     function hecho(fig, r, texto) {
       fig.classList.remove('trabajando');
       if (!r.ok) { estado(r.error || 'No se ha podido', true); return; }
-      fig.querySelector('img').src = BASE + r.archivo + '?v=' + r.v + Math.random().toString(36).slice(2, 6);
-      fig.querySelector('small').textContent = r.archivo;
-      fig.setAttribute('data-buscar', r.archivo.toLowerCase());
-      fig.classList.add('ok'); setTimeout(function () { fig.classList.remove('ok'); }, 2500);
+      var v = r.v + Math.random().toString(36).slice(2, 6);
+      document.querySelectorAll('figure').forEach(function (x) {   // todas las categorías que comparten ese archivo
+        if (x.getAttribute('data-ruta') !== fig.getAttribute('data-ruta')) return;
+        x.querySelector('img').src = BASE + r.archivo + '?v=' + v;
+        x.querySelector('small').textContent = r.archivo; x.classList.remove('sin');
+        x.classList.add('ok'); setTimeout(function () { x.classList.remove('ok'); }, 2500);
+      });
       estado(texto + ': ' + r.archivo);
     }
     app.addEventListener('click', function (e) {
@@ -107,8 +135,21 @@
     });
   }
 
-  fetch((PANEL ? API + '/lista?r=' : API + '?lista&r=') + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-    if (!d.ok) throw new Error(d.error || 'sin lista');
-    pintar(d.iconos);
+  // el menú lo da el propio mapa: se abre escondido con ?menu-iconos y manda grupos, categorías y archivos (mapa_web.py, menuIconos)
+  var menuListo = new Promise(function (ok) {
+    var fr = document.createElement('iframe'), hecho = false;
+    fr.src = BASE.replace(/iconos-mapa\/$/, '') + 'mapa.html?menu-iconos=1';
+    fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
+    fr.style.cssText = 'position:fixed;left:-20000px;top:0;width:1200px;height:800px;border:0;visibility:hidden';
+    function fin(m) { if (hecho) return; hecho = true; window.removeEventListener('message', oir); ok(m); setTimeout(function () { fr.remove(); }, 0); }
+    function oir(e) { if (e.source === fr.contentWindow && e.data && e.data.tipo === 'menu-iconos' && Array.isArray(e.data.grupos)) fin(e.data.grupos); }
+    window.addEventListener('message', oir);
+    setTimeout(function () { fin(null); }, 40000);
+    document.body.appendChild(fr);
+  });
+  app.textContent = 'Cargando los iconos y el menú del mapa…';
+  Promise.all([fetch((PANEL ? API + '/lista?r=' : API + '?lista&r=') + Date.now()).then(function (r) { return r.json(); }), menuListo]).then(function (x) {
+    if (!x[0].ok) throw new Error(x[0].error || 'sin lista');
+    pintar(x[0].iconos, x[1]);
   }).catch(function (e) { app.textContent = 'No he podido cargar la lista de iconos: ' + e.message; });
 })();

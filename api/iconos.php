@@ -4,7 +4,8 @@
 // · GET  ?instalar         → una sola vez: saca a iconos-mapa/ lo que se extrajo en iconos-mapa/iconos-nuevos-08-12/
 //                            y pone el índice nuevo (el que trae los botones «Examinar»). Después ya no hace nada.
 // · POST accion=entrar     → comprueba la contraseña.
-// · POST accion=subir      → cambia un icono que YA existe (svg, png o webp). El anterior se guarda en iconos-mapa/.copias/.
+// · POST accion=subir      → cambia un icono (svg, png o webp). El anterior se guarda en iconos-mapa/.copias/.
+//                            En categorias/ también crea el de una categoría que aún usaba el icono general.
 // · POST accion=deshacer   → vuelve a poner el último icono guardado en .copias.
 // La contraseña no está aquí: solo su huella (sha256 con sal). Lo copia web.py a web/api/iconos.php.
 
@@ -125,7 +126,9 @@ function guardarCopia($BASE, $COPIAS, $ruta, $e, $s) {
 }
 
 if ($accion === 'subir') {
-    if (!$actuales) fin(404, ['error' => 'Ese icono no existe: solo se pueden cambiar los que ya están']);
+    // (08-12-2026) una categoría del mapa sin icono propio (usa el general) puede estrenar el suyo
+    if (!$actuales && strpos($ruta, 'categorias/') !== 0) fin(404, ['error' => 'Ese icono no existe: solo se pueden cambiar los que ya están']);
+    if (!$actuales && !is_dir(dirname("$BASE/$ruta")) && !@mkdir(dirname("$BASE/$ruta"), 0755, true)) fin(500, ['error' => 'No he podido crear la carpeta']);
     $f = $_FILES['archivo'] ?? null;
     if (!$f || ($f['error'] ?? 1) !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) fin(400, ['error' => 'No ha llegado el archivo']);
     if ($f['size'] > MAX_BYTES) fin(413, ['error' => 'El archivo pesa demasiado (máximo 3 MB)']);
