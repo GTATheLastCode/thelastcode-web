@@ -43,8 +43,8 @@
   // ficha de un icono: ruta sin extensión (la que se sube), archivo que hay ahora (o null: usa el general «gen»)
   function ficha(o) {
     var acepta = o.ruta.indexOf('regiones/') === 0 ? '.png,.webp,image/png,image/webp' : '.svg,.png,.webp,image/svg+xml,image/png,image/webp';
-    var src = o.archivo ? BASE + o.archivo + '?v=' + o.mt : BASE + o.gen + '.svg';
-    var bajo = o.archivo ? o.archivo : 'sin icono propio: usa el general (' + o.gen + ')';
+    var src = o.archivo ? BASE + o.archivo + '?v=' + o.mt : o.padre ? BASE + o.padre[0] + '?v=' + o.padre[1] : BASE + o.gen + '.svg';
+    var bajo = o.archivo ? o.archivo : o.padre ? 'sin icono propio: usa el de «' + o.padreN + '»' : 'sin icono propio: usa el general (' + o.gen + ')';
     return '<figure class="' + (o.clase || '') + (o.archivo ? '' : ' sin') + '" data-ruta="' + esc(o.ruta) + '" data-buscar="' + esc((o.nombre + ' ' + o.ruta).toLowerCase()) + '">' +
       '<div class="fondo"><img src="' + esc(src) + '" alt="" loading="lazy"></div>' +
       '<figcaption>' + esc(o.nombre) + '<small>' + esc(bajo) + '</small>' + (o.nota ? '<em>' + esc(o.nota) + '</em>' : '') + '</figcaption>' +
@@ -58,7 +58,7 @@
   function pintar(lista, menu) {
     var hay = {}, usados = {};   // ruta sin extensión → [archivo, fecha]; el mapa prueba .svg, luego .png y .webp
     lista.forEach(function (x) { var b = x[0].replace(/\.(svg|png|webp)$/, ''); if (!hay[b]) hay[b] = x; });
-    function f(ruta, nombre, clase, gen, nota) { usados[ruta] = 1; var h = hay[ruta]; return ficha({ ruta: ruta, archivo: h ? h[0] : null, mt: h ? h[1] : 0, nombre: nombre, clase: clase, gen: gen || 'lugares', nota: nota }); }
+    function f(ruta, nombre, clase, gen, nota, padre, padreN) { usados[ruta] = 1; var h = hay[ruta]; return ficha({ ruta: ruta, archivo: h ? h[0] : null, mt: h ? h[1] : 0, nombre: nombre, clase: clase, gen: gen || 'lugares', nota: nota, padre: padre ? hay[padre] : null, padreN: padreN }); }
     var html = '', n = 0;
     var porCarpeta = function (pref, clase) { return lista.filter(function (x) { return x[0].indexOf(pref) === 0; }).map(function (x) { n++; var b = x[0].replace(/\.(svg|png|webp)$/, ''); return f(b, b.split('/').pop(), clase); }); };
     html += seccion('Botones del mapa y punto elegido', porCarpeta('controles/', 'oscuro'));
@@ -74,9 +74,11 @@
           var otros = c.r && veces[c.r].length > 1 ? 'mismo icono que: ' + veces[c.r].filter(function (x) { return x !== c.n; }).join(', ') : '';
           var fi = c.r ? f('categorias/' + c.r, c.n, '', c.g, otros) : '';
           if (!fi) return; n++;
+          var extra = (c.p || []).filter(function (p) { if (veces['§' + p.r]) return false; veces['§' + p.r] = 1; return true; }).map(function (p) { n++;   // (09-12-2026) cada sitio con su icono (p. ej. cada club), detrás de su categoría
+            return f('categorias/' + p.r, p.n, '', c.g, 'de «' + c.n + '»', 'categorias/' + c.r, c.n); });
           if (c.s) { if (!porSec[c.s]) { porSec[c.s] = []; orden.push(c.s);   // icono de la sección: categorias/<carpeta>/_grupo (el que sale en su cabecera)
               if (c.i) { porSec[c.s].push(f('categorias/' + c.i + '/_grupo', 'Icono de la sección', 'grupo', c.g)); n++; } }
-            porSec[c.s].push(fi); } else figs.push(fi);
+            porSec[c.s].push.apply(porSec[c.s], [fi].concat(extra)); } else figs.push.apply(figs, [fi].concat(extra));
         });
         if (orden.length) cab = orden.map(function (s) { return '<h3>' + esc(s) + ' <small>(' + porSec[s].length + ')</small></h3><main>' + porSec[s].join('') + '</main>'; }).join('');
         html += figs.length || orden.length ? '<section><h2>' + esc(g.n) + ' <small style="color:#cfc8ff;font-weight:400">(' + (figs.length + orden.reduce(function (a, s) { return a + porSec[s].length; }, 0)) + ')</small></h2>' +
