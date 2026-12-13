@@ -5,3 +5,14 @@
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Radio (13-12-2026): una sola página en /radio (archivo radio.html) y cada emisora con #, como thelastcode.mesatec.es/radio#flash-fm.
+# Las direcciones viejas (/radio/, /radio/index.html, /radio/<emisora>/ y /radio.html) llevan a la nueva.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^radio/([a-z0-9-]+)/?$ /radio#$1 [R=301,NE,L]
+  RewriteRule ^radio/(index\.html)?$ /radio [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/radio\.html[\s?]
+  RewriteRule ^radio\.html$ /radio [R=301,L]
+  RewriteRule ^radio$ /radio.html [L]
+</IfModule>
