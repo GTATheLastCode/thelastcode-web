@@ -506,7 +506,8 @@ var la=[].slice.call(document.querySelectorAll('.rd-lado a'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){la.forEach(function(a){var on=a.dataset.a===en.target.id;a.classList.toggle('on',on);if(on){var p=a.parentNode;if(a.offsetTop<p.scrollTop||a.offsetTop>p.scrollTop+p.clientHeight-40)p.scrollTop=a.offsetTop-p.clientHeight/2;}});}});},{rootMargin:'-40% 0px -55% 0px'});
  document.querySelectorAll('.rd-em').forEach(function(s){io.observe(s);});}
 var h=location.hash.slice(1);if(h&&!document.getElementById(h)&&AL[h]){h=AL[h];history.replaceState(null,'','#'+h);}
-var dest=h&&document.getElementById(h);if(dest){var ir=function(){dest.scrollIntoView({block:'start'});};setTimeout(ir,60);window.addEventListener('load',ir);}})();</script>
+var dest=h&&document.getElementById(h);if(dest){var hecho=false;window.addEventListener('wheel',function(){hecho=true;},{once:true,passive:true});window.addEventListener('touchstart',function(){hecho=true;},{once:true,passive:true});
+ var ir=function(){if(!hecho)window.scrollTo({top:dest.getBoundingClientRect().top+scrollY-84,behavior:'instant'});};setTimeout(ir,30);setTimeout(ir,400);window.addEventListener('load',ir);}})();</script>
 <footer><div class="envoltura">
 <a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="condiciones.html">Condiciones del servicio</a>
 <p><strong>GTA The Last Code</strong> · Vídeos de GTA 6 en español · <a href="https://www.youtube.com/@gtalastcode" target="_blank" rel="noopener">youtube.com/@gtalastcode</a></p>
