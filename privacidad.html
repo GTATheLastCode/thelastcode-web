@@ -204,6 +204,18 @@ html[data-tema=claro] .tema-bot .luna{display:none}
 .portada-img .botones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .portada-img .dato{color:rgba(255,255,255,.85);font-size:15px;margin-top:18px}
 @media (max-width:820px){.portada-img{min-height:520px}.portada-img .texto-portada{padding:60px 0 56px}}
+/* Banner de la portada con la imagen del canal, nítida y con el texto a la derecha para no tapar el coche ni al personaje (13-12-2026) */
+.portada-banner{min-height:min(78vh,720px)}
+.portada-banner::before{inset:0;filter:none;transform:none;background:url('portada.webp') 30% 40%/cover no-repeat}
+.portada-banner::after{background:linear-gradient(270deg,rgba(10,16,40,.86) 0%,rgba(10,16,40,.62) 34%,rgba(10,16,40,0) 58%),linear-gradient(180deg,rgba(10,16,40,0) 70%,var(--fondo) 100%)}
+.portada-banner .texto-portada{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.portada-banner .texto-portada>*{max-width:420px}.portada-banner .texto-portada.envoltura{max-width:none;width:100%;padding-left:5vw;padding-right:5vw}
+.portada-img.portada-banner h1{font-size:clamp(38px,3.6vw,56px);line-height:1.02}
+.portada-banner .logo-mini{margin:0 0 18px}.portada-img.portada-banner h1{margin:18px 0 0}.portada-banner .lema{margin:20px 0 28px}
+.portada-banner .botones{justify-content:flex-end}
+@media (max-width:1180px){.portada-banner::before{background-image:url('portada-movil.webp');background-position:32% center}
+ .portada-banner::after{background:linear-gradient(180deg,rgba(10,16,40,.35) 0%,rgba(10,16,40,.7) 45%,rgba(10,16,40,.82) 85%,var(--fondo) 100%)}
+ .portada-banner .texto-portada{text-align:center;align-items:center}.portada-banner .logo-mini{margin:0 auto 18px}.portada-banner .botones{justify-content:center}}
 
 /* botones en píldora */
 .boton{background:var(--rosa);color:var(--sobre-rosa);font-size:24px;padding:12px 26px 10px;border-radius:999px;transform:none;

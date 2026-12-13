@@ -499,6 +499,18 @@ html[data-tema=claro] .tema-bot .luna{display:none}
 .portada-img .botones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .portada-img .dato{color:rgba(255,255,255,.85);font-size:15px;margin-top:18px}
 @media (max-width:820px){.portada-img{min-height:520px}.portada-img .texto-portada{padding:60px 0 56px}}
+/* Banner de la portada con la imagen del canal, nítida y con el texto a la derecha para no tapar el coche ni al personaje (13-12-2026) */
+.portada-banner{min-height:min(78vh,720px)}
+.portada-banner::before{inset:0;filter:none;transform:none;background:url('portada.webp') 30% 40%/cover no-repeat}
+.portada-banner::after{background:linear-gradient(270deg,rgba(10,16,40,.86) 0%,rgba(10,16,40,.62) 34%,rgba(10,16,40,0) 58%),linear-gradient(180deg,rgba(10,16,40,0) 70%,var(--fondo) 100%)}
+.portada-banner .texto-portada{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.portada-banner .texto-portada>*{max-width:420px}.portada-banner .texto-portada.envoltura{max-width:none;width:100%;padding-left:5vw;padding-right:5vw}
+.portada-img.portada-banner h1{font-size:clamp(38px,3.6vw,56px);line-height:1.02}
+.portada-banner .logo-mini{margin:0 0 18px}.portada-img.portada-banner h1{margin:18px 0 0}.portada-banner .lema{margin:20px 0 28px}
+.portada-banner .botones{justify-content:flex-end}
+@media (max-width:1180px){.portada-banner::before{background-image:url('portada-movil.webp');background-position:32% center}
+ .portada-banner::after{background:linear-gradient(180deg,rgba(10,16,40,.35) 0%,rgba(10,16,40,.7) 45%,rgba(10,16,40,.82) 85%,var(--fondo) 100%)}
+ .portada-banner .texto-portada{text-align:center;align-items:center}.portada-banner .logo-mini{margin:0 auto 18px}.portada-banner .botones{justify-content:center}}
 
 /* botones en píldora */
 .boton{background:var(--rosa);color:var(--sobre-rosa);font-size:24px;padding:12px 26px 10px;border-radius:999px;transform:none;
@@ -634,12 +646,12 @@ code,pre,kbd{font-family:ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,m
 <body>
 <nav><div class="envoltura"><a class="marca" href="index.html"><img src="logo.png" alt="GTA The Last Code" width="76" height="42"></a><button type="button" class="tema-bot" aria-label="Cambiar a modo claro" title="Modo claro / oscuro" onclick="var h=document.documentElement,c=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';h.setAttribute('data-tema',c);try{localStorage.setItem('tema',c)}catch(e){}this.setAttribute('aria-label',c==='claro'?'Cambiar a modo oscuro':'Cambiar a modo claro')"><svg class="luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sol-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="menu-bot" aria-label="Abrir el menú" aria-expanded="false" onclick="var n=this.closest('nav'),a=n.classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><a href="noticias/index.html">Noticias</a><a href="mapa.html">Mapa</a><a href="vehiculos/index.html">Vehículos</a><a href="armas/index.html">Armas</a><a href="fauna/index.html">Fauna</a><a href="/radio">Radio</a><a href="guia/index.html">Guía 100 %</a><a href="trucos/index.html">Trucos</a><a href="index.html#videos">Vídeos</a><a href="index.html#shorts">Shorts</a></div></nav>
 
-<header class="portada-img" style="--img:url('https://i.ytimg.com/vi/lLR5_6NJGDc/maxresdefault.jpg')">
+<header class="portada-img portada-banner">
 <div class="envoltura texto-portada">
 <img class="logo-mini" src="logo.png" alt="GTA The Last Code" width="366" height="202">
 <span class="pildora">Guías · Secretos · Easter eggs</span>
-<h1>GTA 6<span>Guías, trucos y curiosidades</span></h1>
-<p class="lema">Los coches escondidos, los secretos y los easter eggs de GTA 6, contados rápido y jugados en mi propia partida.</p>
+<h1>Todo lo que GTA 6 no te cuenta<span>Coches ocultos, armas únicas y el 100 % de Leonida</span></h1>
+<p class="lema">Lo he encontrado jugando en mi propia partida y te lo enseño en menos de lo que tardas en robar un coche. Sin rodeos y sin spoilers de más.</p>
 <div class="botones"><a class="boton" href="https://www.youtube.com/@gtalastcode?sub_confirmation=1" target="_blank" rel="noopener">Suscríbete en YouTube</a>
 <a class="boton borde" href="mapa.html">🗺️ Abrir el mapa</a></div>
 <span class="dato">Ya somos 136 en el canal</span>
