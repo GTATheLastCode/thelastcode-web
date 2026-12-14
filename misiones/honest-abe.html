@@ -12,7 +12,7 @@ if(a)document.documentElement.classList.add('modo-app');})();</script>
 <meta property="og:type" content="article"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="GTA The Last Code">
 <meta property="og:title" content="Honest Abe en GTA 6: guía de la misión paso a paso"><meta property="og:description" content="Honest Abe (GTA 6, capítulo 5): Jason y Lucía vuelven al despacho de Abe Gonzalez y vuelve el mundo abierto."><meta property="og:url" content="https://thelastcode.mesatec.es/misiones/honest-abe.html">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Honest Abe en GTA 6: guía de la misión paso a paso"><meta name="twitter:description" content="Honest Abe (GTA 6, capítulo 5): Jason y Lucía vuelven al despacho de Abe Gonzalez y vuelve el mundo abierto.">
-<meta property="og:image" content="https://thelastcode.mesatec.es/logo.png"><meta property="og:image:alt" content="Honest Abe en GTA 6: guía de la misión paso a paso"><meta name="twitter:image" content="https://thelastcode.mesatec.es/logo.png">
+<meta property="og:image" content="https://thelastcode.mesatec.es/img/rockstar/Vice_City_15.webp"><meta property="og:image:alt" content="Honest Abe en GTA 6: guía de la misión paso a paso"><meta name="twitter:image" content="https://thelastcode.mesatec.es/img/rockstar/Vice_City_15.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://i.ytimg.com">
 <style>
@@ -82,6 +82,12 @@ ol.recorrido .aprox{font-size:14px;opacity:.6}
 .mini-bot{background:#FFD45C;color:#1B1446;text-decoration:none;border-radius:6px;padding:5px 10px 3px;font-size:16px}
 .mini-bot.yt{background:#E62117;color:#fff}
 
+.wiki-cab.foto{color:#fff;background:#0A1028;min-height:340px;display:flex;align-items:flex-end}.wiki-cab.foto>.envoltura{width:100%}
+.wiki-cab.foto::before{inset:0;background:var(--img) center 30%/cover no-repeat;filter:none;transform:none}
+.wiki-cab.foto::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,10,30,.92) 0%,rgba(8,10,30,.7) 45%,rgba(8,10,30,.25) 100%),linear-gradient(0deg,rgba(8,10,30,.85),transparent 55%)}
+.wiki-cab.foto h1{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}.wiki-cab.foto p,.wiki-cab.foto .migas,.wiki-cab.foto .migas a{color:rgba(255,255,255,.9)}
+.cred-img{font-size:14px;opacity:.6;margin-top:18px}
+@media (max-width:600px){.wiki-cab.foto{min-height:260px}}
 .ficha-cab{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.ficha-cab span{font:600 15px system-ui,sans-serif;padding:5px 11px;border-radius:8px;background:rgba(255,255,255,.08)}
 .ficha-cab .c{background:#FF3E8E;color:#fff}.ficha-cab .p{background:rgba(255,62,142,.18);color:#FF8FBE}
 .hecha-caja{display:flex;align-items:center;gap:12px;margin:18px 0;padding:14px 18px;border-radius:14px;border:2px solid rgba(69,242,138,.45);background:rgba(69,242,138,.07);cursor:pointer;font:700 22px Burbank,'Arial Narrow',sans-serif;letter-spacing:.4px}
@@ -437,7 +443,7 @@ code,pre,kbd{font-family:ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,m
 </style></head>
 <body>
 <nav><div class="envoltura"><a class="marca" href="../index.html"><img src="../logo.png" alt="GTA The Last Code" width="76" height="42"></a><button type="button" class="tema-bot" aria-label="Cambiar a modo claro" title="Modo claro / oscuro" onclick="var h=document.documentElement,c=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';h.setAttribute('data-tema',c);try{localStorage.setItem('tema',c)}catch(e){}this.setAttribute('aria-label',c==='claro'?'Cambiar a modo oscuro':'Cambiar a modo claro')"><svg class="luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sol-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="menu-bot" aria-label="Abrir el menú" aria-expanded="false" onclick="var n=this.closest('nav'),a=n.classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><a href="../noticias/index.html">Noticias</a><a href="../vehiculos/index.html">Vehículos</a><a href="../armas/index.html">Armas</a><a href="../fauna/index.html">Fauna</a><a href="/radio">Radio</a><a href="../guia/index.html">Guía 100 %</a><a href="../trucos/index.html">Trucos</a><a href="../videos.html">Vídeos</a><a href="../shorts.html">Shorts</a></div></nav>
-<header class="wiki-cab"><div class="envoltura" style="max-width:900px">
+<header class="wiki-cab foto" style="--img:url(../img/rockstar/Vice_City_15.webp)"><div class="envoltura" style="max-width:900px">
 <div class="migas"><a href="../index.html">Inicio</a> › <a href="../guias/misiones-gta-6.html">Misiones</a> › <a href="../guias/misiones-gta-6.html#capitulo-5">Capítulo 5</a> › Honest Abe</div>
 <h1><span>Honest Abe</span></h1><div class="ficha-cab"><span class="c">Capítulo 5 · Top of the World, Ma</span><span>Misión 6 de la historia</span><span class="p">Jason</span><span class="p">Lucía</span></div></div></header>
 <section><div class="envoltura ficha" style="max-width:900px">
@@ -445,7 +451,7 @@ code,pre,kbd{font-family:ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,m
 <p class="aviso">Esta página cuenta cosas de la historia hasta el capítulo 5.</p><h2>De qué va</h2><p>Jason y Lucía vuelven al despacho de Abe Gonzalez y vuelve el mundo abierto.</p><h2>Paso a paso</h2><ol class="pasos"><li>Sal del ático por primera vez.</li><li>Ve al despacho de Abe.</li><li>Escucha su propuesta y sal.</li></ol><h2>Recompensa</h2><p class="premio">🏆 Vuelve todo el mapa. Abe pide 150.000 $.</p><h2>Lo que te puedes perder</h2><p class="aviso">⚠️ Al volver a su despacho con la cuota pagada se cierran muchas cosas: guarda partida aparte antes.</p><h2>Mi consejo</h2><p class="truco">💡 Mete en el ahorro familiar el dinero que quieras conservar.</p>
 <nav class="ficha-nav" aria-label="Misiones"><a class="ant" href="../misiones/operation-savage-glory.html"><small>← Anterior</small><b>Operation Savage Glory</b></a><a class="sig" href="../misiones/protective-custody.html"><small>Siguiente →</small><b>Protective Custody</b></a></nav>
 <p><a class="boton" href="../guias/misiones-gta-6.html#capitulo-5">🎯 Ver todas las misiones</a></p>
-<p class="fuente">Datos contrastados con <a href="https://gta6-life.com/en/guides/honest-abe-walkthrough/" target="_blank" rel="noopener nofollow">GTA6 LIFE</a> (con permiso). Texto escrito por el canal.</p>
+<p class="cred-img">Imagen: captura oficial de Rockstar Games.</p>
 </div></section>
 <script>
 document.querySelectorAll('[data-copiar]').forEach(function (b) {

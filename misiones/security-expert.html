@@ -12,7 +12,7 @@ if(a)document.documentElement.classList.add('modo-app');})();</script>
 <meta property="og:type" content="article"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="GTA The Last Code">
 <meta property="og:title" content="Security Expert en GTA 6: guía de la misión paso a paso"><meta property="og:description" content="Security Expert (GTA 6, capítulo 3): Jason y Lucía secuestran a Nicole Park, la experta en seguridad que necesita Raul."><meta property="og:url" content="https://thelastcode.mesatec.es/misiones/security-expert.html">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Security Expert en GTA 6: guía de la misión paso a paso"><meta name="twitter:description" content="Security Expert (GTA 6, capítulo 3): Jason y Lucía secuestran a Nicole Park, la experta en seguridad que necesita Raul.">
-<meta property="og:image" content="https://thelastcode.mesatec.es/logo.png"><meta property="og:image:alt" content="Security Expert en GTA 6: guía de la misión paso a paso"><meta name="twitter:image" content="https://thelastcode.mesatec.es/logo.png">
+<meta property="og:image" content="https://thelastcode.mesatec.es/img/rockstar/Raul_Bautista_02.webp"><meta property="og:image:alt" content="Security Expert en GTA 6: guía de la misión paso a paso"><meta name="twitter:image" content="https://thelastcode.mesatec.es/img/rockstar/Raul_Bautista_02.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://i.ytimg.com">
 <style>
@@ -82,6 +82,12 @@ ol.recorrido .aprox{font-size:14px;opacity:.6}
 .mini-bot{background:#FFD45C;color:#1B1446;text-decoration:none;border-radius:6px;padding:5px 10px 3px;font-size:16px}
 .mini-bot.yt{background:#E62117;color:#fff}
 
+.wiki-cab.foto{color:#fff;background:#0A1028;min-height:340px;display:flex;align-items:flex-end}.wiki-cab.foto>.envoltura{width:100%}
+.wiki-cab.foto::before{inset:0;background:var(--img) center 30%/cover no-repeat;filter:none;transform:none}
+.wiki-cab.foto::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,10,30,.92) 0%,rgba(8,10,30,.7) 45%,rgba(8,10,30,.25) 100%),linear-gradient(0deg,rgba(8,10,30,.85),transparent 55%)}
+.wiki-cab.foto h1{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}.wiki-cab.foto p,.wiki-cab.foto .migas,.wiki-cab.foto .migas a{color:rgba(255,255,255,.9)}
+.cred-img{font-size:14px;opacity:.6;margin-top:18px}
+@media (max-width:600px){.wiki-cab.foto{min-height:260px}}
 .ficha-cab{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.ficha-cab span{font:600 15px system-ui,sans-serif;padding:5px 11px;border-radius:8px;background:rgba(255,255,255,.08)}
 .ficha-cab .c{background:#FF3E8E;color:#fff}.ficha-cab .p{background:rgba(255,62,142,.18);color:#FF8FBE}
 .hecha-caja{display:flex;align-items:center;gap:12px;margin:18px 0;padding:14px 18px;border-radius:14px;border:2px solid rgba(69,242,138,.45);background:rgba(69,242,138,.07);cursor:pointer;font:700 22px Burbank,'Arial Narrow',sans-serif;letter-spacing:.4px}
@@ -437,7 +443,7 @@ code,pre,kbd{font-family:ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,m
 </style></head>
 <body>
 <nav><div class="envoltura"><a class="marca" href="../index.html"><img src="../logo.png" alt="GTA The Last Code" width="76" height="42"></a><button type="button" class="tema-bot" aria-label="Cambiar a modo claro" title="Modo claro / oscuro" onclick="var h=document.documentElement,c=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';h.setAttribute('data-tema',c);try{localStorage.setItem('tema',c)}catch(e){}this.setAttribute('aria-label',c==='claro'?'Cambiar a modo oscuro':'Cambiar a modo claro')"><svg class="luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sol-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="menu-bot" aria-label="Abrir el menú" aria-expanded="false" onclick="var n=this.closest('nav'),a=n.classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><a href="../noticias/index.html">Noticias</a><a href="../vehiculos/index.html">Vehículos</a><a href="../armas/index.html">Armas</a><a href="../fauna/index.html">Fauna</a><a href="/radio">Radio</a><a href="../guia/index.html">Guía 100 %</a><a href="../trucos/index.html">Trucos</a><a href="../videos.html">Vídeos</a><a href="../shorts.html">Shorts</a></div></nav>
-<header class="wiki-cab"><div class="envoltura" style="max-width:900px">
+<header class="wiki-cab foto" style="--img:url(../img/rockstar/Raul_Bautista_02.webp)"><div class="envoltura" style="max-width:900px">
 <div class="migas"><a href="../index.html">Inicio</a> › <a href="../guias/misiones-gta-6.html">Misiones</a> › <a href="../guias/misiones-gta-6.html#capitulo-3">Capítulo 3</a> › Security Expert</div>
 <h1><span>Security Expert</span></h1><div class="ficha-cab"><span class="c">Capítulo 3 · Tits Ass Drug Money</span><span>Misión 19 de la historia</span><span class="p">Jason</span><span class="p">Lucía</span><span class="p">Dre&#x27;Quan</span><span class="p">Raul</span></div></div></header>
 <section><div class="envoltura ficha" style="max-width:900px">
@@ -445,7 +451,7 @@ code,pre,kbd{font-family:ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,m
 <p class="aviso">Esta página cuenta cosas de la historia hasta el capítulo 3.</p><h2>De qué va</h2><p>Jason y Lucía secuestran a Nicole Park, la experta en seguridad que necesita Raul.</p><h2>Paso a paso</h2><ol class="pasos"><li>En Waning Sands, pasa despacio por la casa marcada.</li><li>Aparca cerca.</li><li>Sigue a Jason por detrás y entra cuando salga el guardia.</li><li>Entra en el dormitorio del noreste.</li><li>Coge el reloj de colección antes de levantar a Nicole.</li><li>Sácala y métela en el maletero.</li><li>Llévala a la sala de planificación de Stockyard.</li></ol><h2>Recompensa</h2><p class="premio">🏆 Ninguno (salvo el reloj de colección).</p>
 <nav class="ficha-nav" aria-label="Misiones"><a class="ant" href="../misiones/sinfrontera-national-bank.html"><small>← Anterior</small><b>Sinfrontera National Bank</b></a><a class="sig" href="../misiones/ride-or-die.html"><small>Siguiente →</small><b>Ride or Die</b></a></nav>
 <p><a class="boton" href="../guias/misiones-gta-6.html#capitulo-3">🎯 Ver todas las misiones</a></p>
-<p class="fuente">Datos contrastados con <a href="https://gta6-life.com/en/guides/security-expert-walkthrough/" target="_blank" rel="noopener nofollow">GTA6 LIFE</a> (con permiso). Texto escrito por el canal.</p>
+<p class="cred-img">Imagen: captura oficial de Rockstar Games.</p>
 </div></section>
 <script>
 document.querySelectorAll('[data-copiar]').forEach(function (b) {
