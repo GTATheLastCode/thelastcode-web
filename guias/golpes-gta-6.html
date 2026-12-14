@@ -441,6 +441,35 @@ ol.pasos li::before{font-size:17px}
 </style><style>
 body,body *:not(code):not(pre):not(kbd){font-family:'Segoe UI Variable Text','Segoe UI Variable','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif!important}
 code,pre,kbd{font-family:ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,monospace!important}
+
+body{font-size:16px}
+section p,section li,section td,section th,section dd,section dt,.caja-res ul,.ficha p,.ficha li,.mis,.cap-intro,.cap-nota,.cap-aviso,.cap-opc,
+.guia article,.ficha-rapida,.lema,.fuentes,ol.recorrido p,.aviso-spoiler span,.consejo ul,.tabla-cap,.indice,.faq p{font-size:16.5px!important;line-height:1.6!important}
+.wiki-cab p,.cabecera-legal p{font-size:17px!important;line-height:1.55!important}
+.wiki-cab h1,.cabecera-legal h1{font-size:clamp(28px,3.4vw,42px)!important;line-height:1.12!important}
+.portada-img h1{font-size:clamp(34px,5vw,60px)!important}
+h2{font-size:clamp(22px,2.4vw,30px)!important}
+h3{font-size:clamp(17px,1.6vw,20px)!important}
+.ficha h2{font-size:clamp(20px,2.1vw,25px)!important;margin:24px 0 8px!important}
+.cap-t h2{font-size:clamp(20px,2.2vw,26px)!important}
+.faq summary,section summary{font-size:16.5px!important}
+.mis .nota,.cap-t small{font-size:14px!important}
+.ficha .entrada{font-size:18px!important}
+.ficha-cab span,.ficha-nav a small{font-size:13px!important}
+.ficha-nav a b{font-size:18px!important}
+.hecha-caja{font-size:18px!important}
+.aviso-spoiler b,.caja-res b{font-size:19px!important}
+.quien-c b{font-size:18px!important}
+.tarjeta h3{font-size:16.5px!important}
+.destacado h3{font-size:clamp(20px,2vw,24px)!important}
+.boton{font-size:15px!important}
+@media (max-width:600px){
+ section p,section li,section td,.ficha p,.ficha li,.mis,.guia article{font-size:15.5px!important}
+ .wiki-cab p{font-size:15.5px!important}
+ .wiki-cab h1,.cabecera-legal h1{font-size:28px!important}
+ h2{font-size:22px!important}
+ .ficha .entrada{font-size:16.5px!important}
+}
 </style></head>
 <body>
 <nav><div class="envoltura"><a class="marca" href="../index.html"><img src="../logo.png" alt="GTA The Last Code" width="76" height="42"></a><button type="button" class="tema-bot" aria-label="Cambiar a modo claro" title="Modo claro / oscuro" onclick="var h=document.documentElement,c=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';h.setAttribute('data-tema',c);try{localStorage.setItem('tema',c)}catch(e){}this.setAttribute('aria-label',c==='claro'?'Cambiar a modo oscuro':'Cambiar a modo claro')"><svg class="luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sol-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="menu-bot" aria-label="Abrir el menú" aria-expanded="false" onclick="var n=this.closest('nav'),a=n.classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><a href="../noticias/index.html">Noticias</a><a href="../vehiculos/index.html">Vehículos</a><a href="../armas/index.html">Armas</a><a href="../fauna/index.html">Fauna</a><a href="/radio">Radio</a><a href="../guia/index.html">Guía 100 %</a><a href="../trucos/index.html">Trucos</a><a href="../videos.html">Vídeos</a><a href="../shorts.html">Shorts</a></div></nav>
