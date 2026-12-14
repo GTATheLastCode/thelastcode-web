@@ -1,5 +1,5 @@
 /* GTA The Last Code · funcionamiento sin conexión (13-12-2026). Sin rastreo: solo guarda copias de las páginas en este móvil. */
-var V = '20261214162958', BASE = 'tlc-base-' + V, PAG = 'tlc-paginas', REC = 'tlc-recursos', TES = 'tlc-teselas';
+var V = '20261214201340', BASE = 'tlc-base-' + V, PAG = 'tlc-paginas', REC = 'tlc-recursos', TES = 'tlc-teselas';
 var PRE = ['/app.html', '/offline.html', '/guias/index.html', '/guias/misiones-gta-6.html', '/guia/index.html', '/trucos/index.html',
   '/noticias/index.html', '/index.html', '/logo.png', '/app-icono-192.png', '/burbank.woff'];
 self.addEventListener('install', function (ev) {
