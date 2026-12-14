@@ -36,16 +36,6 @@
  ],
  "shortcuts": [
   {
-   "name": "Mapa",
-   "url": "/mapa.html",
-   "icons": [
-    {
-     "src": "/app-icono-192.png",
-     "sizes": "192x192"
-    }
-   ]
-  },
-  {
    "name": "Misiones",
    "url": "/guias/misiones-gta-6.html",
    "icons": [
