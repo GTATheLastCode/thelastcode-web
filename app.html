@@ -392,7 +392,7 @@ code,pre,kbd{font-family:ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,m
 <div class="app-sello"><span>✓ Sin cuenta</span><span>✓ Sin anuncios</span><span>✓ Sin rastreo</span><span>✓ Funciona sin conexión</span></div>
 <h2 class="app-tit">Tu progreso</h2>
 <div class="app-prog">
-<a href="/guias/misiones-gta-6.html"><b id="ap-mis">0 / 91</b><small>misiones hechas</small><i><u id="ap-mis-b"></u></i></a>
+<a href="/guias/misiones-gta-6.html"><b id="ap-mis">0 / 103</b><small>misiones hechas</small><i><u id="ap-mis-b"></u></i></a>
 <a href="/mapa.html"><b id="ap-mapa">0</b><small>sitios encontrados en el mapa</small><i><u id="ap-mapa-b"></u></i></a>
 <a href="/guia/index.html"><b id="ap-cien">0</b><small>cosas marcadas para el 100 %</small><i><u id="ap-cien-b"></u></i></a>
 </div>
@@ -407,7 +407,7 @@ code,pre,kbd{font-family:ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,m
 <script>(function(){function lee(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(x){return null;}}
 function n(o){return !o?0:Array.isArray(o)?o.length:Object.keys(o).filter(function(k){return o[k];}).length;}
 function pon(id,txt,pc){document.getElementById(id).textContent=txt;document.getElementById(id+'-b').style.width=Math.min(100,pc)+'%';}
-var tm=91,m=n(lee('gta6-misiones-hechas'));pon('ap-mis',m+' / '+tm,tm?m*100/tm:0);
+var tm=103,m=n(lee('gta6-misiones-hechas'));pon('ap-mis',m+' / '+tm,tm?m*100/tm:0);
 var mp=n(lee('leonida-tengo'));pon('ap-mapa',mp.toLocaleString('es-ES'),mp?Math.max(4,mp*100/2674):0);
 var c=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('tlc-hecho-')===0)c+=n(lee(k));}pon('ap-cien',c.toLocaleString('es-ES'),c?Math.max(4,Math.min(100,c/5)):0);
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(ios){document.getElementById('ap-ios').hidden=false;document.getElementById('ap-and').hidden=true;}
