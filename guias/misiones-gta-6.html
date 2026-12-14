@@ -135,6 +135,12 @@ ol.recorrido .aprox{font-size:14px;opacity:.6}
 .cred-img{font-size:14px;opacity:.6;margin-top:18px}
 @media (max-width:600px){.mis{gap:9px;padding:8px 4px}.cap ol{padding:0 4px}.mis .num{display:none}.mis .per,.mis .eti{font-size:10px;padding:2px 5px}.mis .mis-mini{width:64px;height:40px}.wiki-cab.foto{min-height:260px}.cap>summary.cap-foto{min-height:120px;padding:16px}}
 /* principio de la página con más estilo (14-12-2026) */
+.mis-portada{position:relative;margin:26px 0 18px;border-radius:20px;overflow:hidden;aspect-ratio:16/8;box-shadow:0 18px 50px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1)}
+.mis-portada img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.mis-portada figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(0deg,rgba(8,10,30,.92),transparent);color:#fff}
+.mis-portada figcaption b{display:block;font:800 clamp(20px,2.6vw,30px)/1.1 system-ui,sans-serif;letter-spacing:-.02em}
+.mis-portada figcaption span{display:inline-block;margin-top:8px;padding:4px 11px;border-radius:999px;background:#FF3E8E;font-size:13px;font-weight:700}
+@media (max-width:600px){.mis-portada{aspect-ratio:4/3;border-radius:14px}.mis-portada figcaption{padding:40px 16px 14px}}
 .mis-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
 .mis-stats div{position:relative;overflow:hidden;padding:18px 16px;border-radius:16px;background:linear-gradient(145deg,rgba(255,62,142,.22),rgba(122,30,140,.18) 60%,rgba(61,228,255,.10));border:1px solid rgba(255,255,255,.12);text-align:center}
 .mis-stats b{display:block;font:800 34px system-ui,sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#FFD45C,#FF8FBE);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
@@ -543,6 +549,8 @@ h3{font-size:clamp(17px,1.6vw,20px)!important}
 <a class="sig" id="mis-sig" href="#" hidden>Siguiente: <span>…</span></a>
 <div class="mis-opc"><button type="button" id="mis-abrir" aria-pressed="true">Plegar todo</button><button type="button" id="mis-borrar">Desmarcar todo</button></div></div></div>
 <section><div class="envoltura" style="max-width:900px">
+<figure class="mis-portada"><img src="../img/rockstar/Jason_and_Lucia_09.webp" alt="Jason y Lucía huyendo de la policía en GTA 6" width="1400" height="788" fetchpriority="high">
+<figcaption><b>Toda la historia de GTA 6</b><span>103 misiones · 81 secundarias · 5 capítulos</span></figcaption></figure>
 <div class="aviso-spoiler" role="alert"><b>⚠️ Ojo: esta página tiene destripes</b><span>Aquí salen todas las misiones de la historia, con los nombres de los capítulos y lo que pasa en cada una hasta el final. Si no has terminado GTA 6, ve con cuidado.</span></div>
 <div class="mis-stats"><div><b>5</b><span>capítulos</span></div><div><b>103</b><span>misiones de la historia</span></div><div><b>81</b><span>secundarias</span></div><div><b>~50 h</b><span>de historia principal</span></div></div>
 <div class="caja-res"><b>📌 En resumen</b><ul><li>La historia tiene 5 capítulos y 103 misiones principales, más 81 secundarias que van apareciendo por el camino.</li><li>Cada guía las cuenta a su manera: hay listas de 91, de 103 y hasta de 122, según metan o no las escenas cortas y los recados del menú.</li><li>Según Promptowy, la trama principal dura unas 50 horas.</li><li>Empieza con Prologue (con Lucía); el capítulo 1 acaba con Discharge Time y el 2 arranca con What&#x27;s in the Bag?.</li><li>No hay medallas de oro ni se pueden repetir misiones desde el menú: guarda en una ranura aparte antes de los puntos sin retorno.</li></ul></div>
