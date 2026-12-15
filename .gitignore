@@ -15,3 +15,7 @@ mapa/n2/
 mapa/p3/
 mapa/p4/
 mapa/p5/
+
+# editor visual /admin (15-12-2026): las imágenes que sube el usuario y las marcas de página retocada viven solo en Hostinger
+subidas/
+*.html.r

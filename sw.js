@@ -1,5 +1,5 @@
 /* GTA The Last Code · funcionamiento sin conexión (13-12-2026). Sin rastreo: solo guarda copias de las páginas en este móvil. */
-var V = '20261215201313', BASE = 'tlc-base-' + V, PAG = 'tlc-paginas', REC = 'tlc-recursos', TES = 'tlc-teselas';
+var V = '20261215205508', BASE = 'tlc-base-' + V, PAG = 'tlc-paginas', REC = 'tlc-recursos', TES = 'tlc-teselas';
 var PRE = ['/app.html', '/offline.html', '/guias/index.html', '/guias/misiones-gta-6.html', '/guia/index.html', '/trucos/index.html',
   '/noticias/index.html', '/index.html', '/logo.png', '/app-icono-192.png', '/burbank.woff'];
 self.addEventListener('install', function (ev) {
@@ -13,7 +13,7 @@ self.addEventListener('activate', function (ev) {
 function recorta(nombre, max) { caches.open(nombre).then(function (c) { c.keys().then(function (ks) { if (ks.length > max) ks.slice(0, ks.length - max).forEach(function (k) { c.delete(k); }); }); }); }
 self.addEventListener('fetch', function (ev) {
   var r = ev.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.indexOf('/api/') === 0) return;
+  if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.indexOf('/api/') === 0 || u.pathname.indexOf('/admin/') === 0 || u.pathname.indexOf('/subidas/') === 0) return;
   if (r.mode === 'navigate') {   // páginas: primero la red (lo último), si no hay conexión la copia guardada
     ev.respondWith(fetch(r).then(function (res) { var cp = res.clone(); if (res.ok) caches.open(PAG).then(function (c) { c.put(r, cp); recorta(PAG, 150); }); return res; })
       .catch(function () { return caches.match(r, { ignoreSearch: true }).then(function (m) { return m || caches.match('/offline.html'); }); }));

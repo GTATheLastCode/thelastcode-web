@@ -10,6 +10,14 @@
 # Las direcciones viejas (/radio/, /radio/index.html, /radio/<emisora>/ y /radio.html) llevan a la nueva.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Editor visual /admin (15-12-2026): las páginas que el usuario ha retocado llevan al lado un archivo vacío «.r»
+  # y se entregan con admin/servir.php, que les aplica los cambios. Las demás se sirven tal cual.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteCond %{REQUEST_FILENAME}.r -f
+  RewriteRule ^(.+\.html)$ admin/servir.php?r=$1 [L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html.r -f
+  RewriteRule ^((?:.+/)?)$ admin/servir.php?r=$1index.html [L]
   RewriteRule ^radio/([a-z0-9-]+)/?$ /radio#$1 [R=301,NE,L]
   RewriteRule ^radio/(index\.html)?$ /radio [R=301,L]
   RewriteCond %{THE_REQUEST} \s/radio\.html[\s?]
@@ -24,3 +32,8 @@ AddType application/manifest+json .webmanifest
     Header set Service-Worker-Allowed "/"
   </Files>
 </IfModule>
+
+# Marcas del editor: no se descargan
+<FilesMatch "\.html\.r$">
+  Require all denied
+</FilesMatch>

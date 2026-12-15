@@ -1,0 +1,6 @@
+# Web de administración (15-12-2026): sin listado de carpetas y sin acceso a los archivos internos.
+# Las cabeceras de privacidad (noindex, no-store…) las pone cada PHP: servir.php también entrega páginas públicas.
+Options -Indexes
+<FilesMatch "^(comun\.php|\..*)$">
+  Require all denied
+</FilesMatch>
