@@ -82,14 +82,28 @@ ol.recorrido .aprox{font-size:14px;opacity:.6}
 .mini-bot{background:#FFD45C;color:#1B1446;text-decoration:none;border-radius:6px;padding:5px 10px 3px;font-size:16px}
 .mini-bot.yt{background:#E62117;color:#fff}
 
-.veh-filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
-.veh-filtros select,.veh-filtros .buscador{height:46px;border-radius:999px;border:1px solid var(--borde2);background:var(--capa);color:var(--texto);padding:0 16px;font:inherit;font-size:16px}
-.veh-filtros .buscador{flex:1 1 260px;margin:0}
-.veh-tipos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.veh-tipos button,.veh-chk{border:1px solid var(--borde2);background:var(--capa);color:var(--texto);border-radius:999px;padding:9px 16px;font:600 15px inherit;cursor:pointer}
+.veh-consejo{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;border-radius:16px;background:var(--capa);border:1px solid var(--borde);border-left:4px solid var(--rosa);margin:0 0 18px}
+.veh-consejo>span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(255,156,200,.12);color:var(--rosa)}.veh-consejo>span svg{width:20px;height:20px}
+.veh-consejo b{display:block;font:700 12px system-ui,sans-serif;color:var(--rosa);text-transform:uppercase;letter-spacing:1.4px}.veh-consejo p{margin:6px 0 0;font-size:16px;line-height:1.65;color:var(--texto)}
+.veh-panel{background:var(--capa);border:1px solid var(--borde);border-radius:16px;padding:20px 22px;margin:0 0 22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.veh-tipos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid var(--borde)}
+.veh-tipos button{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--borde2);background:transparent;color:var(--suave);font:600 14px system-ui,sans-serif;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.veh-tipos button:hover{color:var(--texto);border-color:var(--rosa)}
 .veh-tipos button[aria-pressed=true]{background:var(--rosa);color:var(--sobre-rosa);border-color:var(--rosa)}
-.veh-chk{display:inline-flex;gap:8px;align-items:center}
-.veh-cuenta{font-weight:700;margin:4px 0 14px;color:var(--suave)}
+.veh-filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0}
+.veh-campo{position:relative;flex:1 1 100%}.veh-campo svg{position:absolute;left:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--suave);pointer-events:none}
+.veh-filtros .buscador{width:100%;box-sizing:border-box;margin:0;padding:0 16px 0 44px}
+.veh-filtros select,.veh-filtros .buscador{height:48px;border-radius:12px;border:1px solid var(--borde2);background:var(--fondo2);color:var(--texto);font:inherit;font-size:15px;transition:border-color .15s,box-shadow .15s}
+.veh-filtros select{padding:0 14px}
+.veh-filtros select:focus,.veh-filtros .buscador:focus{outline:0;border-color:var(--rosa);box-shadow:0 0 0 3px rgba(255,156,200,.18)}
+.veh-chk{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--suave);cursor:pointer;user-select:none}
+.veh-chk input{appearance:none;-webkit-appearance:none;margin:0;width:38px;height:22px;border-radius:99px;background:var(--capa2);border:1px solid var(--borde2);position:relative;cursor:pointer;transition:background .2s}
+.veh-chk input::before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--suave);transition:transform .2s,background .2s}
+.veh-chk input:checked{background:var(--rosa);border-color:var(--rosa)}.veh-chk input:checked::before{transform:translateX(16px);background:var(--sobre-rosa)}
+.veh-chk input:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.veh-cuenta{display:inline-block;font:600 13.5px system-ui,sans-serif;margin:4px 0 14px;color:var(--suave);padding:7px 12px;border-radius:99px;background:var(--capa)}
+.veh-cuenta:empty{display:none}
+@media(max-width:640px){.veh-panel,.veh-consejo{padding:16px}.veh-filtros select{flex:1 1 45%}}
 .veh-rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .veh{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--capa);border:1px solid var(--borde);transition:border-color .2s,transform .2s}
 .veh:hover{border-color:var(--rosa);transform:translateY(-2px)}
@@ -541,7 +555,7 @@ h3{font-size:clamp(17px,1.6vw,20px)!important}
 }
 </style></head>
 <body>
-<nav><div class="envoltura"><a class="marca" href="../index.html"><img src="../logo.png" alt="GTA The Last Code" width="76" height="42"></a><button type="button" class="tema-bot" aria-label="Cambiar a modo claro" title="Modo claro / oscuro" onclick="var h=document.documentElement,c=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';h.setAttribute('data-tema',c);try{localStorage.setItem('tema',c)}catch(e){}this.setAttribute('aria-label',c==='claro'?'Cambiar a modo oscuro':'Cambiar a modo claro')"><svg class="luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sol-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="menu-bot" aria-label="Abrir el menú" aria-expanded="false" onclick="var n=this.closest('nav'),a=n.classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><a href="../noticias/index.html">Noticias</a><div class="nav-menu"><a class="nav-guia" href="../guia/index.html">Guía 100 % <span aria-hidden="true">▾</span></a><div class="nav-sub"><a href="../guia/index.html">🏆 Toda la guía</a><a href="../vehiculos/index.html">🚗 Vehículos</a><a href="../armas/index.html">🔫 Armas</a><a href="../fauna/index.html">🐾 Fauna</a><a href="/radio">📻 Radio</a><a href="../trucos/index.html">🎮 Trucos</a></div></div><a href="../videos.html">Vídeos</a><a href="../shorts.html">Shorts</a></div></nav>
+<nav><div class="envoltura"><a class="marca" href="../index.html"><img src="../logo.png" alt="GTA The Last Code" width="76" height="42"></a><button type="button" class="tema-bot" aria-label="Cambiar a modo claro" title="Modo claro / oscuro" onclick="var h=document.documentElement,c=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';h.setAttribute('data-tema',c);try{localStorage.setItem('tema',c)}catch(e){}this.setAttribute('aria-label',c==='claro'?'Cambiar a modo oscuro':'Cambiar a modo claro')"><svg class="luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sol-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="menu-bot" aria-label="Abrir el menú" aria-expanded="false" onclick="var n=this.closest('nav'),a=n.classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><a href="../noticias/index.html">Noticias</a><div class="nav-menu"><a class="nav-guia" href="../guia/index.html">Guía 100 % <span aria-hidden="true">▾</span></a><div class="nav-sub"><a href="../guia/index.html">🏆 Toda la guía</a><a href="../guias/misiones-gta-6.html">🎬 Misiones</a><a href="../vehiculos/index.html">🚗 Vehículos</a><a href="../armas/index.html">🔫 Armas</a><a href="../fauna/index.html">🐾 Fauna</a><a href="/radio">📻 Radio</a><a href="../trucos/index.html">🎮 Trucos</a></div></div><a href="../videos.html">Vídeos</a><a href="../shorts.html">Shorts</a></div></nav>
 <header class="wiki-cab con-img" style="--img:url('img/name-only-pfisterpinklicoriceastron.webp')"><div class="envoltura">
 <div class="migas"><a href="../index.html">Inicio</a> › <a href="../guia/index.html">Guía de GTA 6</a> › <a href="../vehiculos/index.html">Vehículos</a> › <a href="../vehiculos/index.html#clase-suv">SUV</a></div>
 <span class="pildora">🚙 SUV · Destacado</span>
