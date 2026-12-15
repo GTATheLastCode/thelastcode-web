@@ -660,6 +660,12 @@ html.modo-app #mapa{bottom:calc(66px + env(safe-area-inset-bottom))!important}
 </style>
 <script>(function(){var p=location.pathname.replace(/\/index\.html$/,'/'),k=p==='/app.html'?'inicio':p==='/mapa.html'?'mapa':p==='/guias/misiones-gta-6.html'?'misiones':
 p.indexOf('/guias/')===0?'guias':p.indexOf('/guia/')===0?'cien':'';var a=document.querySelector('.app-barra [data-tab="'+k+'"]');if(a){a.classList.add('activa');a.setAttribute('aria-current','page');}
-if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});})();</script>
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+/* 15-12-2026: con la sesión de /admin abierta, botón para editar la página que se está viendo */
+if(/(^|; )tlc_ed=1/.test(document.cookie)&&window.top===window){var r=location.pathname.replace(/^\//,'');if(r===''||/\/$/.test(r))r+='index.html';if(r==='radio')r='radio.html';
+var e=document.createElement('a');e.href='/admin/?p=editar&r='+encodeURIComponent(r)+location.hash;e.textContent='✏️ Editar esta página';e.className='tlc-editar';
+e.style.cssText='position:fixed;right:18px;bottom:18px;z-index:2147483000;padding:12px 18px;border-radius:999px;background:#ff2e88;color:#fff;font:800 15px system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45)';
+if(document.documentElement.classList.contains('modo-app'))e.style.bottom='calc(84px + env(safe-area-inset-bottom))';
+(document.body||document.documentElement).appendChild(e);}})();</script>
 <!-- Todos los vídeos se abren en YouTube (no se reproducen aquí) para que cuenten las visualizaciones · petición del usuario 29-11-2026 -->
 </body></html>

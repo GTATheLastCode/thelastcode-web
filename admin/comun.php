@@ -65,6 +65,32 @@ function iniciar_sesion() {
 }
 
 function usuario() { iniciar_sesion(); return $_SESSION['usuario'] ?? null; }
+
+// marca para que la web pública enseñe el botón «Editar esta página» (no da acceso a nada: editar sigue pidiendo la sesión)
+function marca_editor($si) {
+    if (headers_sent()) return;
+    setcookie('tlc_ed', $si ? '1' : '', ['expires' => $si ? 0 : time() - 3600, 'path' => '/', 'secure' => es_https(), 'httponly' => false, 'samesite' => 'Lax']);
+}
+
+// título de una página de la web (con caché por fecha del archivo)
+function titulo_pagina($r) {
+    static $cache = null, $cambio = false;
+    if ($cache === null) $cache = leer_json(datos_dir() . '/titulos.json', []);
+    if ($r === null) { if ($cambio) escribir_json(datos_dir() . '/titulos.json', $cache); return ''; }
+    $f = WEB . '/' . $r;
+    $mt = (int)@filemtime($f);
+    if (isset($cache[$r]) && $cache[$r][0] === $mt) return $cache[$r][1];
+    $t = '';
+    $h = @file_get_contents($f, false, null, 0, 12000);
+    if ($h && preg_match('#<title[^>]*>(.*?)</title>#is', $h, $m)) {
+        $t = trim(html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        $t = trim(preg_replace('#\s*[|·–—-]\s*(GTA )?The Last Code\s*$#iu', '', $t));
+    }
+    if ($t === '') $t = '/' . $r;
+    $cache[$r] = [$mt, $t];
+    $cambio = true;
+    return $t;
+}
 function csrf() { iniciar_sesion(); return $_SESSION['csrf']; }
 function csrf_ok($t) { iniciar_sesion(); return is_string($t) && hash_equals($_SESSION['csrf'], $t); }
 
@@ -105,6 +131,7 @@ function entrar($u, $p) {
     $_SESSION['usuario'] = $u;
     $_SESSION['t'] = time();
     $_SESSION['csrf'] = bin2hex(random_bytes(24));
+    marca_editor(true);
     return true;
 }
 
@@ -113,6 +140,7 @@ function salir() {
     $_SESSION = [];
     session_regenerate_id(true);
     session_destroy();
+    marca_editor(false);
 }
 
 // ---------- rutas de páginas ----------

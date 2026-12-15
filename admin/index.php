@@ -47,7 +47,7 @@ if (!hay_usuario()) {
                 if (escribir_json(datos_dir() . '/usuarios.json', $us)) {
                     limpiar_fallos();
                     entrar($u, $c1);
-                    header('Location: /admin/');
+                    header('Location: /admin/?p=editar&r=index.html&bienvenida=1');
                     exit;
                 }
                 $msg = 'No se ha podido guardar el usuario en el servidor.';
@@ -77,7 +77,7 @@ if (!usuario()) {
         elseif (entrar($_POST['usuario'] ?? '', $_POST['clave'] ?? '')) {
             limpiar_fallos();
             $vol = ruta_ok($_GET['volver'] ?? '');
-            header('Location: /admin/' . ($vol ? '?p=editar&r=' . rawurlencode($vol) : ''));
+            header('Location: /admin/?p=editar&r=' . rawurlencode($vol ?: 'index.html'));
             exit;
         } else {
             apuntar_fallo();
@@ -92,18 +92,22 @@ if (!usuario()) {
 
 // ---------- ya dentro ----------
 $yo = usuario();
+if (empty($_COOKIE['tlc_ed'])) marca_editor(true);
+if ($p === '') { header('Location: /admin/?p=editar&r=index.html'); exit; }
 $barra_salir = '<form method="post" action="/admin/?p=salir" class="salir"><input type="hidden" name="csrf" value="' . e(csrf()) . '">'
     . '<button class="btn fino" type="submit">Salir</button></form>';
 
 // editor de una página
 if ($p === 'editar') {
     $r = ruta_ok($_GET['r'] ?? '');
-    if ($r === null) { header('Location: /admin/'); exit; }
+    if ($r === null) { header('Location: /admin/?p=paginas'); exit; }
     $cuerpo = '<header class="ed-barra">'
-        . '<a class="btn fino" href="/admin/" id="ed-volver" title="Volver a la lista de páginas">←<span class="txt"> Páginas</span></a>'
-        . '<div class="ed-ruta" title="' . e($r) . '"><small>Editando</small><b>/' . e($r) . '</b></div>'
+        . '<a class="btn fino" href="/admin/?p=editar&amp;r=index.html" title="Ir a la portada">🏠<span class="txt"> Portada</span></a>'
+        . '<a class="btn fino" href="/admin/?p=paginas" id="ed-volver" title="Lista de todas las páginas y tu cuenta">📋<span class="txt"> Páginas</span></a>'
+        . '<div class="ed-ruta" title="/' . e($r) . '"><small>Editando</small><b>' . e(titulo_pagina($r)) . '</b></div>'
         . '<div class="segm" role="group" aria-label="Modo"><button id="m-editar" class="on" type="button">✏️ Editar</button><button id="m-navegar" type="button">🧭 Navegar</button></div>'
         . '<span id="ed-estado" class="ed-estado">Sin cambios</span>'
+        . '<button class="btn fino" id="ed-ayuda" type="button" title="Cómo se edita">❓</button>'
         . '<button class="btn fino" id="ed-versiones" type="button" title="Versiones guardadas de esta página">🕓<span class="txt"> Versiones</span></button>'
         . '<a class="btn fino" href="/' . e($r) . '" target="_blank" rel="noopener" title="Abrir la página publicada">👁️<span class="txt"> Ver en la web</span></a>'
         . '<button class="btn" id="ed-descartar" type="button" disabled>Descartar</button>'
@@ -118,7 +122,7 @@ if ($p === 'editar') {
 
 // cuenta: cambiar la contraseña
 if ($p === 'cuenta') {
-    $cuerpo = '<header class="top"><a href="/admin/" class="marca"><img src="/logo.png" alt=""> Administración</a><nav><a href="/admin/">Páginas</a>'
+    $cuerpo = '<header class="top"><a href="/admin/" class="marca"><img src="/logo.png" alt=""> Administración</a><nav><a href="/admin/">Editar la web</a><a href="/admin/?p=paginas">Páginas</a>'
         . '<a href="/admin/?p=cuenta" class="on">Mi cuenta</a></nav>' . $barra_salir . '</header>'
         . '<main class="envol estrecho"><h1>Mi cuenta</h1><p>Has entrado como <b>' . e($yo) . '</b>.</p>'
         . '<form id="f-clave" class="caja plana"><h2>Cambiar la contraseña</h2>'
@@ -169,7 +173,8 @@ if (isset($grupos['Páginas sueltas'])) { $s = $grupos['Páginas sueltas']; unse
 
 $lista_con = '';
 foreach ($con as $r => $c) {
-    $lista_con .= '<li><a href="/admin/?p=editar&amp;r=' . e(rawurlencode($r)) . '"><b>/' . e($r) . '</b><small>' . (int)$c['n'] . ' cambio' . ($c['n'] == 1 ? '' : 's')
+    if (!ruta_ok($r)) continue;
+    $lista_con .= '<li><a href="/admin/?p=editar&amp;r=' . e(rawurlencode($r)) . '"><b>' . e(titulo_pagina($r)) . '</b><small>' . (int)$c['n'] . ' cambio' . ($c['n'] == 1 ? '' : 's')
         . ' · ' . e(date('d/m/Y H:i', $c['act'])) . ($c['por'] ? ' · ' . e($c['por']) : '') . '</small></a></li>';
 }
 $secs = '';
@@ -177,13 +182,15 @@ foreach ($grupos as $g => $rs) {
     sort($rs);
     $secs .= '<details class="grupo"' . (count($grupos) < 4 ? ' open' : '') . '><summary>' . e($g) . ' <small>' . count($rs) . '</small></summary><ul class="pags">';
     foreach ($rs as $r) {
-        $secs .= '<li data-r="' . e($r) . '"><a href="/admin/?p=editar&amp;r=' . e(rawurlencode($r)) . '">/' . e($r) . '</a>'
+        $tt = titulo_pagina($r);
+        $secs .= '<li data-r="' . e(mb_strtolower($tt . ' ' . $r, 'UTF-8')) . '"><a href="/admin/?p=editar&amp;r=' . e(rawurlencode($r)) . '" title="/' . e($r) . '">' . e($tt) . '</a>'
             . (isset($con[$r]) ? '<span class="chip">' . (int)$con[$r]['n'] . ' cambios</span>' : '') . '</li>';
     }
     $secs .= '</ul></details>';
 }
 
-$cuerpo = '<header class="top"><a href="/admin/" class="marca"><img src="/logo.png" alt=""> Administración</a><nav><a href="/admin/" class="on">Páginas</a>'
+titulo_pagina(null);
+$cuerpo = '<header class="top"><a href="/admin/" class="marca"><img src="/logo.png" alt=""> Administración</a><nav><a href="/admin/">Editar la web</a><a href="/admin/?p=paginas" class="on">Páginas</a>'
     . '<a href="/admin/?p=cuenta">Mi cuenta</a><a href="/" target="_blank" rel="noopener">Ver la web ↗</a></nav>' . $barra_salir . '</header>'
     . '<main class="envol"><section class="hola"><h1>Hola, ' . e($yo) . ' 👋</h1>'
     . '<p>Elige una página, pulsa sobre cualquier <b>texto</b> o <b>imagen</b> para cambiarlo, o añade párrafos, títulos e imágenes nuevos. '
@@ -192,7 +199,7 @@ $cuerpo = '<header class="top"><a href="/admin/" class="marca"><img src="/logo.p
     . 'tu retoque de ese apartado deja de aplicarse y lo verás marcado en el editor.</p></section>'
     . ($lista_con ? '<section><h2>Páginas que has cambiado</h2><ul class="cambiadas">' . $lista_con . '</ul></section>' : '')
     . '<section><h2>Todas las páginas <small>(' . count($paginas) . ')</small></h2>'
-    . '<input type="search" id="buscar" class="buscar" placeholder="Busca una página: personajes, lucia, trucos…" autocomplete="off">'
+    . '<input type="search" id="buscar" class="buscar" placeholder="Busca una página por su título: Lucia, trucos, radio…" autocomplete="off">'
     . '<div id="grupos">' . $secs . '</div><p id="nada" hidden>No hay ninguna página con esa búsqueda.</p></section></main>'
     . '<script>window.TLC_ADMIN=' . json_encode(['csrf' => csrf()], JSON_HEX_TAG) . ';</script>'
     . '<script src="/admin/admin.js?v=' . (int)@filemtime(__DIR__ . '/admin.js') . '"></script>';

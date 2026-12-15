@@ -17,7 +17,7 @@
       var q = bus.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), hay = 0;
       document.querySelectorAll('.grupo').forEach(function (g) {
         var n = 0;
-        g.querySelectorAll('li[data-r]').forEach(function (li) { var ok = !q || li.getAttribute('data-r').toLowerCase().indexOf(q) >= 0; li.hidden = !ok; if (ok) n++; });
+        g.querySelectorAll('li[data-r]').forEach(function (li) { var ok = !q || li.getAttribute('data-r').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').indexOf(q) >= 0; li.hidden = !ok; if (ok) n++; });
         g.hidden = n === 0; if (q) g.open = n > 0 && n < 60; hay += n;
       });
       $('#nada').hidden = hay > 0;
@@ -126,6 +126,19 @@
       });
     }).catch(function (e) { c.innerHTML = '<p class="aviso mal"></p>'; c.querySelector('p').textContent = e.message; });
   });
+
+  function ayuda() {
+    $('#ed-modal-cuerpo').innerHTML = '<h2>Cómo se edita tu web</h2><ul class="ayuda">'
+      + '<li><b>✏️ Editar</b>: pulsa cualquier texto o imagen de la página y te salen sus botones: <b>Editar texto</b>, <b>Cambiar imagen</b>, <b>Añadir debajo</b> o <b>Quitar</b>.</li>'
+      + '<li><b>🧭 Navegar</b>: los enlaces y el menú funcionan como en la web, para ir a la página que quieras cambiar. En modo Editar también puedes usar el botón <b>«Ir al enlace»</b>.</li>'
+      + '<li><b>💾 Guardar y publicar</b>: tus cambios salen en la web al momento. Hasta que no lo pulses, nadie los ve.</li>'
+      + '<li><b>🕓 Versiones</b>: recupera cómo estaba antes o vuelve a la página original.</li>'
+      + '<li>Mientras tengas la sesión abierta, en la web verás un botón rosa <b>«✏️ Editar esta página»</b> abajo a la derecha: te trae aquí con esa página abierta.</li></ul>';
+    $('#ed-modal').hidden = false;
+    try { localStorage.setItem('tlc-ayuda-vista', '1'); } catch (e) {}
+  }
+  if ($('#ed-ayuda')) $('#ed-ayuda').addEventListener('click', ayuda);
+  try { if (!localStorage.getItem('tlc-ayuda-vista')) setTimeout(ayuda, 600); } catch (e) {}
 
   addEventListener('beforeunload', function (ev) { var t = TLC(); if (t && t.sucio()) { ev.preventDefault(); ev.returnValue = ''; } });
 })();

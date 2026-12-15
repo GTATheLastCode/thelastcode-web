@@ -95,3 +95,4 @@ body.editor{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .ed-barra{flex-wrap:nowrap}.ed-ruta{min-width:0}
 @media(max-width:1150px){.ed-barra .txt{display:none}}
 @media(max-width:760px){.ed-barra{flex-wrap:wrap}}
+.ayuda{padding-left:18px;line-height:1.6}.ayuda li{margin:8px 0}
