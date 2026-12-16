@@ -10,6 +10,14 @@
 # Las direcciones viejas (/radio/, /radio/index.html, /radio/<emisora>/ y /radio.html) llevan a la nueva.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Desde el 16-12-2026 la web es gtalastcode.com: el subdominio viejo manda allí cada página (menos el editor /admin/ y las api).
+  RewriteCond %{HTTP_HOST} ^thelastcode\.mesatec\.es$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(admin|api)/
+  RewriteRule ^(.*)$ https://gtalastcode.com/$1 [R=301,L]
+  # Dominio gtalastcode.com (16-12-2026): direcciones limpias (/trucos/index.html → /trucos/) y el mapa viejo al nuevo.
+  RewriteCond %{THE_REQUEST} \s/((?:[^\s?]*/)?)index\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+  RewriteRule ^mapa\.html$ /mapaleonida.html [R=302,L]
   # Editor visual /admin (15-12-2026): las páginas que el usuario ha retocado llevan al lado un archivo vacío «.r»
   # y se entregan con admin/servir.php, que les aplica los cambios. Las demás se sirven tal cual.
   RewriteCond %{REQUEST_FILENAME} -f

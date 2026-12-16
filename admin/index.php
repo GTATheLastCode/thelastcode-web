@@ -157,6 +157,8 @@ foreach (glob(datos_dir() . '/paginas/*.json') ?: [] as $f) {
     $con[$j['ruta']] = ['n' => $n, 'act' => (int)($j['act'] ?? 0), 'por' => (string)($j['por'] ?? '')];
 }
 uasort($con, function ($a, $b) { return $b['act'] - $a['act']; });
+// 16-12-2026: en una carpeta de la web nueva (otro dominio) faltan las marcas «.r» que hacen que se vean los cambios: se ponen aquí.
+foreach ($con as $r => $c) if ($c['n'] > 0 && ruta_ok($r) && !is_file(WEB . '/' . $r . '.r')) @file_put_contents(WEB . '/' . $r . '.r', '');
 
 function seccion_de($r) {
     $d = strpos($r, '/') !== false ? explode('/', $r)[0] : '';

@@ -19,6 +19,10 @@ const ETIQ_ANADIR = ['h1', 'h2', 'h3', 'h4', 'h5', 'p', 'li', 'figcaption', 'blo
 function datos_dir() {
     static $d = null;
     if ($d !== null) return $d;
+    // 16-12-2026 · dominio gtalastcode.com: si la web está en la raíz de su dominio (…/domains/gtalastcode.com/public_html) y en la
+    // misma cuenta sigue la carpeta de datos de thelastcode.mesatec.es, se usa esa: mismo usuario, mismos cambios y versiones.
+    $comun = dirname(__DIR__, 3) . '/mesatec.es/datos-thelastcode/admin';
+    if (basename(dirname(__DIR__)) === 'public_html' && is_dir($comun) && is_writable($comun)) return $d = $comun;
     $fuera = dirname(__DIR__, 3) . '/datos-thelastcode/admin';
     if ((is_dir($fuera) || @mkdir($fuera, 0700, true)) && is_writable($fuera)) return $d = $fuera;
     $dentro = __DIR__ . '/.datos';
