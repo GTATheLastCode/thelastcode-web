@@ -302,6 +302,13 @@ h2 small{font:400 17px/1.4 'Segoe UI Variable Text','Segoe UI Variable','Segoe U
 .wiki-cab.con-img h1{text-shadow:0 4px 24px rgba(0,0,0,.5)}
 .wiki-cab p{text-shadow:none;color:var(--suave)}
 .wiki-cab.con-img p{color:rgba(255,255,255,.88)}
+/* cabecera con foto de fondo (Misiones y todas las secciones de la wiki, 16-12-2026) */
+.wiki-cab.foto{color:#fff;background:#0A1028;min-height:300px;display:flex;align-items:flex-end}
+.wiki-cab.foto>.envoltura{width:100%}
+.wiki-cab.foto::before{inset:0;background:var(--img) center 30%/cover no-repeat;filter:none;transform:none}
+.wiki-cab.foto::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,10,30,.92) 0%,rgba(8,10,30,.7) 45%,rgba(8,10,30,.25) 100%),linear-gradient(0deg,rgba(8,10,30,.85),transparent 55%)}
+.wiki-cab.foto h1,.wiki-cab.foto h1 span{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.wiki-cab.foto p,.wiki-cab.foto .migas,.wiki-cab.foto .migas a{color:rgba(255,255,255,.9)}
 .migas{font:500 15px/1.4 'Segoe UI Variable Text','Segoe UI Variable','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif}
 .migas a{color:inherit;opacity:.8}.migas a:hover{color:var(--rosa);opacity:1}
 .buscador{border-radius:999px;border:1px solid var(--borde2);background:var(--capa);color:var(--texto);font:400 18px 'Segoe UI Variable Text','Segoe UI Variable','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;padding:14px 22px}

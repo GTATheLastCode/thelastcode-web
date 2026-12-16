@@ -380,6 +380,13 @@ h2 small{font:400 17px/1.4 'Segoe UI Variable Text','Segoe UI Variable','Segoe U
 .wiki-cab.con-img h1{text-shadow:0 4px 24px rgba(0,0,0,.5)}
 .wiki-cab p{text-shadow:none;color:var(--suave)}
 .wiki-cab.con-img p{color:rgba(255,255,255,.88)}
+/* cabecera con foto de fondo (Misiones y todas las secciones de la wiki, 16-12-2026) */
+.wiki-cab.foto{color:#fff;background:#0A1028;min-height:300px;display:flex;align-items:flex-end}
+.wiki-cab.foto>.envoltura{width:100%}
+.wiki-cab.foto::before{inset:0;background:var(--img) center 30%/cover no-repeat;filter:none;transform:none}
+.wiki-cab.foto::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,10,30,.92) 0%,rgba(8,10,30,.7) 45%,rgba(8,10,30,.25) 100%),linear-gradient(0deg,rgba(8,10,30,.85),transparent 55%)}
+.wiki-cab.foto h1,.wiki-cab.foto h1 span{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.wiki-cab.foto p,.wiki-cab.foto .migas,.wiki-cab.foto .migas a{color:rgba(255,255,255,.9)}
 .migas{font:500 15px/1.4 'Segoe UI Variable Text','Segoe UI Variable','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif}
 .migas a{color:inherit;opacity:.8}.migas a:hover{color:var(--rosa);opacity:1}
 .buscador{border-radius:999px;border:1px solid var(--borde2);background:var(--capa);color:var(--texto);font:400 18px 'Segoe UI Variable Text','Segoe UI Variable','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;padding:14px 22px}
@@ -507,7 +514,7 @@ h3{font-size:clamp(17px,1.6vw,20px)!important}
 </style></head>
 <body>
 <nav><div class="envoltura"><a class="marca" href="../index.html"><img src="../logo.png" alt="GTA The Last Code" width="76" height="42"></a><button type="button" class="tema-bot" aria-label="Cambiar a modo claro" title="Modo claro / oscuro" onclick="var h=document.documentElement,c=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';h.setAttribute('data-tema',c);try{localStorage.setItem('tema',c)}catch(e){}this.setAttribute('aria-label',c==='claro'?'Cambiar a modo oscuro':'Cambiar a modo claro')"><svg class="luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sol-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="menu-bot" aria-label="Abrir el menú" aria-expanded="false" onclick="var n=this.closest('nav'),a=n.classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><a href="../noticias/index.html">Noticias</a><a href="../guias/misiones-gta-6.html">Misiones</a><a href="../trucos/index.html">Trucos</a><a href="/radio">Radio</a><div class="nav-menu"><a class="nav-guia" href="../guia/index.html">Wiki <span aria-hidden="true">▾</span></a><div class="nav-sub"><a href="../vehiculos/index.html">🚗 Vehículos</a><a href="../armas/index.html">🔫 Armas</a><a href="../fauna/index.html">🐾 Fauna</a><a href="../secretos/index.html">🥚 Easter eggs</a><a href="/radio">📻 Radio</a><a href="../trucos/index.html">🎮 Trucos</a><a href="../guias/codigos-gta-6.html">🔑 Códigos</a><a href="../personajes/index.html">👤 Personajes</a><a href="../lugares/index.html">🗺️ Lugares</a><a href="../atracos/index.html">💰 Atracos</a><a href="../desafios/index.html">🏆 Desafíos</a><a href="../actividades/index.html">🎯 Actividades</a><a href="../cartas/index.html">🃏 Cartas</a></div></div><a href="../videos.html">Vídeos</a><a href="../shorts.html">Shorts</a></div></nav>
-<header class="wiki-cab"><div class="envoltura">
+<header class="wiki-cab foto" style="--img:url(/img/rockstar/Vice_City_01.webp)"><div class="envoltura">
 <div class="migas"><a href="../index.html">Inicio</a> › Noticias</div>
 <h1><span>Noticias de GTA 6</span></h1>
 <p>Las últimas noticias de GTA 6: lo oficial de Rockstar Games y lo más importante del juego, contado con nuestras palabras.</p>

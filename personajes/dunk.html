@@ -156,9 +156,10 @@ ol.recorrido .aprox{font-size:14px;opacity:.6}
 .g-hub .hub-prog{color:var(--suave);font-size:13.5px}
 .g-hub+.hub-mas{margin:48px 0 18px}
 .g-codigo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.g-codigo code{font:700 34px/1 Burbank,'Arial Narrow',sans-serif;letter-spacing:4px;color:#ffd23d;background:rgba(255,210,61,.08);border:2px dashed rgba(255,210,61,.55);border-radius:12px;padding:10px 14px 6px}
-.g-codigo code.largo{font-size:24px;letter-spacing:1px}
-.g-codigo button{font:800 14px system-ui,sans-serif;background:#ffd23d;color:#1b1446;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+.g-codigo code{font:700 22px/1 Burbank,'Arial Narrow',sans-serif;letter-spacing:2px;color:#ffd23d;background:rgba(255,210,61,.08);border:1.5px dashed rgba(255,210,61,.55);border-radius:10px;padding:7px 11px 5px}
+.g-codigo code.largo{font-size:17px;letter-spacing:.5px}
+.g-codigo button{font:800 13px system-ui,sans-serif;background:#ffd23d;color:#1b1446;border:0;border-radius:9px;padding:8px 12px;cursor:pointer}
+[data-sec=codigos] .g-tx h3{font-size:18px;line-height:1.25}
 .g-campos .g-duda{background:rgba(255,156,61,.15);color:#ff9c3d;font-weight:700}
 .g-intro{color:var(--suave);font-size:15.5px;margin:-6px 0 14px;max-width:820px}
 .g-pers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px}@media(max-width:820px){.g-pers{grid-template-columns:1fr}}
@@ -460,6 +461,13 @@ h2 small{font:400 17px/1.4 'Segoe UI Variable Text','Segoe UI Variable','Segoe U
 .wiki-cab.con-img h1{text-shadow:0 4px 24px rgba(0,0,0,.5)}
 .wiki-cab p{text-shadow:none;color:var(--suave)}
 .wiki-cab.con-img p{color:rgba(255,255,255,.88)}
+/* cabecera con foto de fondo (Misiones y todas las secciones de la wiki, 16-12-2026) */
+.wiki-cab.foto{color:#fff;background:#0A1028;min-height:300px;display:flex;align-items:flex-end}
+.wiki-cab.foto>.envoltura{width:100%}
+.wiki-cab.foto::before{inset:0;background:var(--img) center 30%/cover no-repeat;filter:none;transform:none}
+.wiki-cab.foto::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,10,30,.92) 0%,rgba(8,10,30,.7) 45%,rgba(8,10,30,.25) 100%),linear-gradient(0deg,rgba(8,10,30,.85),transparent 55%)}
+.wiki-cab.foto h1,.wiki-cab.foto h1 span{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.wiki-cab.foto p,.wiki-cab.foto .migas,.wiki-cab.foto .migas a{color:rgba(255,255,255,.9)}
 .migas{font:500 15px/1.4 'Segoe UI Variable Text','Segoe UI Variable','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif}
 .migas a{color:inherit;opacity:.8}.migas a:hover{color:var(--rosa);opacity:1}
 .buscador{border-radius:999px;border:1px solid var(--borde2);background:var(--capa);color:var(--texto);font:400 18px 'Segoe UI Variable Text','Segoe UI Variable','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;padding:14px 22px}
