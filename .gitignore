@@ -19,3 +19,6 @@ mapa/p5/
 # editor visual /admin (15-12-2026): las imágenes que sube el usuario y las marcas de página retocada viven solo en Hostinger
 subidas/
 *.html.r
+
+# mapa nuevo de Leonida (16-12-2026): la carpeta mapa/ (~2 GB) vive solo en Hostinger (public_html/mapa); nunca va en git
+mapa/
