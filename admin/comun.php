@@ -5,7 +5,7 @@
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'comun.php') { http_response_code(404); exit; }
 
 // Código de instalación (solo su huella; el código lo tiene el dueño en su ordenador). Sirve una única vez para crear el usuario.
-const INSTALACION = '42d4404182cf6f74805f24e6b9266faa73519df1f8c52e9c139724a86f778d85';
+const INSTALACION = 'bf46bcf6508a75cdbaf56e1c604ece663cb994bd4d9d9e5e190828f621cef75a';
 const MAX_INTENTOS = 5, VENTANA_INTENTOS = 900, SESION_INACTIVA = 14400;
 
 define('WEB', dirname(__DIR__));
