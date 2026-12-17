@@ -400,13 +400,48 @@ html[data-tema=claro] .tema-bot .luna{display:none}
 /* Banner de la portada con la imagen del canal, nítida y con el texto a la derecha para no tapar el coche ni al personaje (13-12-2026) */
 /* banner de lado a lado con el alto --h; la imagen cubre el ancho, la gorra queda 56 px bajo el borde (12,56vw = 210/941 del alto de la imagen) y se recorta por abajo; texto a la izquierda */
 .portada-banner{--h:clamp(440px,32vw,620px);min-height:var(--h);background:#0d0b26}
-.portada-banner::before{inset:0;filter:none;transform:none;background:url('portada.webp') 50% calc(56px - 12.56vw)/cover no-repeat}
+.portada-banner::before{inset:0;filter:none;transform:none;background:url('portada.webp') 50% max(calc(10px - 15.67vw),100%)/cover no-repeat}
 .portada-banner::after{background:linear-gradient(90deg,rgba(10,16,40,.86) 0%,rgba(10,16,40,.62) 34%,rgba(10,16,40,0) 58%),linear-gradient(180deg,rgba(10,16,40,0) 90%,var(--fondo) 100%)}
 .portada-banner .texto-portada{text-align:left;display:flex;flex-direction:column;align-items:flex-start}
 .portada-banner .texto-portada>*{max-width:420px}
 .portada-img.portada-banner h1{font-size:clamp(38px,3.6vw,56px);line-height:1.02}
 .portada-banner .logo-mini{margin:0 0 18px}.portada-img.portada-banner .logo-mini{width:clamp(150px,13vw,260px)}.portada-img.portada-banner h1{margin:18px 0 0}.portada-banner .lema{margin:20px 0 28px}
 .portada-banner .botones{justify-content:flex-start}
+/* 17-12-2026: acceso al mapa entre las piernas del personaje (posición atada a la imagen del banner) */
+.mapa-chip{position:absolute;z-index:3;left:57.1%;top:calc(max(10px - 15.67vw,100% - 56.28vw) + 37.6vw);transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border-radius:14px;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(135deg,rgba(26,12,58,.92),rgba(58,16,72,.92));border:2px solid transparent;
+  background-clip:padding-box;box-shadow:0 0 0 2px #FF4FA3,0 10px 26px rgba(0,0,0,.55),0 0 22px rgba(255,79,163,.45);transition:transform .2s,box-shadow .2s}
+.mapa-chip:hover{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 0 2px #FFC25C,0 12px 30px rgba(0,0,0,.6),0 0 30px rgba(255,194,92,.55)}
+.mapa-chip-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font-size:19px;background:linear-gradient(160deg,#FFC25C,#FF4FA3)}
+.mapa-chip-txt{display:flex;flex-direction:column;line-height:1.05}
+.mapa-chip-txt b{font:400 19px/1 Burbank,'Burbank Big Condensed',Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#fff}
+.mapa-chip-txt small{font:700 11.5px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;color:#FFD6E8;margin-top:2px}
+@media (max-width:1180px){.mapa-chip{position:relative;left:auto;top:auto;transform:none;margin:-36px auto 26px;width:max-content}.mapa-chip:hover{transform:scale(1.04)}.portada-banner{flex-direction:column;justify-content:center}}
+/* 17-12-2026: pie de página al estilo GTA 6 */
+footer.pie{position:relative;margin-top:30px;padding:0;border:0;background:linear-gradient(180deg,#140B33 0%,#0B0620 100%);color:rgba(255,255,255,.72);font:400 15px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}
+.pie-cielo{position:relative;overflow:hidden;height:120px;margin-top:-1px;background:linear-gradient(180deg,var(--fondo) 0%,#3A1663 38%,#B4307A 72%,#FF8A3D 100%)}
+.pie-cielo::before{content:'';position:absolute;left:50%;bottom:-70px;width:220px;height:220px;margin-left:-110px;border-radius:50%;
+  background:linear-gradient(180deg,#FFF1A8 0%,#FFC25C 35%,#FF8A3D 65%,#FF4FA3 100%);box-shadow:0 0 80px 20px rgba(255,138,61,.35);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 21px);mask:repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 21px)}
+.pie-palmas{position:absolute;inset:auto 0 0 0;width:100%;height:100%;fill:#140B33;stroke:#140B33;stroke-width:6}
+.pie-cielo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#FFC25C,#FF8A3D,#FF4FA3,#9B6BFF)}
+.pie-rejilla{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;padding:44px 0 36px}
+.pie-logo img{display:block;width:170px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+.pie-marca p{max-width:320px;margin:16px 0 18px;color:rgba(255,255,255,.75)}
+.pie-yt{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,#FF4FA3,#FF8A3D);color:#fff!important;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(255,79,163,.35)}
+.pie-yt:hover{filter:brightness(1.08)}
+.pie-col h4{margin:4px 0 14px;font:400 24px/1 Burbank,'Burbank Big Condensed',Impact,sans-serif;letter-spacing:1px;text-transform:uppercase;
+  background:linear-gradient(90deg,#FFC25C,#FF4FA3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pie-col a{display:block;margin:0 0 8px;color:rgba(255,255,255,.78);text-decoration:none;transition:color .15s,transform .15s}
+.pie-col a:hover{color:#FFC25C;transform:translateX(3px)}
+.pie-legal{border-top:1px solid rgba(255,255,255,.1);padding:20px 0 30px;font-size:13px;color:rgba(255,255,255,.5)}
+.pie-legal-fila{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:8px}
+.pie-legal-fila span{color:rgba(255,255,255,.7);font-weight:700}
+.pie-legal a{color:rgba(255,255,255,.6);text-decoration:none;margin:0}.pie-legal a:hover{color:#FFC25C}
+.pie-legal p{margin:0;max-width:900px}
+@media (max-width:820px){.pie-rejilla{grid-template-columns:1fr 1fr;gap:28px}.pie-marca{grid-column:1/-1}.pie-cielo{height:80px}}
+html[data-tema=claro] footer.pie{color:rgba(255,255,255,.72)}
 @media (min-width:1181px){.portada-img.portada-banner{padding-top:14px;padding-bottom:10px}.portada-img.portada-banner .texto-portada{padding-top:0;padding-bottom:0;padding-left:22px}.portada-img.portada-banner h1{margin:10px 0 0;font-size:clamp(34px,3.2vw,48px)}.portada-img.portada-banner .lema{margin:12px 0 18px}.portada-img.portada-banner .logo-mini{margin:0 0 10px}}
 @media (max-width:1180px){.portada-banner{aspect-ratio:auto;min-height:min(78vh,720px)}.portada-banner::before{inset:0;width:auto;height:auto;aspect-ratio:auto;max-width:none;-webkit-mask-image:none;mask-image:none;background-image:url('portada-movil.webp');background-position:32% center;background-size:cover}
  .portada-banner::after{background:linear-gradient(180deg,rgba(10,16,40,.35) 0%,rgba(10,16,40,.7) 45%,rgba(10,16,40,.82) 85%,var(--fondo) 100%)}
@@ -652,9 +687,16 @@ var pb=document.querySelectorAll('.g-plat button');pb.forEach(function(b){b.oncl
 try{var pp=localStorage.getItem('tlc-plat');if(pp){var bb=document.querySelector('.g-plat button[data-p="'+pp+'"]');if(bb)bb.click();}}catch(x){}
 var h=location.hash.slice(1);if(h&&document.getElementById(h)){var c=document.getElementById(h);c.scrollIntoView({block:'center'});c.style.outline='3px solid var(--rosa)';}
 prog();pinta();})();</script>
-<footer><div class="envoltura">
-<a href="/">Inicio</a><a href="../privacidad.html">Política de privacidad</a><a href="../condiciones.html">Condiciones del servicio</a>
-<p><strong>GTA The Last Code</strong> · Vídeos de GTA 6 en español · <a href="https://www.youtube.com/@gtalastcode" target="_blank" rel="noopener">youtube.com/@gtalastcode</a></p>
+<footer class="pie"><div class="pie-cielo" aria-hidden="true"><svg class="pie-palmas" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 120V96c60-6 120-4 180 2s130 6 200-2 150-10 230-2 160 10 240 2 170-8 230-2 90 6 120 4v22z"/></svg></div>
+<div class="envoltura pie-rejilla">
+<div class="pie-marca"><a href="/" class="pie-logo"><img src="/logo.png" alt="GTA The Last Code" width="183" height="101" loading="lazy"></a>
+<p>Guías, secretos, misiones y el mapa interactivo de Leonida. Todo GTA 6 en español.</p>
+<a class="pie-yt" href="https://www.youtube.com/@gtalastcode?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Suscríbete en YouTube</a></div>
+<div class="pie-col"><h4>Wiki</h4><a href="/vehiculos/">Vehículos</a><a href="/armas/">Armas</a><a href="/fauna/">Fauna</a><a href="/personajes/">Personajes</a><a href="/lugares/">Lugares</a><a href="/secretos/">Easter eggs</a></div>
+<div class="pie-col"><h4>Guías</h4><a href="/guias/misiones-gta-6.html">Misiones</a><a href="/trucos/">Trucos</a><a href="/guias/codigos-gta-6.html">Códigos</a><a href="/atracos/">Atracos</a><a href="/desafios/">Desafíos</a><a href="/actividades/">Actividades</a></div>
+<div class="pie-col"><h4>The Last Code</h4><a href="/mapaleonida.html">Mapa interactivo</a><a href="/noticias/">Noticias</a><a href="/radio">Radio</a><a href="/videos.html">Vídeos</a><a href="/shorts.html">Shorts</a></div>
+</div>
+<div class="envoltura pie-legal"><div class="pie-legal-fila"><span>© 2026 GTA The Last Code</span><a href="/privacidad.html">Política de privacidad</a><a href="/condiciones.html">Condiciones del servicio</a></div>
 <p>Contenido de fans, sin relación con Rockstar Games ni Take-Two Interactive. Grand Theft Auto, GTA y GTA VI son marcas de
 Take-Two Interactive y Rockstar Games y se citan solo para identificar el juego.</p></div></footer>
 <div class="app-barra" role="navigation" aria-label="Secciones de la app"><a href="/app.html" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span>Inicio</span></a><a href="/guias/index.html" data-tab="guias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 5.5V19"/></svg><span>Guías</span></a><a href="/guias/misiones-gta-6.html" data-tab="misiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4.5c4-2 8 2 12 0v8c-4 2-8-2-12 0"/></svg><span>Misiones</span></a><a href="/guia/index.html" data-tab="cien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="m8 9 1.6 1.6L12.5 7.7M8 15l1.6 1.6 2.9-2.9M14.5 9.5H17M14.5 15.5H17"/></svg><span>100 %</span></a></div>
@@ -680,12 +722,8 @@ html.modo-app #mapa{bottom:calc(66px + env(safe-area-inset-bottom))!important}
 <script>(function(){var p=location.pathname.replace(/\/index\.html$/,'/'),k=p==='/app.html'?'inicio':p==='/mapa.html'?'mapa':p==='/guias/misiones-gta-6.html'?'misiones':
 p.indexOf('/guias/')===0?'guias':p.indexOf('/guia/')===0?'cien':'';var a=document.querySelector('.app-barra [data-tab="'+k+'"]');if(a){a.classList.add('activa');a.setAttribute('aria-current','page');}
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
-/* 15-12-2026: con la sesión de /admin abierta, botón para editar la página que se está viendo */
-if(/(^|; )tlc_ed=1/.test(document.cookie)&&window.top===window){var r=location.pathname.replace(/^\//,'');if(r===''||/\/$/.test(r))r+='index.html';if(r==='radio')r='radio.html';
-var e=document.createElement('a');e.href='/admin/?p=editar&r='+encodeURIComponent(r)+location.hash;e.textContent='✏️ Editar esta página';e.className='tlc-editar';
-e.style.cssText='position:fixed;right:18px;bottom:18px;z-index:2147483000;padding:12px 18px;border-radius:999px;background:#ff2e88;color:#fff;font:800 15px system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45)';
-if(document.documentElement.classList.contains('modo-app'))e.style.bottom='calc(84px + env(safe-area-inset-bottom))';
-(document.body||document.documentElement).appendChild(e);}})();</script>
+/* 17-12-2026: el usuario quitó el botón «Editar esta página»; al editor se entra por /admin/ */
+})();</script>
 <!-- Todos los vídeos se abren en YouTube (no se reproducen aquí) para que cuenten las visualizaciones · petición del usuario 29-11-2026 -->
 <script>(function(){
 var CID="675736386046-okqrhapr1vqq719k1iri7dgntblfjt7j.apps.googleusercontent.com",API='/api/marcas.php',LS,SS;try{LS=window.localStorage;SS=window.sessionStorage;}catch(e){return;}
