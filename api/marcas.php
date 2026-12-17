@@ -36,6 +36,8 @@ $accion = is_string($d['accion'] ?? null) ? $d['accion'] : 'leer';
 
 // Carpeta de datos fuera de la web pública; si no se puede, una protegida dentro.
 function carpeta() {
+    $propio = dirname(__DIR__, 2) . '/datos-thelastcode/marcas';   // 17-12-2026: la del propio dominio, si existe
+    if (basename(dirname(__DIR__)) === 'public_html' && is_dir($propio) && is_writable($propio)) return $propio;
     $comun = dirname(__DIR__, 3) . '/mesatec.es/datos-thelastcode/marcas';   // misma carpeta que thelastcode.mesatec.es si se puede
     if (basename(dirname(__DIR__)) === 'public_html' && is_dir($comun) && is_writable($comun)) return $comun;
     $fuera = dirname(__DIR__, 3) . '/datos-thelastcode/marcas';

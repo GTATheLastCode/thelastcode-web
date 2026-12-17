@@ -21,6 +21,9 @@ function datos_dir() {
     if ($d !== null) return $d;
     // 16-12-2026 · dominio gtalastcode.com: si la web está en la raíz de su dominio (…/domains/gtalastcode.com/public_html) y en la
     // misma cuenta sigue la carpeta de datos de thelastcode.mesatec.es, se usa esa: mismo usuario, mismos cambios y versiones.
+    // 17-12-2026 · primero la carpeta de datos del propio dominio (…/domains/gtalastcode.com/datos-thelastcode), para no depender de mesatec.es
+    $propio = dirname(__DIR__, 2) . '/datos-thelastcode/admin';
+    if (basename(dirname(__DIR__)) === 'public_html' && is_dir($propio) && is_writable($propio)) return $d = $propio;
     $comun = dirname(__DIR__, 3) . '/mesatec.es/datos-thelastcode/admin';
     if (basename(dirname(__DIR__)) === 'public_html' && is_dir($comun) && is_writable($comun)) return $d = $comun;
     $fuera = dirname(__DIR__, 3) . '/datos-thelastcode/admin';
