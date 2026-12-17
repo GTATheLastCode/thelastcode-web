@@ -1,5 +1,5 @@
 /* GTA The Last Code · funcionamiento sin conexión (13-12-2026). Sin rastreo: solo guarda copias de las páginas en este móvil. */
-var V = '20261217073835', BASE = 'tlc-base-' + V, PAG = 'tlc-paginas', REC = 'tlc-recursos', TES = 'tlc-teselas';
+var V = '20261217080611', BASE = 'tlc-base-' + V, PAG = 'tlc-paginas', REC = 'tlc-recursos-' + V, TES = 'tlc-teselas';
 var PRE = ['/app.html', '/offline.html', '/guias/index.html', '/guias/misiones-gta-6.html', '/guia/index.html', '/trucos/index.html',
   '/noticias/index.html', '/index.html', '/logo.png', '/app-icono-192.png', '/burbank.woff'];
 self.addEventListener('install', function (ev) {
@@ -7,7 +7,7 @@ self.addEventListener('install', function (ev) {
     .then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (ev) {
-  ev.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('tlc-base-') === 0 && k !== BASE; })
+  ev.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return (k.indexOf('tlc-base-') === 0 && k !== BASE) || (k.indexOf('tlc-recursos') === 0 && k !== REC); })
     .map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
 });
 function recorta(nombre, max) { caches.open(nombre).then(function (c) { c.keys().then(function (ks) { if (ks.length > max) ks.slice(0, ks.length - max).forEach(function (k) { c.delete(k); }); }); }); }
