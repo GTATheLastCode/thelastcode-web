@@ -344,7 +344,7 @@ html[data-tema=claro] .tema-bot .luna{display:none}
 /* Banner de la portada con la imagen del canal, nítida y con el texto a la derecha para no tapar el coche ni al personaje (13-12-2026) */
 /* banner de lado a lado con el alto --h; la imagen cubre el ancho, la gorra queda 56 px bajo el borde (12,56vw = 210/941 del alto de la imagen) y se recorta por abajo; texto a la izquierda */
 .portada-banner{--h:clamp(440px,32vw,620px);min-height:var(--h);background:#0d0b26}
-.portada-banner::before{inset:0;filter:none;transform:none;background:url('portada.webp') 50% calc(56px - 12.56vw)/cover no-repeat}
+.portada-banner::before{inset:0;filter:none;transform:none;background:url('portada.webp') 50% max(calc(10px - 15.67vw),100%)/cover no-repeat}
 .portada-banner::after{background:linear-gradient(90deg,rgba(10,16,40,.86) 0%,rgba(10,16,40,.62) 34%,rgba(10,16,40,0) 58%),linear-gradient(180deg,rgba(10,16,40,0) 90%,var(--fondo) 100%)}
 .portada-banner .texto-portada{text-align:left;display:flex;flex-direction:column;align-items:flex-start}
 .portada-banner .texto-portada>*{max-width:420px}
