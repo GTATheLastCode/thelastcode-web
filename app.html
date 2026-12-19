@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><script>(function(){var t;try{t=localStorage.getItem('tema')}catch(e){}document.documentElement.setAttribute('data-tema',t==='claro'?'claro':'oscuro')})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>App de GTA 6: mapa, guías, misiones y trucos | GTA The Last Code</title><meta name="description" content="Instala la app de GTA The Last Code: el mapa de Leonida, guías con vídeo, misiones por capítulos, trucos y checklist del 100 %. Sin cuenta, sin anuncios y sin rastreo.">
+<title>App de GTA 6: mapa, guías, misiones y trucos</title><meta name="description" content="Instala gratis la app de GTA The Last Code: mapa de Leonida, guías con vídeo, misiones, trucos y checklist del 100 %. Sin cuenta ni anuncios.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://gtalastcode.com/app.html"><meta name="theme-color" content="#120A2E"><meta name="author" content="GTA The Last Code">
 <link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/app-icono-180.png">
@@ -10,8 +10,8 @@
 if(/[?&]app=1/.test(location.search))sessionStorage.setItem('tlc-app','1');if(sessionStorage.getItem('tlc-app'))a=true;}catch(x){}
 if(a)document.documentElement.classList.add('modo-app');})();</script>
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="GTA The Last Code">
-<meta property="og:title" content="App de GTA 6: mapa, guías, misiones y trucos | GTA The Last Code"><meta property="og:description" content="Instala la app de GTA The Last Code: el mapa de Leonida, guías con vídeo, misiones por capítulos, trucos y checklist del 100 %. Sin cuenta, sin anuncios y sin rastreo."><meta property="og:url" content="https://gtalastcode.com/app.html">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="App de GTA 6: mapa, guías, misiones y trucos | GTA The Last Code"><meta name="twitter:description" content="Instala la app de GTA The Last Code: el mapa de Leonida, guías con vídeo, misiones por capítulos, trucos y checklist del 100 %. Sin cuenta, sin anuncios y sin rastreo.">
+<meta property="og:title" content="App de GTA 6: mapa, guías, misiones y trucos"><meta property="og:description" content="Instala gratis la app de GTA The Last Code: mapa de Leonida, guías con vídeo, misiones, trucos y checklist del 100 %. Sin cuenta ni anuncios."><meta property="og:url" content="https://gtalastcode.com/app.html">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="App de GTA 6: mapa, guías, misiones y trucos"><meta name="twitter:description" content="Instala gratis la app de GTA The Last Code: mapa de Leonida, guías con vídeo, misiones, trucos y checklist del 100 %. Sin cuenta ni anuncios.">
 <meta property="og:image" content="https://gtalastcode.com/logo.png"><meta property="og:image:alt" content="App de GTA 6: mapa, guías, misiones y trucos | GTA The Last Code"><meta name="twitter:image" content="https://gtalastcode.com/logo.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="preconnect" href="https://i.ytimg.com">
@@ -494,7 +494,7 @@ h3{font-size:clamp(17px,1.6vw,20px)!important}
 <h2 class="app-tit">Tu progreso</h2>
 <div class="app-prog">
 <a href="/guias/misiones-gta-6.html"><b id="ap-mis">0 / 103</b><small>misiones hechas</small><i><u id="ap-mis-b"></u></i></a>
-
+<a href="/mapaleonida.html"><b id="ap-mapa">0</b><small>sitios encontrados en el mapa</small><i><u id="ap-mapa-b"></u></i></a>
 <a href="/guia/index.html"><b id="ap-cien">0</b><small>cosas marcadas para el 100 %</small><i><u id="ap-cien-b"></u></i></a>
 </div>
 <h2 class="app-tit">Secciones</h2>
@@ -507,9 +507,9 @@ h3{font-size:clamp(17px,1.6vw,20px)!important}
 </main>
 <script>(function(){function lee(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(x){return null;}}
 function n(o){return !o?0:Array.isArray(o)?o.length:Object.keys(o).filter(function(k){return o[k];}).length;}
-function pon(id,txt,pc){document.getElementById(id).textContent=txt;document.getElementById(id+'-b').style.width=Math.min(100,pc)+'%';}
+function pon(id,txt,pc){if(!document.getElementById(id))return;document.getElementById(id).textContent=txt;document.getElementById(id+'-b').style.width=Math.min(100,pc)+'%';}
 var tm=103,m=n(lee('gta6-misiones-hechas'));pon('ap-mis',m+' / '+tm,tm?m*100/tm:0);
-var mp=n(lee('leonida-tengo'));pon('ap-mapa',mp.toLocaleString('es-ES'),mp?Math.max(4,mp*100/2674):0);
+var mp=0;for(var j=0;j<localStorage.length;j++){var q=localStorage.key(j);if(q&&q.indexOf('leonida:encontrado:')===0&&lee(q)===true)mp++;}pon('ap-mapa',mp.toLocaleString('es-ES'),mp?Math.max(4,mp*100/2674):0);
 var c=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('tlc-hecho-')===0)c+=n(lee(k));}pon('ap-cien',c.toLocaleString('es-ES'),c?Math.max(4,Math.min(100,c/5)):0);
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(ios){document.getElementById('ap-ios').hidden=false;document.getElementById('ap-and').hidden=true;}
 var ev=null,b=document.getElementById('ap-boton');addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.hidden=false;});
