@@ -104,6 +104,7 @@ if ($p === 'editar') {
     $cuerpo = '<header class="ed-barra">'
         . '<a class="btn fino" href="/admin/?p=editar&amp;r=index.html" title="Ir a la portada">🏠<span class="txt"> Portada</span></a>'
         . '<a class="btn fino" href="/admin/?p=paginas" id="ed-volver" title="Lista de todas las páginas y tu cuenta">📋<span class="txt"> Páginas</span></a>'
+        . '<a class="btn fino" href="/admin/visitas.php" title="Cuánta gente entra en la web">📊<span class="txt"> Visitas</span></a>'
         . '<div class="ed-ruta" title="/' . e($r) . '"><small>Editando</small><b>' . e(titulo_pagina($r)) . '</b></div>'
         . '<div class="segm" role="group" aria-label="Modo"><button id="m-editar" class="on" type="button">✏️ Editar</button><button id="m-navegar" type="button">🧭 Navegar</button></div>'
         . '<span id="ed-estado" class="ed-estado">Sin cambios</span>'
@@ -123,7 +124,7 @@ if ($p === 'editar') {
 // cuenta: cambiar la contraseña
 if ($p === 'cuenta') {
     $cuerpo = '<header class="top"><a href="/admin/" class="marca"><img src="/logo.png" alt=""> Administración</a><nav><a href="/admin/">Editar la web</a><a href="/admin/?p=paginas">Páginas</a>'
-        . '<a href="/admin/?p=cuenta" class="on">Mi cuenta</a></nav>' . $barra_salir . '</header>'
+        . '<a href="/admin/visitas.php">Visitas</a><a href="/admin/?p=cuenta" class="on">Mi cuenta</a></nav>' . $barra_salir . '</header>'
         . '<main class="envol estrecho"><h1>Mi cuenta</h1><p>Has entrado como <b>' . e($yo) . '</b>.</p>'
         . '<form id="f-clave" class="caja plana"><h2>Cambiar la contraseña</h2>'
         . '<label>Contraseña actual<input type="password" name="actual" required autocomplete="current-password"></label>'
@@ -193,7 +194,7 @@ foreach ($grupos as $g => $rs) {
 
 titulo_pagina(null);
 $cuerpo = '<header class="top"><a href="/admin/" class="marca"><img src="/logo.png" alt=""> Administración</a><nav><a href="/admin/">Editar la web</a><a href="/admin/?p=paginas" class="on">Páginas</a>'
-    . '<a href="/admin/?p=cuenta">Mi cuenta</a><a href="/" target="_blank" rel="noopener">Ver la web ↗</a></nav>' . $barra_salir . '</header>'
+    . '<a href="/admin/visitas.php">Visitas</a><a href="/admin/?p=cuenta">Mi cuenta</a><a href="/" target="_blank" rel="noopener">Ver la web ↗</a></nav>' . $barra_salir . '</header>'
     . '<main class="envol"><section class="hola"><h1>Hola, ' . e($yo) . ' 👋</h1>'
     . '<p>Elige una página, pulsa sobre cualquier <b>texto</b> o <b>imagen</b> para cambiarlo, o añade párrafos, títulos e imágenes nuevos. '
     . 'Al pulsar <b>«Guardar y publicar»</b> el cambio sale en la web al momento.</p>'

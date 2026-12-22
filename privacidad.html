@@ -488,6 +488,7 @@ h3{font-size:clamp(17px,1.6vw,20px)!important}
 <h2>Esta web</h2>
 <p>Esta web no usa cookies propias ni publicidad. Las miniaturas se cargan desde YouTube y, al pulsar un vídeo, se abre en
 YouTube, donde se aplica la <a href="https://policies.google.com/privacy?hl=es">política de privacidad de Google</a>.</p>
+<p>Para saber qué páginas gustan más usamos un <strong>contador propio y sin cookies</strong>. Solo suma cuántas veces se abre cada página al día, desde qué tipo de sitio se llega (por ejemplo, Google o YouTube) y si es con móvil u ordenador. No guarda tu dirección IP ni nada que permita saber quién eres o seguirte.</p>
 <p>El botón de modo claro u oscuro guarda tu elección <strong>solo en tu navegador</strong> (almacenamiento local, clave «tema»); no nos llega nada. En la sección de noticias, algunas imágenes se cargan directamente desde la web de su fuente (por ejemplo, Rockstar Games), que puede ver tu dirección IP como al visitarla.</p>
 
 <h2>Tu progreso: marcas, «hecho» e inicio de sesión (opcional)</h2>
@@ -657,4 +658,4 @@ if(bot)bot.onclick=function(){if(mapa&&!tok){document.getElementById('cuenta-map
 var t0=null;try{t0=SS.getItem('tlc-token');}catch(x){}
 if(t0&&caducidad(t0)-60000>Date.now()){tok=t0;pinta();if(mapa)alMapa();else{var hecho=null;try{hecho=SS.getItem('tlc-sinc');}catch(x){}if(!hecho)sincroniza().then(function(nv){if(nv)location.reload();}).catch(function(){});}}
 else{if(t0)caduca();if(mapa)alMapa();var vuelve=null;try{vuelve=LS.getItem('tlc-cuenta');}catch(x){}if(vuelve==='1')silencioso();}
-})();</script><script src="/buscador.js?v=40b6869e" defer></script></body></html>
+})();</script><script src="/buscador.js?v=40b6869e" defer></script><script src="/contador.js?v=25628c5a" defer></script></body></html>

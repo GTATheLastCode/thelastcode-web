@@ -837,4 +837,4 @@ if(bot)bot.onclick=function(){if(mapa&&!tok){document.getElementById('cuenta-map
 var t0=null;try{t0=SS.getItem('tlc-token');}catch(x){}
 if(t0&&caducidad(t0)-60000>Date.now()){tok=t0;pinta();if(mapa)alMapa();else{var hecho=null;try{hecho=SS.getItem('tlc-sinc');}catch(x){}if(!hecho)sincroniza().then(function(nv){if(nv)location.reload();}).catch(function(){});}}
 else{if(t0)caduca();if(mapa)alMapa();var vuelve=null;try{vuelve=LS.getItem('tlc-cuenta');}catch(x){}if(vuelve==='1')silencioso();}
-})();</script><script src="/buscador.js?v=40b6869e" defer></script></body></html>
+})();</script><script src="/buscador.js?v=40b6869e" defer></script><script src="/contador.js?v=25628c5a" defer></script></body></html>
