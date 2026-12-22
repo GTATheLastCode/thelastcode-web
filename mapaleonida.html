@@ -353,7 +353,14 @@ if(bot)bot.onclick=function(){if(mapa&&!tok){document.getElementById('cuenta-map
 var t0=null;try{t0=SS.getItem('tlc-token');}catch(x){}
 if(t0&&caducidad(t0)-60000>Date.now()){tok=t0;pinta();if(mapa)alMapa();else{var hecho=null;try{hecho=SS.getItem('tlc-sinc');}catch(x){}if(!hecho)sincroniza().then(function(nv){if(nv)location.reload();}).catch(function(){});}}
 else{if(t0)caduca();if(mapa)alMapa();var vuelve=null;try{vuelve=LS.getItem('tlc-cuenta');}catch(x){}if(vuelve==='1')silencioso();}
-})();</script><!-- /barra-tlc -->
+})();</script><script>/* v22-mapa: ?cat=ID[,ID][&busca=nombre][&caja=lat,lng,lat,lng] enseña solo esos puntos */
+(function(){var q=new URLSearchParams(location.search),c=q.get('cat');if(!c)return;var ids=c.split(','),n=0,t=setInterval(function(){
+var e=document.getElementById('estado'),b=ids.map(function(i){return document.querySelector('button[data-category="'+i.replace(/[^0-9]/g,'')+'"]');});
+if(!e||!/puntos mostrados/.test(e.textContent)||b.indexOf(null)>=0){if(++n>300)clearInterval(t);return;}clearInterval(t);
+var s=document.getElementById('buscar'),k=q.get('busca');if(k&&s){s.value=k;s.dispatchEvent(new Event('input',{bubbles:true}));}
+b.forEach(function(x){if(x.getAttribute('aria-pressed')!=='true')x.click();});
+var a=(q.get('caja')||'').split(',').map(Number);if(a.length===4&&a.every(isFinite))try{map.fitBounds([[a[0],a[1]],[a[2],a[3]]],{padding:[50,50],maxZoom:14,animate:false});}catch(x){}
+},200);})();</script><!-- /barra-tlc -->
 <script src="/contador.js?v=25628c5a" defer></script><script src="/cookies.js?v=b11da509" defer></script></body>
 </html>
 
