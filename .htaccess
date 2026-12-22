@@ -52,3 +52,16 @@ AddType application/manifest+json .webmanifest
 <FilesMatch "\.html\.r$">
   Require all denied
 </FilesMatch>
+
+# Protecciones para quien visita la web (22-12-2026)
+<IfModule mod_headers.c>
+  # Ninguna otra web puede meter esta dentro de un marco (el editor /admin/ sí, porque es la misma web)
+  Header set X-Frame-Options "SAMEORIGIN"
+  # El navegador respeta el tipo de cada archivo y no lo adivina
+  Header set X-Content-Type-Options "nosniff"
+  # Durante 180 días, el navegador entra siempre por la conexión segura
+  Header set Strict-Transport-Security "max-age=15552000"
+  # No enseñar la versión de PHP
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+</IfModule>
